@@ -1,0 +1,1687 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Tracebase · 数据集质检助手</title>
+<style>:root {
+  --ink: #142622;
+  --green: #117458;
+  --muted: #61746e;
+  --line: #dfe7e2;
+  --lime: #bdfa77;
+  --paper: #fff;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f5f7f5;
+  font:
+    14px/1.6 Inter,
+    "Segoe UI",
+    "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    border-color 0.16s;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--green);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #55ba92;
+  outline-offset: 3px;
+}
+button {
+  line-height: 1.5;
+}
+input {
+  min-width: 0;
+  outline: none;
+}
+:where(h1, h2, h3, p) {
+  margin: 0;
+}
+svg {
+  display: block;
+  flex: none;
+}
+[data-icon] {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1152px, 92%);
+  margin-inline: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.brand,
+.tools,
+.github,
+.state,
+nav,
+nav button,
+.overline,
+form,
+.submit,
+#examples,
+.head,
+.line,
+.cap,
+.copy,
+.plain,
+.proof,
+.section-top,
+.filter,
+#filters,
+.actions,
+footer {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 72px;
+  gap: 60px;
+}
+.brand {
+  font:
+    bold 23px/1 Arial,
+    sans-serif;
+  letter-spacing: -0.85px;
+  gap: 10px;
+}
+nav {
+  gap: 33px;
+  height: 100%;
+}
+nav button {
+  height: 100%;
+  position: relative;
+  font-weight: 550;
+  color: #576b64;
+  font-size: 14px;
+  white-space: nowrap;
+}
+nav button.on,
+nav button:hover {
+  color: var(--green);
+}
+nav button.on:after {
+  content: "";
+  background: #118465;
+  height: 3px;
+  position: absolute;
+  bottom: -1px;
+  left: 1px;
+  right: 1px;
+  border-radius: 3px;
+}
+.tools {
+  margin-left: auto;
+  gap: 24px;
+  font-size: 13px;
+}
+.state {
+  color: #536b60;
+  gap: 8px;
+  white-space: nowrap;
+}
+.state:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #17a674;
+  box-shadow: 0 0 0 4px #e8f6ee;
+}
+.github {
+  gap: 7px;
+  color: #1c302a;
+  font-weight: 600;
+}
+main {
+  padding-top: 30px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 83% 120%, #08534a60, transparent 60%),
+    linear-gradient(113deg, #0a2926 10%, #0d3d34 70%, #063029);
+  border-radius: 22px;
+  color: white;
+}
+#wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.hero-inner {
+  position: relative;
+  padding: 33px 40px 31px;
+}
+.overline,
+.eyebrow {
+  gap: 10px;
+  font: bold 11px/1.4 var(--mono);
+  letter-spacing: 1.6px;
+  color: #b8f59b;
+}
+.overline i {
+  background: var(--lime);
+  width: 15px;
+  height: 2px;
+}
+.overline span {
+  color: #72a98d;
+}
+.hero h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  letter-spacing: 1px;
+  line-height: 1.35;
+  margin: 12px 0 6px;
+}
+.hero p {
+  font-size: 14px;
+  color: #c1d9d1;
+  letter-spacing: 0.2px;
+}
+form {
+  margin: 25px 0 15px;
+  padding: 8px 8px 8px 20px;
+  gap: 13px;
+  width: min(825px, 86%);
+  min-height: 62px;
+  border-radius: 13px;
+  background: white;
+  color: #192f2a;
+  box-shadow: 0 6px 20px #09292430;
+}
+form:focus-within,
+.filter:focus-within {
+  box-shadow: 0 0 0 3px #89deb8;
+}
+form > span,
+.clear,
+.filter span {
+  color: #72847d;
+}
+form input,
+.filter input {
+  flex: 1;
+  width: 0;
+}
+form input {
+  font-size: 16px;
+  font-weight: 500;
+}
+.clear {
+  padding: 5px;
+  border-radius: 6px;
+}
+.clear:hover,
+.close:hover,
+.copy:hover {
+  background: #f0f5f2;
+  color: var(--green);
+}
+.submit {
+  border-radius: 9px;
+  background: var(--lime);
+  padding: 0 21px;
+  height: 46px;
+  gap: 11px;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.submit:hover {
+  background: #d1ffa3;
+}
+#examples {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#examples button {
+  font-size: 12px;
+  padding: 6px 13px;
+  border: 1px solid #d3ffe136;
+  border-radius: 25px;
+  color: #e2f0e9;
+  background: #dffff90a;
+}
+#examples button:hover {
+  background: #e0fff123;
+  border-color: #a4ebba88;
+}
+#answerArea,
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.51fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 22px;
+}
+.panel,
+.record,
+.board {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 3px 9px #0e2a1703;
+  min-width: 0;
+}
+.panel {
+  padding: 24px 27px;
+}
+.head,
+.section-top,
+footer,
+.line {
+  justify-content: space-between;
+  gap: 12px;
+}
+.head {
+  min-height: 31px;
+}
+.cap {
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 650;
+}
+.cap [data-icon] {
+  color: #178669;
+}
+.tag,
+.num,
+.valid,
+.fail {
+  font-size: 12px;
+  font-weight: 500;
+  background: #edf6ef;
+  color: #257555;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.num {
+  font: 600 12px var(--mono);
+  color: #60736d;
+  background: #f1f4f1;
+  padding: 4px 7px;
+}
+.copy {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 7px;
+}
+.answer h2 {
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 19px 0 11px;
+  letter-spacing: -0.2px;
+}
+.answer p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: #384b45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.answer strong {
+  font-weight: 650;
+  color: #0f7155;
+  font-variant-numeric: tabular-nums;
+}
+.cite {
+  border-radius: 5px;
+  color: var(--green);
+  background: #e4f4e7;
+  font-weight: 600;
+  font-size: 12px;
+  vertical-align: 3px;
+  margin-left: 4px;
+  padding: 0 5px;
+}
+.proof {
+  gap: 6px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 17px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.proof:hover {
+  text-decoration: underline;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding-top: 17px;
+  margin-top: 22px;
+  border-top: 1px solid #e7ede8;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.summary b,
+footer b {
+  font-weight: 400;
+  color: #90a099;
+}
+.summary button {
+  margin-left: auto;
+  color: var(--green);
+}
+.panel.answer {
+  display: flex;
+  flex-direction: column;
+}
+.answer .grow {
+  flex: 1;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #f3f8f4;
+  margin-top: 19px;
+  padding: 16px 5px 15px;
+  border-radius: 12px;
+}
+.flow div {
+  position: relative;
+  text-align: center;
+}
+.flow div + div:before {
+  content: "→";
+  position: absolute;
+  left: -7px;
+  top: 10px;
+  color: #8aa99c;
+}
+.flow small {
+  display: block;
+  font-size: 12px;
+  color: #5c746c;
+}
+.flow b {
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+.flow div:last-child b {
+  color: #138366;
+}
+.evidence {
+  padding-inline: 24px;
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.src {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 16px 7px;
+  border-radius: 10px;
+  position: relative;
+}
+.src:first-of-type {
+  margin-top: 15px;
+  background: #eff7f1;
+  padding-inline: 12px;
+}
+.src + .src {
+  margin-top: 3px;
+}
+.src:nth-of-type(n + 3):before {
+  position: absolute;
+  content: "";
+  inset: -2px 7px auto;
+  height: 1px;
+  background: #e8eee9;
+}
+.src:hover,
+.src:first-of-type:hover {
+  background: #eaf4ed;
+}
+.order {
+  font: 600 12px var(--mono);
+  color: #47645b;
+  background: #eef2f0;
+  border-radius: 7px;
+  padding: 6px;
+}
+.src:first-of-type .order {
+  color: white;
+  background: #148062;
+}
+.src > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.src b {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.src small,
+.code {
+  display: block;
+  font: 12px/1.5 var(--mono);
+  color: #63776f;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.src [data-icon] {
+  color: #738e81;
+  align-self: center;
+}
+.evidence .plain {
+  margin-top: 9px;
+}
+.plain {
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  border-radius: 9px;
+  color: #45605a;
+  background: #fff;
+  font-weight: 550;
+  font-size: 13px;
+}
+.plain:hover,
+.record:hover {
+  background: #f3f9f6;
+  border-color: #c4dbce;
+}
+.wide {
+  width: 100%;
+}
+footer {
+  color: #75847e;
+  font-size: 12px;
+  margin: 24px 0 30px;
+}
+footer b {
+  margin: 0 4px;
+}
+.section-top {
+  margin: 10px 0 26px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  color: #16805f;
+  margin-bottom: 8px;
+}
+.section-top h1 {
+  font-size: 32px;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+.section-top p,
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.filter {
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 11px 16px;
+  background: white;
+  min-width: 270px;
+}
+#filters,
+.actions {
+  gap: 9px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+#filters button,
+.actions button {
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 7px 14px;
+}
+#filters button:hover,
+#filters .on,
+.actions button:hover,
+.actions .on {
+  color: white;
+  background: #145c4a;
+  border-color: #145c4a;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.record {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 21px;
+  gap: 12px;
+}
+.record h3 {
+  font-size: 16px;
+}
+.record p {
+  flex: 1;
+  font-size: 13px;
+  color: #4e635b;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.record .line {
+  width: 100%;
+}
+.board {
+  padding: 24px;
+}
+.board h2,
+.panel h2.small {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.results {
+  grid-template-columns: 1.4fr 1fr;
+}
+.results .board > p {
+  margin-top: 15px;
+}
+.stat {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 12px;
+}
+.stat > div {
+  flex: 1;
+  min-width: 100px;
+}
+.stat strong {
+  display: block;
+  font-weight: 650;
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  color: #155f4a;
+}
+.stat small {
+  font-size: 12px;
+  color: #61746e;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 11px 9px;
+  border-bottom: 1px solid #e8eee9;
+}
+th {
+  font-weight: 500;
+  color: var(--muted);
+  background: #f6f9f6;
+  white-space: nowrap;
+}
+tr:last-child td {
+  border: 0;
+}
+.scorebar {
+  min-width: 90px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.scorebar span {
+  width: 58px;
+  height: 6px;
+  background: #e8f0ea;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.scorebar b {
+  display: block;
+  height: 100%;
+  background: #24a579;
+}
+.question {
+  color: var(--green);
+  text-align: left;
+  min-width: 190px;
+}
+.question:hover {
+  text-decoration: underline;
+}
+.question.reset {
+  min-width: auto;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+.cutoff {
+  margin: 6px 0 10px;
+}
+.cutoff input {
+  flex: 1;
+  accent-color: #118465;
+  cursor: pointer;
+}
+.cutoff output {
+  font: 600 16px var(--mono);
+  color: var(--green);
+}
+.fail {
+  color: #96571f;
+  background: #fcf2df;
+}
+.valid,
+.fail {
+  white-space: nowrap;
+}
+dialog {
+  width: min(560px, 92vw);
+  max-height: 87dvh;
+  background: white;
+  color: inherit;
+  padding: 0;
+  border-radius: 18px;
+  border: 0;
+  box-shadow: 0 20px 80px #081b1940;
+}
+dialog::backdrop {
+  background: #071c19a3;
+  backdrop-filter: blur(3px);
+}
+#dialogInner {
+  padding: 26px;
+}
+.close {
+  padding: 7px;
+  color: #527066;
+  border-radius: 8px;
+}
+dialog h2 {
+  font-size: 21px;
+  margin: 15px 0;
+}
+dialog p {
+  font-size: 15px;
+  color: #3b514b;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+dialog .note {
+  margin-top: 17px;
+}
+dialog .plain {
+  margin-top: 17px;
+}
+dialog .code {
+  margin: 12px 0;
+}
+dialog hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+dialog li {
+  margin-bottom: 9px;
+}
+.full {
+  grid-column: 1/-1;
+}
+@media (max-width: 950px) {
+  .bar {
+    gap: 32px;
+  }
+  nav {
+    gap: 20px;
+  }
+  .tools {
+    gap: 16px;
+  }
+  #answerArea,
+  .results {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .panel,
+  .board {
+    padding: 20px;
+  }
+  .catalog {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-inner {
+    padding: 28px;
+  }
+  .flow b {
+    font-size: 18px;
+  }
+  .flow small,
+  .hint {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding-top: 14px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 29px;
+    height: 29px;
+  }
+  nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 29px;
+    height: 44px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .tools {
+    font-size: 12px;
+  }
+  .github span:last-child {
+    display: none;
+  }
+  main {
+    padding-top: 18px;
+  }
+  .hero-inner {
+    padding: 24px 20px;
+  }
+  .hero h1 {
+    font-size: 29px;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  form {
+    width: 100%;
+    gap: 6px;
+    padding: 6px 6px 6px 12px;
+    margin: 21px 0 12px;
+    min-height: 51px;
+  }
+  form input {
+    font-size: 14px;
+  }
+  .submit {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .submit span {
+    display: none;
+  }
+  #examples {
+    gap: 7px;
+  }
+  #examples button {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  #answerArea,
+  .results,
+  .catalog {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+  .answer h2 {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+  .answer p {
+    font-size: 14px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+  .flow b {
+    font-size: 16px;
+  }
+  .flow div + div:before {
+    left: -6px;
+    top: 7px;
+  }
+  .filter {
+    width: 100%;
+  }
+  .panel,
+  .board {
+    padding: 18px;
+  }
+  .section-top h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 390px) {
+  .bar {
+    gap: 5px;
+  }
+  .hero-inner {
+    padding: 20px 15px;
+  }
+  form > span {
+    display: none;
+  }
+  .state {
+    font-size: 11px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 18px;
+  }
+  .flow b {
+    font-size: 14px;
+  }
+  .flow small {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <button class="brand" data-view="ask" aria-label="Tracebase 首页">
+   <svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><path d="M2 22 19 31 36 22V28L19 37 2 28Z" fill="#0d4038"/><path d="M2 13 19 22 36 13V19L19 28 2 19Z" fill="#159a77"/><path d="M2 10 19 1 36 10 19 19Z" fill="#23bd8b"/></svg>
+   Tracebase
+  </button>
+  <nav aria-label="主导航">
+   <button data-view="ask" class="on">知识问答</button>
+   <button data-view="library">证据库</button>
+   <button data-view="bench">检索评测</button>
+  </nav>
+  <div class="tools"><span class="state" id="status"></span><a class="github" href="https://github.com/noah-white-python/rag-knowledge-base" target="_blank" rel="noopener" aria-label="GitHub 原仓库"><span data-icon="git"></span><span>GitHub</span></a></div>
+ </div>
+</header>
+<main class="wrap">
+ <section id="ask">
+  <div class="hero">
+   <canvas id="wave" aria-hidden="true"></canvas>
+   <div class="hero-inner">
+    <div class="overline"><i></i> LEGAL SFT <span>/</span> DATA EXPLORER</div>
+    <h1>数据集质检助手</h1>
+    <p id="intro"></p>
+    <form id="search" role="search" autocomplete="off">
+     <span data-icon="search"></span>
+     <input id="query" aria-label="输入数据集相关问题" placeholder="输入关于清洗、评分或发布的问题…" maxlength="240" required>
+     <button type="button" class="clear" aria-label="清空问题" data-icon="x" id="clear"></button>
+     <button class="submit" type="submit">检索 <span data-icon="arrow"></span></button>
+    </form>
+    <div id="examples"></div>
+   </div>
+  </div>
+  <div id="answerArea" aria-live="polite" aria-atomic="true"></div>
+ </section>
+ <section id="library" hidden>
+   <div class="section-top"><div><div class="eyebrow">SOURCE LIBRARY</div><h1>证据库</h1><p id="sourceMeta"></p></div>
+   <div class="filter"><span data-icon="search"></span><input type="search" id="libQuery" placeholder="筛选标题、内容或文件" aria-label="筛选证据"></div></div>
+   <div id="filters"></div>
+   <div class="catalog" id="catalog"></div>
+ </section>
+ <section id="bench" hidden>
+   <div class="section-top"><div><div class="eyebrow">RETRIEVAL REPORT</div><h1>检索评测</h1>
+    <p id="benchMeta"></p></div><button class="plain" id="export"><span data-icon="download"></span> 导出明细</button></div>
+   <div id="benchContent"></div>
+ </section>
+ <footer><span>Tracebase <b>·</b> <a href="https://github.com/noah-white-python/legal-sft-dataset/tree/39e4df9185e3aa178fc6af067fc36937fc0fb649" target="_blank" rel="noopener">legal-sft-dataset ↗</a></span><span id="footnote"></span></footer>
+</main>
+<dialog id="detail"><div id="dialogInner"></div></dialog>
+<script id="bundle" type="application/json">{"docs":[{"id":"seed-origin","title":"问答来源与采集示例","category":"数据来源","text":"这批中文法律问答取自公开数据集 DISC-Law-SFT。仓库另有一个使用 SQLite 记录网页进度、重复内容和失败原因的爬虫示例，示例站点没有提供这批问答。项目将数据用途限定于学习和研究。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L3-L77"},{"id":"quick-start","title":"环境与本地构建顺序","category":"数据来源","text":"从仓库根目录启动，使用 Python 3.10 或更高版本，先安装 requirements.txt 中的依赖。按顺序下载种子数据、检查 CSV、运行 src/build_dataset.py，最后通过 python src/view_data.py --n 3 预览前三条问答。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L18-L30"},{"id":"download-limit","title":"下载分区与条数上限","category":"数据来源","text":"下载脚本用 streaming=True 流式读取 Hugging Face 数据，默认选 train 分区，可以用 --split 改选。--limit 指定读取开头多少条。代码用 limit or 20000 取上限，省略参数或传 0 都最多取 20,000 条。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/download_seed_data.py#L60-L99"},{"id":"column-match","title":"原始列名的自动匹配","category":"数据来源","text":"下载时先把列名转成小写，再按关键词优先级做包含匹配。问题优先找 question，答案优先找 answer。若任一列无法识别，或两者指向同一列，脚本保留原始列供人工核对。匹配成功则统一为 question 和 answer。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/download_seed_data.py#L26-L57"},{"id":"csv-inspection","title":"CSV 检查与整行重复","category":"数据来源","text":"inspect_csv.py 展示行列数、列名和每列缺失值数量。它用整行数据计算重复行数，构建脚本则比较清洗后的问答对。因此相同问答若携带不同的附加列，检查阶段和实际构建阶段统计到的重复数可能不同。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/exercises/inspect_csv.py#L14-L29"},{"id":"change-input","title":"仓库缺少数据与切换来源","category":"数据来源","text":"Git 只跟踪数据目录结构和说明，克隆后要重新下载 CSV 或生成 JSONL。切换数据源时先核对 question 和 answer 两列，再给构建脚本传 --input。输出的 source 写死为 DISC-Law-SFT，换源时须同步修改该字段。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/data/README.md#L3-L14"},{"id":"filter-funnel","title":"从两万条到 19,332 条的筛选明细","category":"清洗去重","text":"20,000 条原始问答中，空值过滤剔除 0 条，精确去重删除 104 条，剩 19,896 条。MinHash 近似去重再删除 511 条，剩 19,385 条。最后按长度和汉字占比过滤 53 条，最终保留 19,332 条，保留率 96.7%。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L5-L12"},{"id":"build-summary","title":"保留率与问答平均长度","category":"清洗去重","text":"构建报告记录了 20,000 条原始样本和 19,332 条最终有效样本。按最终条数除以原始条数计算，保留率为 96.7%。这批有效数据的问题平均长度为 27 字，答案平均长度为 432 字，文件为 legal_sft.jsonl。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/quality_report.md#L3-L14"},{"id":"normalize","title":"全半角与空白规范化","category":"清洗去重","text":"clean_text 把非字符串输入转换为空字符串。对字符串先做 Unicode NFKC 规范化，统一全角、半角等形式，随后移除指定控制字符，把连续空白压成一个空格，最后去掉首尾空白，以减少排版差异造成的漏判。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L29-L41"},{"id":"exact-dedup","title":"精确去重的比较单位","category":"清洗去重","text":"精确去重比较清洗后的完整问答对。脚本在问题和答案之间插入一个分隔符，对拼接内容计算 MD5，再按指纹去重。这样可避免不同的字段切分拼成同一串文本。同一个问题若有不同答案，在这一阶段通常会保留多条。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L89-L102"},{"id":"near-dedup","title":"MinHash 指纹与保留顺序","category":"清洗去重","text":"近似去重先去掉文本中的空格，按连续 5 个字符切出片段集合，再用默认 64 个置换生成 MinHash 指纹。LSH 只索引已保留的记录。查询到任一匹配即跳过当前样本，因此输入顺序会影响哪一条被保留。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L50-L70"},{"id":"dedup-options","title":"近似去重阈值与调试参数","category":"清洗去重","text":"运行构建脚本时，--minhash-threshold 控制近似去重的相似度阈值，默认值是 0.8。传入 --no-minhash 可跳过近似去重。调试时用 --sample N 只构建前 N 条，默认设为 0 时处理全量输入。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L155-L161"},{"id":"length-gate","title":"质量过滤的长度与汉字占比","category":"清洗去重","text":"最后一道质量过滤要求问题至少有 5 个字符，答案长度为 10 至 2,000 个字符，且答案中至少 50% 的字符是汉字。三个条件要同时满足。这批构建在这一步合计移除了 53 条问答。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L12-L14"},{"id":"alpaca","title":"Alpaca 字段与输出格式","category":"清洗去重","text":"构建脚本每行写一条 UTF-8 编码的 JSON 记录。Alpaca 格式中的 instruction 保存完整问题，input 使用空字符串，output 保存答案，source 填 DISC-Law-SFT。此时每条记录只有这四个字段。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L137-L148"},{"id":"judge-metrics","title":"评分维度与适用范围","category":"质量评估","text":"DeepSeek 对三个维度各打 1 至 5 分。复杂度衡量问题所需的专业知识和分析难度，清晰度看答案表达和条理，信息量看答案能否提供解决问题所需的信息。模型对文本质量的判断无法验证法律条文或结论是否准确。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L18-L28"},{"id":"two-thresholds","title":"综合分和复杂度的两种 4 分门槛","category":"质量评估","text":"综合分取问题复杂度、答案清晰度和信息量三项的算术平均值。综合分达到 4 分的有 5,904 条，占 30.5%。合成脚本挑选种子示例时只要求问题复杂度达到 4 分，因此不能直接把 5,904 条当成种子数量。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L20-L26"},{"id":"score-window","title":"送评答案的截断与保存","category":"质量评估","text":"评分时会将完整问题和答案的前 1,500 个字符发给模型。如果原答案超过 1,500 个字符，末尾内容不会参与这次打分。写入结果时脚本把分数合并到原记录中，文件里仍保留完整答案。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/score_quality.py#L38-L60"},{"id":"score-run","title":"试跑评分与接口费用","category":"质量评估","text":"评分和合成都要向外部接口发送样本，可能产生调用费用。运行前先设置环境变量 DEEPSEEK_API_KEY。可用 python src/score_quality.py --sample 10 试评前十条，核对输出后再决定是否运行全量评分。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L32-L44"},{"id":"score-error","title":"评分请求超时与失败标记","category":"质量评估","text":"评分函数默认最多尝试 3 次，每次请求的 timeout 参数为 60 秒。发生异常后，脚本按尝试序号依次等待 2、4、6 秒。若所有尝试都失败，返回的原记录会新增 _error 字段，保存最后一次异常的类型和信息。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/score_quality.py#L38-L64"},{"id":"score-resume","title":"断点续评与同题不同答案","category":"质量评估","text":"评分重跑时按问题文本 instruction 查找已成功的记录，跳过已完成的问题，只留下未评或仅有失败记录的问题。同题换了答案仍可能被跳过。默认追加写入，每条完成后立即刷新文件。--overwrite 可忽略旧结果并重写输出。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/score_quality.py#L84-L108"},{"id":"chart-count","title":"综合分占比的统计分母","category":"质量评估","text":"绘图时先排除带 _error 的记录，再挑出复杂度、清晰度和信息量三项均为数值的记录计算综合分。图中达标占比的分母为这批三项齐全的记录数，分子为其中三项平均分达到 4 分的记录数。不能直接拿原始下载量作分母。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/visualize.py#L31-L67"},{"id":"chart-files","title":"质量分布图与文本长度图","category":"质量评估","text":"可视化脚本读取 data/processed/scored.jsonl，将四张图输出到 docs/images。score_dist.png 展示三项评分分布，overall_dist.png 展示综合分和筛选线，qlen_dist.png 与 alen_dist.png 分别展示问题和答案的字符长度分布。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/visualize.py#L19-L87"},{"id":"synthetic-results","title":"998 条合成问答的统计口径","category":"样本合成","text":"这次实验以 1,000 条为生成目标，实际得到 998 条补充问答，单独保存，没有计入清洗后保留的 19,332 条原始问答。合成样本的问题复杂度均分为 4.10，原始样本为 2.89。这里比较的是复杂度单项。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L54-L63"},{"id":"seed-sampling","title":"合成种子的最低数量与选择","category":"样本合成","text":"合成脚本从已评分记录中选出 complexity 大于等于 4 的问题，每批随机抽取 3 个示例，因此至少要有 3 条符合条件的记录。领域由脚本单独随机选择，种子问题的抽取没有按所选领域进行过滤。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L91-L109"},{"id":"synthetic-domains","title":"补充问答的十二个领域","category":"样本合成","text":"合成脚本预设 12 个领域，分别为劳动纠纷、婚姻家庭、合同纠纷、刑事辩护、知识产权、公司经营、房产物权、债权债务、交通事故、消费维权、行政诉讼和遗产继承。提示词要求同一批问答覆盖不同的场景。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L29-L45"},{"id":"batch-size","title":"合成目标数与实际数量的差异","category":"样本合成","text":"每批请求目标为 5 条问答，脚本只接收去掉首尾空白后问题和答案都非空的条目。每批默认最多尝试 3 次，全部异常就返回空列表。有效返回条数可能少于目标，仅凭最终总数无法断定具体丢失原因。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L27-L78"},{"id":"synthetic-output","title":"合成文件与来源标记","category":"样本合成","text":"合成脚本的输出路径为 data/processed/synthesized.jsonl。每条补充问答用 instruction 和 output 保存问题与答案，input 留空，source 固定写成 synthetic，另外用 domain 记录该批次的生成领域。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L21-L75"},{"id":"synthetic-rescore","title":"单独评估合成数据","category":"样本合成","text":"生成补充问答后，可再次运行 src/score_quality.py。用 --input data/processed/synthesized.jsonl 指定合成数据，用 --output data/processed/synthesized_scored.jsonl 另存评分结果，便于和原始问答分开比较。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L54-L63"},{"id":"publish-split","title":"发布时的测试集划分与随机种子","category":"发布复现","text":"上传脚本默认留出 500 条样本作为测试集，通过 --test-size 指定条数。脚本先用随机种子 42 打乱有效记录，随后用相同的种子划分 train 和 test。复现相同的划分还要求输入记录及顺序一致。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/push_to_hf.py#L21-L45"},{"id":"publish-fields","title":"发布过滤条件与保留字段","category":"发布复现","text":"发布脚本读取 scored.jsonl，跳过包含 _error 的评分失败记录，没有按综合分达到 4 分筛选。保留 instruction、input、output、source 和 complexity、clarity、informativeness 七个字段，排除评分理由 reason。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/push_to_hf.py#L15-L45"},{"id":"publish-access","title":"上传目标与写入权限","category":"发布复现","text":"向自己的 Hugging Face 数据集仓库发布时，需要把有写入权限的令牌设为环境变量 HF_TOKEN。运行 scripts/push_to_hf.py 时用 --repo 指定目标，格式为用户名加斜杠和数据集名，记得把示例中的用户名替换为实际账户。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L65-L71"},{"id":"write-mode","title":"覆盖风险与版本留存","category":"发布复现","text":"重新构建会覆盖清洗结果 legal_sft.jsonl，重新合成会覆盖补充样本 synthesized.jsonl。评分脚本默认采用追加模式写入 scored.jsonl，按问题文本跳过之前成功评分的记录。比较批次前应备份需要保留的版本。","url":"https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/data/README.md#L7-L14"}],"report":{"digest":"1f68ab55e646d1519e0dd0cb3a517da22e4d7597213d4e08fde06174aa41dbe8","modes":["BM25","BGE","RRF","Rerank"],"n":32,"answerable":24,"summary":{"BM25":{"hit1":18,"hit5":22,"mrr5":0.8194},"BGE":{"hit1":21,"hit5":24,"mrr5":0.925},"RRF":{"hit1":21,"hit5":24,"mrr5":0.9097},"Rerank":{"hit1":23,"hit5":24,"mrr5":0.9688}},"threshold":0.3,"rejected":4,"falseRejections":4,"p50":2344.0,"p95":2758.0,"rows":[{"question":"法律问答是那个网页爬虫抓来的吗？","expected":["seed-origin"],"type":"同义改写","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["seed-origin","synthetic-results","synthetic-domains","synthetic-rescore","csv-inspection"],"BGE":["seed-origin","publish-access","score-window","score-resume","batch-size"],"RRF":["seed-origin","synthetic-domains","batch-size","synthetic-output","synthetic-rescore"],"Rerank":["seed-origin","synthetic-domains","exact-dedup","synthetic-results","csv-inspection"]},"ms":2352.0,"bestScore":0.97767,"rejected":false},{"question":"拿到仓库后，按什么顺序从头跑出训练文件？","expected":["quick-start"],"type":"操作复现","ranks":{"BM25":2,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["near-dedup","quick-start","score-resume","build-summary","publish-split"],"BGE":["quick-start","publish-access","publish-split","score-resume","change-input"],"RRF":["quick-start","score-resume","near-dedup","publish-split","publish-access"],"Rerank":["quick-start","score-resume","near-dedup","publish-access","publish-split"]},"ms":2344.0,"bestScore":0.009729,"rejected":true},{"question":"下载时把 --limit 设成 0 会把全部拉下来吗？","expected":["download-limit"],"type":"易混参数","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["download-limit","dedup-options","column-match","publish-access","batch-size"],"BGE":["download-limit","publish-access","publish-fields","score-window","write-mode"],"RRF":["download-limit","publish-access","column-match","batch-size","score-window"],"Rerank":["download-limit","column-match","dedup-options","publish-access","write-mode"]},"ms":2400.0,"bestScore":0.067367,"rejected":true},{"question":"改用自己收集的 CSV，除了输入路径还要改哪个来源字段？","expected":["change-input"],"type":"操作复现","ranks":{"BM25":3,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["synthetic-output","publish-fields","change-input","alpaca","exact-dedup"],"BGE":["change-input","publish-access","synthetic-output","download-limit","alpaca"],"RRF":["change-input","synthetic-output","alpaca","publish-access","publish-fields"],"Rerank":["change-input","synthetic-output","near-dedup","publish-fields","seed-origin"]},"ms":2443.2,"bestScore":0.73757,"rejected":false},{"question":"检查 CSV 看到的重复数，怎么跟后面清洗时对不上？","expected":["csv-inspection"],"type":"同义改写","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["csv-inspection","quick-start","chart-count","seed-origin","change-input"],"BGE":["csv-inspection","exact-dedup","filter-funnel","score-resume","dedup-options"],"RRF":["csv-inspection","exact-dedup","dedup-options","change-input","write-mode"],"Rerank":["csv-inspection","write-mode","exact-dedup","synthetic-results","synthetic-rescore"]},"ms":2353.9,"bestScore":0.959761,"rejected":false},{"question":"近似去重多删了多少条？","expected":["filter-funnel"],"type":"数字核对","ranks":{"BM25":2,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["dedup-options","filter-funnel","download-limit","near-dedup","exact-dedup"],"BGE":["filter-funnel","dedup-options","exact-dedup","score-resume","csv-inspection"],"RRF":["filter-funnel","dedup-options","exact-dedup","near-dedup","synthetic-results"],"Rerank":["filter-funnel","exact-dedup","near-dedup","synthetic-results","dedup-options"]},"ms":2228.3,"bestScore":0.99632,"rejected":false},{"question":"两万条数据最后留下多少？保留率是多少？","expected":["filter-funnel","build-summary"],"type":"数字核对","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["filter-funnel","download-limit","build-summary","score-resume","quick-start"],"BGE":["build-summary","filter-funnel","score-window","synthetic-results","batch-size"],"RRF":["filter-funnel","build-summary","score-resume","synthetic-results","download-limit"],"Rerank":["build-summary","filter-funnel","synthetic-results","two-thresholds","download-limit"]},"ms":2281.4,"bestScore":0.9885,"rejected":false},{"question":"一个问题和一段回答平均各有多长？","expected":["build-summary"],"type":"数字核对","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["build-summary","score-resume","seed-sampling","exact-dedup","two-thresholds"],"BGE":["build-summary","length-gate","two-thresholds","judge-metrics","batch-size"],"RRF":["build-summary","two-thresholds","length-gate","score-resume","judge-metrics"],"Rerank":["build-summary","length-gate","score-window","two-thresholds","synthetic-results"]},"ms":2225.0,"bestScore":0.888783,"rejected":false},{"question":"只多了几个空格或把字母换成全角，清洗过程怎么处理？","expected":["normalize"],"type":"同义改写","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["normalize","dedup-options","near-dedup","batch-size","score-error"],"BGE":["normalize","filter-funnel","near-dedup","exact-dedup","length-gate"],"RRF":["normalize","near-dedup","batch-size","write-mode","exact-dedup"],"Rerank":["normalize","exact-dedup","near-dedup","csv-inspection","write-mode"]},"ms":2385.9,"bestScore":0.349384,"rejected":false},{"question":"问题相同但答案不同，精确去重会把它们合并吗？","expected":["exact-dedup"],"type":"易混概念","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["exact-dedup","csv-inspection","filter-funnel","score-window","publish-split"],"BGE":["exact-dedup","synthetic-rescore","synthetic-domains","synthetic-results","batch-size"],"RRF":["exact-dedup","csv-inspection","synthetic-domains","score-resume","dedup-options"],"Rerank":["exact-dedup","column-match","filter-funnel","score-resume","score-window"]},"ms":2275.0,"bestScore":0.990657,"rejected":false},{"question":"如果 LSH 查到了相似记录，保留先来的还是后来的？","expected":["near-dedup"],"type":"实现细节","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["near-dedup","dedup-options","build-summary","publish-fields","score-window"],"BGE":["near-dedup","score-resume","publish-split","change-input","write-mode"],"RRF":["near-dedup","write-mode","score-window","dedup-options","filter-funnel"],"Rerank":["near-dedup","score-resume","write-mode","score-window","column-match"]},"ms":2241.1,"bestScore":0.880312,"rejected":false},{"question":"只想做一次不启用 MinHash 的对照实验，用哪个参数？","expected":["dedup-options"],"type":"操作复现","ranks":{"BM25":null,"BGE":2,"RRF":4,"Rerank":1},"top":{"BM25":["download-limit","score-error","near-dedup","synthetic-results","synthetic-output"],"BGE":["near-dedup","dedup-options","batch-size","synthetic-results","seed-sampling"],"RRF":["near-dedup","score-error","synthetic-results","dedup-options","synthetic-rescore"],"Rerank":["dedup-options","near-dedup","score-error","synthetic-results","column-match"]},"ms":2322.9,"bestScore":0.161022,"rejected":true},{"question":"长度上限是针对问题还是回答？中文字符最少占几成？","expected":["length-gate"],"type":"易混参数","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["length-gate","chart-files","download-limit","filter-funnel","build-summary"],"BGE":["length-gate","batch-size","build-summary","seed-origin","score-window"],"RRF":["length-gate","build-summary","chart-files","download-limit","seed-origin"],"Rerank":["length-gate","score-window","two-thresholds","exact-dedup","chart-files"]},"ms":2478.4,"bestScore":0.92804,"rejected":false},{"question":"Alpaca 数据的 input 为什么是空的，问题放在哪一列？","expected":["alpaca"],"type":"实现细节","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["alpaca","change-input","synthetic-rescore","column-match","batch-size"],"BGE":["alpaca","batch-size","normalize","synthetic-output","seed-origin"],"RRF":["alpaca","batch-size","change-input","synthetic-output","seed-origin"],"Rerank":["alpaca","synthetic-output","change-input","column-match","normalize"]},"ms":2513.1,"bestScore":0.450476,"rejected":false},{"question":"综合分和复杂度都用 4 分作门槛，有什么区别？","expected":["two-thresholds"],"type":"易混概念","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["two-thresholds","chart-count","publish-fields","judge-metrics","chart-files"],"BGE":["two-thresholds","judge-metrics","chart-count","seed-sampling","batch-size"],"RRF":["two-thresholds","chart-count","judge-metrics","publish-fields","seed-sampling"],"Rerank":["two-thresholds","judge-metrics","chart-count","synthetic-results","publish-fields"]},"ms":3132.3,"bestScore":0.997783,"rejected":false},{"question":"一条 1800 字的回复送去打分，模型会看到全文吗？","expected":["score-window"],"type":"易混参数","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["score-window","alpaca","exact-dedup","dedup-options","judge-metrics"],"BGE":["score-window","score-resume","judge-metrics","publish-split","write-mode"],"RRF":["score-window","judge-metrics","exact-dedup","publish-fields","score-error"],"Rerank":["score-window","score-resume","write-mode","judge-metrics","near-dedup"]},"ms":2758.0,"bestScore":0.953976,"rejected":false},{"question":"打分跑了一半断了，重启时凭什么判断哪条已完成？","expected":["score-resume"],"type":"同义改写","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["score-resume","score-window","judge-metrics","seed-sampling","near-dedup"],"BGE":["score-resume","score-run","score-window","score-error","dedup-options"],"RRF":["score-resume","score-window","dedup-options","judge-metrics","publish-split"],"Rerank":["score-resume","score-window","score-run","near-dedup","publish-fields"]},"ms":2418.8,"bestScore":0.775209,"rejected":false},{"question":"评分接口一直超时，会试几次，结果里怎么标记？","expected":["score-error"],"type":"实现细节","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["score-error","score-window","score-run","write-mode","synthetic-output"],"BGE":["score-error","score-resume","score-window","score-run","publish-fields"],"RRF":["score-error","score-window","score-run","score-resume","publish-fields"],"Rerank":["score-error","score-window","write-mode","score-resume","score-run"]},"ms":2479.8,"bestScore":0.993418,"rejected":false},{"question":"画综合分分布时，高分占比的分母算哪些记录？","expected":["chart-count"],"type":"易混概念","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["chart-count","two-thresholds","chart-files","publish-fields","length-gate"],"BGE":["chart-count","two-thresholds","publish-split","chart-files","score-window"],"RRF":["chart-count","two-thresholds","chart-files","publish-split","publish-fields"],"Rerank":["chart-count","two-thresholds","chart-files","publish-fields","seed-sampling"]},"ms":2351.5,"bestScore":0.992374,"rejected":false},{"question":"合成的 998 条算进 19,332 条了吗？","expected":["synthetic-results"],"type":"数字核对","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["synthetic-results","filter-funnel","build-summary","seed-sampling","two-thresholds"],"BGE":["synthetic-results","filter-funnel","batch-size","build-summary","seed-sampling"],"RRF":["synthetic-results","filter-funnel","build-summary","batch-size","seed-sampling"],"Rerank":["synthetic-results","filter-funnel","build-summary","two-thresholds","batch-size"]},"ms":2242.2,"bestScore":0.999482,"rejected":false},{"question":"生成新问答每一批要抽几个示例？","expected":["seed-sampling"],"type":"数字核对","ranks":{"BM25":null,"BGE":5,"RRF":4,"Rerank":1},"top":{"BM25":["synthetic-domains","seed-origin","synthetic-results","synthetic-rescore","synthetic-output"],"BGE":["batch-size","length-gate","synthetic-rescore","synthetic-domains","seed-sampling"],"RRF":["synthetic-domains","synthetic-rescore","synthetic-results","seed-sampling","seed-origin"],"Rerank":["seed-sampling","batch-size","synthetic-results","synthetic-domains","synthetic-output"]},"ms":2334.5,"bestScore":0.579222,"rejected":false},{"question":"明明指定了生成目标，为什么最终条数可能不够？","expected":["batch-size"],"type":"同义改写","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["batch-size","build-summary","publish-access","synthetic-results","download-limit"],"BGE":["batch-size","seed-sampling","score-window","synthetic-results","build-summary"],"RRF":["batch-size","build-summary","synthetic-results","publish-access","download-limit"],"Rerank":["batch-size","synthetic-results","publish-access","two-thresholds","build-summary"]},"ms":2283.1,"bestScore":0.426699,"rejected":false},{"question":"测试集默认留多少条？","expected":["publish-split"],"type":"数字核对","ranks":{"BM25":1,"BGE":1,"RRF":1,"Rerank":1},"top":{"BM25":["publish-split","download-limit","seed-origin","publish-access","dedup-options"],"BGE":["publish-split","batch-size","score-window","score-error","score-resume"],"RRF":["publish-split","batch-size","download-limit","build-summary","score-error"],"Rerank":["publish-split","synthetic-results","batch-size","build-summary","download-limit"]},"ms":2069.6,"bestScore":0.999015,"rejected":false},{"question":"上传到 Hugging Face 的只有综合分 4 分以上的记录吗？","expected":["publish-fields"],"type":"易混概念","ranks":{"BM25":3,"BGE":2,"RRF":3,"Rerank":4},"top":{"BM25":["two-thresholds","chart-count","publish-fields","download-limit","publish-access"],"BGE":["chart-count","publish-fields","publish-split","two-thresholds","score-window"],"RRF":["chart-count","two-thresholds","publish-fields","download-limit","publish-split"],"Rerank":["chart-count","download-limit","publish-access","publish-fields","two-thresholds"]},"ms":2226.2,"bestScore":0.086009,"rejected":true},{"question":"人工复核的准确率是多少？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":["download-limit","column-match"],"BGE":["synthetic-results","two-thresholds","judge-metrics","build-summary","batch-size"],"RRF":["column-match","synthetic-results","download-limit","two-thresholds","judge-metrics"],"Rerank":["synthetic-results","build-summary","two-thresholds","column-match","judge-metrics"]},"ms":2048.6,"bestScore":0.002941,"rejected":true},{"question":"这批数据微调后在法考客观题上提升了几个百分点？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":["seed-origin","build-summary","synthetic-rescore","csv-inspection","length-gate"],"BGE":["score-resume","judge-metrics","two-thresholds","score-window","seed-origin"],"RRF":["seed-origin","build-summary","synthetic-rescore","score-resume","chart-count"],"Rerank":["seed-origin","chart-count","judge-metrics","build-summary","synthetic-rescore"]},"ms":2402.9,"bestScore":0.002832,"rejected":true},{"question":"调用 DeepSeek 跑完这次评分实际花了多少人民币？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":["score-run","synthetic-results","judge-metrics","score-window","download-limit"],"BGE":["score-run","judge-metrics","score-resume","publish-fields","score-window"],"RRF":["score-run","judge-metrics","score-window","download-limit","publish-fields"],"Rerank":["score-run","judge-metrics","score-resume","write-mode","score-window"]},"ms":2276.9,"bestScore":0.511751,"rejected":false},{"question":"有多少条问答被单独判定为汉字占比不足？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":["length-gate","filter-funnel","chart-count","download-limit","synthetic-results"],"BGE":["length-gate","synthetic-domains","batch-size","score-window","seed-origin"],"RRF":["length-gate","chart-count","batch-size","synthetic-results","synthetic-domains"],"Rerank":["length-gate","filter-funnel","synthetic-results","two-thresholds","batch-size"]},"ms":2193.3,"bestScore":0.810291,"rejected":false},{"question":"合成的 998 条里面劳动纠纷占多少条？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":["synthetic-results","synthetic-domains","download-limit","filter-funnel","two-thresholds"],"BGE":["synthetic-results","synthetic-domains","batch-size","build-summary","two-thresholds"],"RRF":["synthetic-results","synthetic-domains","two-thresholds","batch-size","filter-funnel"],"Rerank":["synthetic-results","synthetic-domains","two-thresholds","download-limit","batch-size"]},"ms":2422.4,"bestScore":0.995767,"rejected":false},{"question":"MinHash 误删了多少对本来不同的问答？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":["near-dedup","csv-inspection","download-limit","exact-dedup","synthetic-domains"],"BGE":["filter-funnel","near-dedup","batch-size","score-window","length-gate"],"RRF":["near-dedup","filter-funnel","csv-inspection","score-resume","synthetic-results"],"Rerank":["filter-funnel","synthetic-results","exact-dedup","batch-size","score-window"]},"ms":2366.0,"bestScore":0.944084,"rejected":false},{"question":"项目组一共有几名标注员？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":[],"BGE":["batch-size","synthetic-domains","score-window","publish-access","csv-inspection"],"RRF":["batch-size","synthetic-domains","score-window","publish-access","csv-inspection"],"Rerank":["chart-count","synthetic-domains","column-match","batch-size","seed-sampling"]},"ms":2336.5,"bestScore":7.6e-05,"rejected":true},{"question":"明天北京的天气怎么样？","expected":[],"type":"无答案","ranks":{"BM25":null,"BGE":null,"RRF":null,"Rerank":null},"top":{"BM25":[],"BGE":["score-run","length-gate","synthetic-rescore","write-mode","batch-size"],"RRF":["score-run","length-gate","synthetic-rescore","write-mode","batch-size"],"Rerank":["normalize","write-mode","publish-access","score-resume","synthetic-results"]},"ms":2421.1,"bestScore":3.7e-05,"rejected":true}]}}</script>
+<script>/* Browser-only baseline. No access to expected labels, cached results or network. */
+function makeSearch(records) {
+  function terms(s) {
+    const norm = s
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/数据集|这批数据/g, " ")
+      .replace(/(\d),(?=\d{3})/g, "$1")
+      .replace(/打分/g, "评分")
+      .replace(/回复|回答/g, "答案")
+      .replace(/剔除|移除|删掉|删了|去掉/g, "删除")
+      .replace(/剩下|留下|留存/g, "保留")
+      .replace(/几条|多少条/g, " 条 ")
+      .replace(/每一批/g, "每批")
+      .replace(/抽取|抽出/g, "抽")
+      .replace(/([a-z_]+)-([a-z_]+)/g, "$1-$2 $1 $2")
+      .replace(
+        /多少|哪些|怎么|如何|是不是|是否|什么|请问|能否|可以|一个|几个|为什么|有没有|默认的/g,
+        " ",
+      )
+      .replace(/[的了吗呢呀啊还都和与是把为会有]/g, " ");
+    const out = [];
+    for (const m of norm.matchAll(/[a-z_][a-z_\d-]*|\d+(?:\.\d+)?|[\u3400-\u9fff]+/gu)) {
+      const w = m[0];
+      if (/^[a-z_\d]/.test(w)) out.push(w);
+      else {
+        for (let i = 0; i < w.length - 1; i++) out.push(w.slice(i, i + 2));
+        if (w.length === 1 && "字条分".includes(w)) out.push(w);
+      }
+    }
+    return out;
+  }
+  const df = new Map();
+  const index = records.map((doc) => {
+    const words = terms(doc.title + " " + doc.title + " " + doc.text);
+    const tf = new Map();
+    words.forEach((w) => tf.set(w, (tf.get(w) || 0) + 1));
+    tf.forEach((_, w) => df.set(w, (df.get(w) || 0) + 1));
+    return { id: doc.id, tf, n: words.length };
+  });
+  const avg = index.reduce((n, d) => n + d.n, 0) / index.length;
+  const idf = (w) =>
+    Math.log(1 + (index.length - (df.get(w) || 0) + 0.5) / ((df.get(w) || 0) + 0.5));
+  return (query) => {
+    const t = performance.now(),
+      q = [...new Set(terms(query))];
+    const known = q.filter((w) => df.has(w));
+    const rows = index
+      .map(({ id, tf, n }) => {
+        const matched = known.filter((w) => tf.has(w));
+        const score = matched.reduce((s, w) => {
+          const freq = tf.get(w);
+          return s + (idf(w) * freq * 2.5) / (freq + 1.5 * (0.25 + (0.75 * n) / avg));
+        }, 0);
+        return { id, score, matched };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+    const best = rows[0];
+    const coverage = best ? best.matched.length / Math.max(known.length, 1) : 0;
+    // Require lexical evidence, including coverage of query terms absent from this corpus.
+    const doc = records.find((d) => d.id === best?.id);
+    const quantitative =
+      /多少钱|多少条|条数|几条|多少对|几名|占几成|准确率|花[了费]|几次|占比/.test(query);
+    const missingUnit =
+      quantitative &&
+      (!/[\d一二三四五六七八九十百]/.test(doc?.text || "") ||
+        (/花[了费]|人民币|费用|多少钱/.test(query) && !/[元￥$]/.test(doc?.text || "")));
+    const refused =
+      !best ||
+      missingUnit ||
+      best.score < 2.6 ||
+      coverage < 0.3 ||
+      best.matched.length / Math.max(q.length, 1) < 0.15 ||
+      (best.matched.length < 2 && q.length > 3);
+    return { rows, refused, ms: performance.now() - t };
+  };
+}
+if (typeof module !== "undefined") module.exports = makeSearch;
+</script>
+<script>"use strict";
+const $ = (s) => document.querySelector(s);
+const { docs, report } = JSON.parse($("#bundle").textContent);
+const byId = new Map(docs.map((d) => [d.id, d]));
+const mode = document.documentElement.dataset.mode;
+const offline = mode === "static";
+const runSearch = makeSearch(docs);
+const countFiles = new Set(docs.map((d) => d.url.split("#")[0])).size;
+const esc = (v) =>
+  String(v)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const num = (v) => String(v).padStart(2, "0");
+const filename = (d) => d.url.split("/").slice(7).join("/").split("#")[0];
+const lineNo = (d) => d.url.split("#")[1]?.replaceAll("L", "") || "";
+const srcLink = (d) =>
+  d.url.startsWith("https://github.com/noah-white-python/legal-sft-dataset/blob/")
+    ? esc(d.url.replace(".md#", ".md?plain=1#"))
+    : "#";
+const ext = 'target="_blank" rel="noopener noreferrer"';
+const shapes = {
+  search: '<circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/>',
+  arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  next: '<path d="m9 6 6 6-6 6"/>',
+  out: '<path d="M14 4h6v6M20 4 9 15M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>',
+  copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>',
+  answer: '<path d="M9 3q1.1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm10 0v6m-3-3h6m-4 11v4m-2-2h4"/>',
+  papers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  git: '<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.13c-3.22.7-3.89-1.35-3.89-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.28 3.4.98.11-.75.41-1.27.74-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.46-2.3 1.2-3.1-.12-.29-.52-1.47.12-3.06 0 0 .98-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.19-1.49 3.16-1.18 3.16-1.18.65 1.59.25 2.77.13 3.06.75.8 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.07.78 2.16v3.1c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/>',
+};
+function icon(name, size = 18) {
+  return (
+    '<svg viewBox="0 0 24 24" width="' +
+    size +
+    '" height="' +
+    size +
+    '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    shapes[name] +
+    "</svg>"
+  );
+}
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((e) => (e.innerHTML = icon(e.dataset.icon, e.dataset.icon === "search" ? 21 : 17)));
+$("#status").textContent = offline ? "本地离线" : mode === "generate" ? "联网生成" : "本地模型";
+$("#intro").textContent =
+  mode === "generate"
+    ? "提交后，问题和证据会发给 DeepSeek，可能产生费用。"
+    : "在 " +
+      countFiles +
+      " 份项目文件、" +
+      docs.length +
+      " 条证据中，追溯中文法律 SFT 数据的清洗、评分与发布过程。";
+$("#footnote").textContent = offline
+  ? "浏览器内检索与摘录 · 不调用大模型"
+  : mode === "generate"
+    ? "BGE 混合检索与重排 · DeepSeek 生成"
+    : "BGE 混合检索与重排 · 本地摘录";
+const examples = [
+  ["清洗明细", "近似去重多删了多少条？"],
+  ["两种 4 分门槛", "综合分和复杂度都用 4 分作门槛，有什么区别？"],
+  ["合成样本归属", "合成的 998 条算进 19,332 条了吗？"],
+  ["测试集划分", "测试集默认留多少条？"],
+  ["试试拒答", "人工复核的准确率是多少？"],
+];
+$("#examples").innerHTML = examples
+  .map(
+    ([name, q], i) =>
+      '<button type="button" title="' +
+      esc(q) +
+      '" data-example="' +
+      i +
+      '">' +
+      esc(name) +
+      "</button>",
+  )
+  .join("");
+function wave() {
+  const c = $("#wave"),
+    ctx = c.getContext("2d"),
+    w = c.clientWidth,
+    h = c.clientHeight;
+  if (!w || !h) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = w * dpr;
+  c.height = h * dpr;
+  ctx.scale(dpr, dpr);
+  const x0 = w * (w < 700 ? 0.44 : 0.38),
+    width = w - x0,
+    columns = Math.ceil(width / 6);
+  ctx.globalCompositeOperation = "lighter";
+  for (let j = 0; j < 51; j++) {
+    const t = j / 50;
+    for (let k = 0; k <= columns; k++) {
+      const x = k / columns;
+      const y =
+        h *
+        (0.49 +
+          0.44 * (t - 0.5) +
+          0.14 * Math.sin(x * 6.3 - t * 4 + 0.3) +
+          0.192 * Math.sin(x * 8.1 + 1.5 * t - 0.52) -
+          0.16 * x);
+      const fade = Math.min(1, x * 2.3) * Math.max(0, 1 - Math.abs(0.48 - t) * 1.92);
+      const v = (Math.sin(t * 4 + x * 12) + 1) / 2;
+      const a = (0.12 + 0.56 * v) * fade * (w < 700 ? 0.43 : 1);
+      ctx.fillStyle =
+        "rgba(" + Math.round(43 + 140 * v) + ",242," + Math.round(187 - v * 92) + "," + a + ")";
+      ctx.beginPath();
+      ctx.arc(x0 + x * width, y, 0.72 + v * 0.67, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+}
+new ResizeObserver(wave).observe($("#wave"));
+function show(view) {
+  for (const v of ["ask", "library", "bench"]) $("#" + v).hidden = v !== view;
+  document.querySelectorAll("nav button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.view === view);
+    b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false");
+  });
+  window.scrollTo(0, 0);
+}
+function dialog(tag, html) {
+  $("#dialogInner").innerHTML =
+    '<div class="line"><span class="tag">' +
+    esc(tag) +
+    '</span><button type="button" class="close" aria-label="关闭">' +
+    icon("x") +
+    "</button></div>" +
+    html;
+  if (!$("#detail").open) $("#detail").showModal();
+  $("#detail").scrollTop = 0;
+}
+function evidence(d) {
+  dialog(
+    d.category,
+    "<h2>" +
+      esc(d.title) +
+      "</h2><p>" +
+      esc(d.text) +
+      '</p><hr><b>核对原始文件</b><span class="code">' +
+      esc(d.url.split("/").slice(7).join("/").split("#")[0]) +
+      " · " +
+      esc(lineNo(d)) +
+      ' 行</span><p class="note">上文按公开项目材料整理，内容经过归纳。原文固定在提交 39e4df9。</p><a class="plain" href="' +
+      srcLink(d) +
+      '" ' +
+      ext +
+      ">在 GitHub 查看对应行 " +
+      icon("out", 15) +
+      "</a>",
+  );
+}
+$("#detail").addEventListener("click", (e) => {
+  if (e.target === $("#detail") || e.target.closest(".close")) $("#detail").close();
+});
+function flow(doc) {
+  if (!doc || doc.id !== "filter-funnel") return "";
+  const nums = [...doc.text.matchAll(/\d{1,2},\d{3}/g)].map((m) => m[0]);
+  if (nums.length !== 4) return "";
+  return (
+    '<div class="flow">' +
+    ["原始问答", "精确去重后", "近似去重后", "最终保留"]
+      .map((s, i) => "<div><small>" + s + "</small><b>" + nums[i] + "</b></div>")
+      .join("") +
+    "</div>"
+  );
+}
+function srcRows(rows) {
+  return rows
+    .map(({ id, score }, i) => {
+      const d = byId.get(id);
+      return (
+        '<button class="src" data-doc="' +
+        esc(id) +
+        '"><span class="order">' +
+        num(i + 1) +
+        "</span><span><b>" +
+        esc(d.title) +
+        "</b><small>" +
+        esc(filename(d)) +
+        " · " +
+        (offline ? "BM25 " : "重排 ") +
+        score.toFixed(offline ? 2 : 3) +
+        '</small></span><span data-icon="next">' +
+        icon("next", 16) +
+        "</span></button>"
+      );
+    })
+    .join("");
+}
+let last = null,
+  copyText = "",
+  serial = 0;
+function render(q, result) {
+  const { rows, ms, refused, answer } = result;
+  const top = byId.get(rows[0]?.id);
+  const text = refused
+    ? "现有证据不足以回答这个问题。请核对候选资料，或改问数据来源、清洗规则和评分方法。"
+    : answer || top.text;
+  const title = refused ? "没有找到足够依据" : answer ? "基于检索资料的回答" : top.title;
+  const body = answer
+    ? esc(text).replace(/\[(\d+)\]/g, (s, n) =>
+        rows[n - 1]
+          ? '<button class="cite" data-doc="' + esc(rows[n - 1].id) + '">' + s + "</button>"
+          : s,
+      )
+    : esc(text).replace(/\d[\d,]*(?:\.\d+)?%?/g, (x) => "<strong>" + x + "</strong>");
+  const badge = refused ? "暂不作答" : answer ? "DeepSeek" : "证据摘录";
+  copyText =
+    q +
+    "\n" +
+    text +
+    (refused
+      ? ""
+      : "\n" +
+        rows
+          .slice(0, answer ? rows.length : 1)
+          .map((r, i) => "[" + (i + 1) + "] " + byId.get(r.id).url)
+          .join("\n"));
+  last = { q, ...result };
+  const info = offline ? "中文双字组 BM25" : "BGE + BM25 → RRF → 重排";
+  const links =
+    !refused && !answer
+      ? '<button class="proof" data-doc="' +
+        esc(top.id) +
+        '">' +
+        icon("papers", 16) +
+        " " +
+        esc(filename(top)) +
+        " · 第 " +
+        esc(lineNo(top)) +
+        " 行 " +
+        icon("next", 13) +
+        "</button>"
+      : "";
+  $("#answerArea").innerHTML =
+    '<article class="panel answer"><div class="head"><div class="cap">' +
+    icon("answer", 21) +
+    ' 问答结果 <span class="' +
+    (refused ? "fail" : "tag") +
+    '">' +
+    badge +
+    '</span></div><button id="copy" class="copy">' +
+    icon("copy", 15) +
+    " 复制</button></div>" +
+    '<div class="grow"><h2>' +
+    esc(title) +
+    "</h2><p>" +
+    body +
+    (!refused && !answer
+      ? '<button class="cite" data-doc="' + esc(top.id) + '">[1]</button>'
+      : "") +
+    "</p>" +
+    (!refused && !answer ? flow(top) : "") +
+    links +
+    "</div>" +
+    '<div class="summary">' +
+    icon("clock", 15) +
+    " " +
+    (ms < 0.1 ? "&lt;0.1" : ms.toFixed(1)) +
+    " ms <b>·</b> " +
+    info +
+    "<button data-trace>检索详情 ↗</button></div></article>" +
+    '<aside class="panel evidence"><div class="head"><div class="cap">' +
+    icon("papers", 22) +
+    ' 候选证据 <span class="num">' +
+    rows.length +
+    '</span></div><span class="hint">按相关性排序</span></div>' +
+    (rows.length
+      ? srcRows(rows.slice(0, 3))
+      : '<p class="note" style="margin:24px 0">没有匹配的片段。</p>') +
+    (rows.length > 3
+      ? '<button class="plain wide" data-more>查看全部 ' +
+        rows.length +
+        " 条候选 " +
+        icon("arrow", 15) +
+        "</button>"
+      : '<button class="plain wide" data-view="library">浏览证据库 ' +
+        icon("arrow", 15) +
+        "</button>") +
+    "</aside>";
+}
+async function ask(q) {
+  q = q.trim();
+  if (!q) {
+    $("#query").focus();
+    return;
+  }
+  const n = ++serial;
+  $("#query").value = q;
+  $("#clear").hidden = false;
+  if (offline) {
+    render(q, runSearch(q));
+    return;
+  }
+  $("#answerArea").innerHTML = '<div class="panel full">正在本机检索与重排…</div>';
+  $(".submit").disabled = true;
+  try {
+    const res = await fetch("/api/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ q }),
+    });
+    if (!res.ok) throw Error("Request failed");
+    const result = await res.json();
+    if (serial === n) render(q, result);
+  } catch (e) {
+    if (serial === n)
+      $("#answerArea").innerHTML =
+        '<div class="panel full">查询失败。请检查本机服务或模型配置，重新提交。</div>';
+  } finally {
+    if (serial === n) $(".submit").disabled = false;
+  }
+}
+$("#search").onsubmit = (e) => {
+  e.preventDefault();
+  ask($("#query").value);
+};
+$("#query").oninput = () => ($("#clear").hidden = !$("#query").value);
+$("#clear").onclick = () => {
+  $("#query").value = "";
+  $("#clear").hidden = true;
+  $("#query").focus();
+};
+function library(category = "全部") {
+  const cats = ["全部", ...new Set(docs.map((d) => d.category))];
+  $("#sourceMeta").textContent =
+    docs.length + " 条整理笔记 · " + countFiles + " 份公开文件 · 点击卡片核对源码或报告";
+  $("#filters").innerHTML = cats
+    .map(
+      (x) =>
+        '<button class="' +
+        (x === category ? "on" : "") +
+        '" data-category="' +
+        esc(x) +
+        '">' +
+        esc(x) +
+        "</button>",
+    )
+    .join("");
+  const q = $("#libQuery").value.trim().toLowerCase();
+  const subset = docs.filter(
+    (d) =>
+      (category === "全部" || category === d.category) &&
+      [d.text, d.title, filename(d)].join(" ").toLowerCase().includes(q),
+  );
+  $("#catalog").innerHTML =
+    subset
+      .map(
+        (d) =>
+          '<button class="record" data-doc="' +
+          esc(d.id) +
+          '"><span class="line"><span class="tag">' +
+          esc(d.category) +
+          "</span>" +
+          icon("next", 15) +
+          "</span><h3>" +
+          esc(d.title) +
+          "</h3><p>" +
+          esc(d.text) +
+          '</p><span class="code">' +
+          esc(filename(d)) +
+          " · L" +
+          esc(lineNo(d)) +
+          "</span></button>",
+      )
+      .join("") || '<p class="note">没有匹配的证据，请更换筛选条件。</p>';
+}
+$("#libQuery").oninput = () => library($("#filters .on")?.dataset.category);
+function bench() {
+  if (!report) {
+    $("#benchMeta").textContent =
+      "运行 python demo/lab.py eval 和 python demo/pack.py 后可查看结果。";
+    $("#export").hidden = true;
+    return;
+  }
+  const { answerable: n, n: total, modes, summary, rows, threshold, p50, p95 } = report;
+  $("#benchMeta").textContent =
+    "Python 实测快照 · " +
+    n +
+    " 道有答案题 + " +
+    (total - n) +
+    " 道无答案题 · 点击题目对照每一路的结果";
+  const rate = (a, b) => ((100 * a) / b).toFixed(1) + "%";
+  $("#benchContent").innerHTML =
+    '<div class="results"><article class="board"><h2>证据检索对照</h2><div class="scroll"><table><thead><tr><th>检索方法</th><th>Hit@1</th><th>Hit@5</th><th>MRR@5</th></tr></thead><tbody>' +
+    modes
+      .map((m, i) => {
+        const s = summary[m];
+        return (
+          "<tr><td>" +
+          ["BM25", "BGE 向量", "RRF 融合", "融合 + 重排"][i] +
+          '</td><td><div class="scorebar"><span><b style="width:' +
+          rate(s.hit1, n) +
+          '"></b></span>' +
+          rate(s.hit1, n) +
+          "</div></td><td>" +
+          rate(s.hit5, n) +
+          "</td><td>" +
+          s.mrr5.toFixed(3) +
+          "</td></tr>"
+        );
+      })
+      .join("") +
+    '</tbody></table></div><p class="note">按标注的证据 ID 判定命中，统计拒答前的排名。MRR@5 是首个命中名次倒数的平均值，前五未命中记 0。</p></article>' +
+    '<article class="board"><div class="line"><h2>拒答阈值实验</h2><button class="question reset" id="reset">恢复默认</button></div>' +
+    '<div class="line cutoff"><input type="range" min="0" max="1" step="0.01" value="' +
+    threshold +
+    '" id="limit" aria-label="模拟拒答阈值"><output id="cut" for="limit"></output></div>' +
+    '<p class="note">首条重排分低于阈值时拒答。拖动可模拟误拒与漏拒，仅影响本页，导出保留原始结果。</p>' +
+    '<div class="stat"><div><strong id="reject"></strong><small>无答案题正确拒答</small></div><div><strong id="miss"></strong><small>有答案题被误拒</small></div></div>' +
+    '<div class="stat"><div><strong>' +
+    p50 +
+    " ms</strong><small>检索与重排 P50</small></div><div><strong>" +
+    p95 +
+    " ms</strong><small>检索与重排 P95</small></div></div></article></div>" +
+    '<div class="actions">' +
+    ["全部问题", "重排未排第一", "无答案题", "拒答错误"]
+      .map(
+        (s, i) =>
+          '<button data-group="' + i + '" class="' + (!i ? "on" : "") + '">' + s + "</button>",
+      )
+      .join("") +
+    "</div>" +
+    '<div class="board"><div class="scroll"><table><thead><tr><th>问题</th><th>BM25</th><th>BGE</th><th>融合</th><th>重排</th><th>首条分数</th><th>阈值判定</th></tr></thead><tbody id="tests"></tbody></table></div>' +
+    '<p class="note">数字表示首个预期证据的名次。横线表示前五未命中或题目没有标准证据。测试题由语料构造，未做独立盲测。预热后每题测一次，不含生成。此页展示本地 Python 测试记录，首页按当前运行模式实时检索。</p></div>';
+  $("#limit").oninput = () => group(Number($(".actions .on")?.dataset.group || 0));
+  $("#reset").onclick = () => {
+    $("#limit").value = threshold;
+    $("#limit").oninput();
+  };
+  group(0);
+}
+function group(i) {
+  const cutoff = Number($("#limit").value);
+  const rejects = (r) => r.bestScore === null || r.bestScore < cutoff;
+  $("#cut").textContent = cutoff.toFixed(2);
+  $("#reject").textContent =
+    report.rows.filter((r) => !r.expected.length && rejects(r)).length +
+    " / " +
+    (report.n - report.answerable);
+  $("#miss").textContent =
+    report.rows.filter((r) => r.expected.length && rejects(r)).length + " / " + report.answerable;
+  document
+    .querySelectorAll("[data-group]")
+    .forEach((b) => b.classList.toggle("on", Number(b.dataset.group) === i));
+  $("#tests").innerHTML =
+    report.rows
+      .map((r, j) => {
+        const normal = !!r.expected.length,
+          good = rejects(r) !== normal;
+        if (
+          (i === 1 && (!normal || r.ranks.Rerank === 1)) ||
+          (i === 2 && normal) ||
+          (i === 3 && good)
+        )
+          return "";
+        return (
+          '<tr><td><button class="question" data-case="' +
+          j +
+          '">' +
+          esc(r.question) +
+          "</button></td>" +
+          report.modes.map((m) => "<td>" + (r.ranks[m] || "—") + "</td>").join("") +
+          "<td>" +
+          (r.bestScore?.toFixed(3) ?? "—") +
+          '</td><td><span class="' +
+          (good ? "valid" : "fail") +
+          '">' +
+          (rejects(r) ? (normal ? "误拒" : "拒答") : normal ? "放行" : "未拒答") +
+          "</span></td></tr>"
+        );
+      })
+      .join("") || '<tr><td colspan="7">当前筛选无结果。</td></tr>';
+}
+function caseDetail(i) {
+  const r = report.rows[i];
+  dialog(
+    "实测记录 · " + r.type,
+    "<h2>" +
+      esc(r.question) +
+      "</h2><p>预期证据　" +
+      (r.expected.map((id) => esc(byId.get(id).title)).join(" 或 ") || "无") +
+      '</p><p class="note">暖机后检索与重排用时 ' +
+      r.ms +
+      " ms，未调用生成模型。展开结果可查看每条候选。</p><hr>" +
+      report.modes
+        .map(
+          (m) =>
+            '<details><summary style="cursor:pointer;padding:7px 0">' +
+            m +
+            "　" +
+            (r.ranks[m]
+              ? "第 " + r.ranks[m] + " 名"
+              : r.expected.length
+                ? "未命中"
+                : "无标准答案") +
+            "</summary><ol>" +
+            r.top[m]
+              .map(
+                (id) =>
+                  '<li><button class="question" data-doc="' +
+                  esc(id) +
+                  '">' +
+                  esc(byId.get(id).title) +
+                  "</button></li>",
+              )
+              .join("") +
+            "</ol></details>",
+        )
+        .join("") +
+      '<button class="plain wide" data-try="' +
+      i +
+      '">带入问答页 ' +
+      icon("arrow", 16) +
+      "</button>",
+  );
+}
+$("#export").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
+  );
+  a.download = "retrieval-report.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.view) show(d.view);
+  if (d.doc) evidence(byId.get(d.doc));
+  if (d.category) library(d.category);
+  if (d.group !== undefined) group(+d.group);
+  if (d.case !== undefined) caseDetail(+d.case);
+  if (d.try !== undefined) {
+    $("#detail").close();
+    show("ask");
+    const q = report.rows[+d.try].question;
+    if (mode === "generate") {
+      $("#query").value = q;
+      $("#clear").hidden = false;
+      $("#query").focus();
+    } else ask(q);
+  }
+  if (d.example !== undefined) {
+    if (mode === "generate") {
+      $("#query").value = examples[+d.example][1];
+      $("#clear").hidden = false;
+      $("#query").focus();
+    } else ask(examples[+d.example][1]);
+  }
+  if ("more" in d) dialog("候选证据", "<h2>" + esc(last.q) + "</h2>" + srcRows(last.rows));
+  if ("trace" in d) {
+    const matched = last.rows[0]?.matched;
+    dialog(
+      "检索详情",
+      "<h2>" +
+        esc(last.q) +
+        "</h2><p>" +
+        (offline
+          ? "本页用相邻汉字组成的词项及英文、数字实时计算 BM25，标题权重加倍。按匹配覆盖度、得分和数量单位做启发式拒答。仅展示首条笔记的原文摘录。"
+          : "在本机取词法与向量两路候选，按 RRF 融合，交叉编码器重排前 20 条。最高分低于设定阈值时不作答。") +
+        "</p>" +
+        (matched?.length
+          ? '<p class="note">首条匹配词　' + esc(matched.join(" · ")) + "</p>"
+          : "") +
+        '<p class="note">分数用于排序和筛选，不能当作正确率。' +
+        (offline ? "时间只计算浏览器内的检索和判定。" : "时间按服务端用时统计。") +
+        "</p><hr>" +
+        srcRows(last.rows),
+    );
+  }
+  if (b.id === "copy") {
+    try {
+      await navigator.clipboard.writeText(copyText);
+      b.textContent = "已复制";
+      setTimeout(() => (b.innerHTML = icon("copy", 15) + " 复制"), 1600);
+    } catch {
+      dialog("复制回答", '<p style="white-space:pre-line">' + esc(copyText) + "</p>");
+    }
+  }
+});
+library();
+bench();
+if (mode === "generate") {
+  $("#query").value = examples[0][1];
+  $("#answerArea").innerHTML =
+    '<div class="panel full">选择示例后点击检索，才会向模型服务提交请求。</div>';
+} else ask(examples[0][1]);
+</script>
+</body></html>

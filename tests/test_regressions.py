@@ -36,9 +36,7 @@ class CLITests(unittest.TestCase):
     def test_single_question_with_optional_checks(self):
         pipeline = ModuleType("pipeline")
         pipeline.RAGPipeline = Mock()
-        pipeline.low_confidence = Mock(return_value=False)
         llm = ModuleType("llm")
-        llm.verify_answer = Mock(return_value={"supported": True})
         spec = importlib.util.spec_from_file_location(
             "query_under_test", Path(__file__).resolve().parents[1] / "src" / "query.py"
         )
@@ -46,10 +44,9 @@ class CLITests(unittest.TestCase):
         with patch.dict(sys.modules, {"pipeline": pipeline, "llm": llm}):
             spec.loader.exec_module(query)
         pipe = pipeline.RAGPipeline.return_value
-        for flags in ([], ["--crag", "--check"]):
+        for flags in ([], ["--crag"], ["--check"], ["--crag", "--check"]):
             with self.subTest(flags=flags):
                 pipe.ask.reset_mock()
-                llm.verify_answer.reset_mock()
                 pipe.ask.return_value = ("question", [{"source": "sample.txt"}], iter(["answer"]))
                 with patch.object(sys, "argv", ["query.py", "question", *flags]), \
                      patch.object(config, "DEEPSEEK_API_KEY", "test-key"), \
@@ -57,8 +54,9 @@ class CLITests(unittest.TestCase):
                      patch.object(query, "print_sources"), patch("builtins.print"):
                     chunks_file.exists.return_value = True
                     query.main()
-                pipe.ask.assert_called_once_with("question", [], use_crag="--crag" in flags)
-                self.assertEqual(llm.verify_answer.call_count, int("--check" in flags))
+                pipe.ask.assert_called_once_with(
+                    "question", [], use_crag="--crag" in flags, use_check="--check" in flags
+                )
 
 
 if __name__ == "__main__":

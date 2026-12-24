@@ -1,0 +1,211 @@
+[
+  {
+    "question": "法律问答是那个网页爬虫抓来的吗？",
+    "expected": [
+      "seed-origin"
+    ],
+    "type": "同义改写"
+  },
+  {
+    "question": "拿到仓库后，按什么顺序从头跑出训练文件？",
+    "expected": [
+      "quick-start"
+    ],
+    "type": "操作复现"
+  },
+  {
+    "question": "下载时把 --limit 设成 0 会把全部拉下来吗？",
+    "expected": [
+      "download-limit"
+    ],
+    "type": "易混参数"
+  },
+  {
+    "question": "改用自己收集的 CSV，除了输入路径还要改哪个来源字段？",
+    "expected": [
+      "change-input"
+    ],
+    "type": "操作复现"
+  },
+  {
+    "question": "检查 CSV 看到的重复数，怎么跟后面清洗时对不上？",
+    "expected": [
+      "csv-inspection"
+    ],
+    "type": "同义改写"
+  },
+  {
+    "question": "近似去重多删了多少条？",
+    "expected": [
+      "filter-funnel"
+    ],
+    "type": "数字核对"
+  },
+  {
+    "question": "两万条数据最后留下多少？保留率是多少？",
+    "expected": [
+      "filter-funnel",
+      "build-summary"
+    ],
+    "type": "数字核对"
+  },
+  {
+    "question": "一个问题和一段回答平均各有多长？",
+    "expected": [
+      "build-summary"
+    ],
+    "type": "数字核对"
+  },
+  {
+    "question": "只多了几个空格或把字母换成全角，清洗过程怎么处理？",
+    "expected": [
+      "normalize"
+    ],
+    "type": "同义改写"
+  },
+  {
+    "question": "问题相同但答案不同，精确去重会把它们合并吗？",
+    "expected": [
+      "exact-dedup"
+    ],
+    "type": "易混概念"
+  },
+  {
+    "question": "如果 LSH 查到了相似记录，保留先来的还是后来的？",
+    "expected": [
+      "near-dedup"
+    ],
+    "type": "实现细节"
+  },
+  {
+    "question": "只想做一次不启用 MinHash 的对照实验，用哪个参数？",
+    "expected": [
+      "dedup-options"
+    ],
+    "type": "操作复现"
+  },
+  {
+    "question": "长度上限是针对问题还是回答？中文字符最少占几成？",
+    "expected": [
+      "length-gate"
+    ],
+    "type": "易混参数"
+  },
+  {
+    "question": "Alpaca 数据的 input 为什么是空的，问题放在哪一列？",
+    "expected": [
+      "alpaca"
+    ],
+    "type": "实现细节"
+  },
+  {
+    "question": "综合分和复杂度都用 4 分作门槛，有什么区别？",
+    "expected": [
+      "two-thresholds"
+    ],
+    "type": "易混概念"
+  },
+  {
+    "question": "一条 1800 字的回复送去打分，模型会看到全文吗？",
+    "expected": [
+      "score-window"
+    ],
+    "type": "易混参数"
+  },
+  {
+    "question": "打分跑了一半断了，重启时凭什么判断哪条已完成？",
+    "expected": [
+      "score-resume"
+    ],
+    "type": "同义改写"
+  },
+  {
+    "question": "评分接口一直超时，会试几次，结果里怎么标记？",
+    "expected": [
+      "score-error"
+    ],
+    "type": "实现细节"
+  },
+  {
+    "question": "画综合分分布时，高分占比的分母算哪些记录？",
+    "expected": [
+      "chart-count"
+    ],
+    "type": "易混概念"
+  },
+  {
+    "question": "合成的 998 条算进 19,332 条了吗？",
+    "expected": [
+      "synthetic-results"
+    ],
+    "type": "数字核对"
+  },
+  {
+    "question": "生成新问答每一批要抽几个示例？",
+    "expected": [
+      "seed-sampling"
+    ],
+    "type": "数字核对"
+  },
+  {
+    "question": "明明指定了生成目标，为什么最终条数可能不够？",
+    "expected": [
+      "batch-size"
+    ],
+    "type": "同义改写"
+  },
+  {
+    "question": "测试集默认留多少条？",
+    "expected": [
+      "publish-split"
+    ],
+    "type": "数字核对"
+  },
+  {
+    "question": "上传到 Hugging Face 的只有综合分 4 分以上的记录吗？",
+    "expected": [
+      "publish-fields"
+    ],
+    "type": "易混概念"
+  },
+  {
+    "question": "人工复核的准确率是多少？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "这批数据微调后在法考客观题上提升了几个百分点？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "调用 DeepSeek 跑完这次评分实际花了多少人民币？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "有多少条问答被单独判定为汉字占比不足？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "合成的 998 条里面劳动纠纷占多少条？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "MinHash 误删了多少对本来不同的问答？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "项目组一共有几名标注员？",
+    "expected": [],
+    "type": "无答案"
+  },
+  {
+    "question": "明天北京的天气怎么样？",
+    "expected": [],
+    "type": "无答案"
+  }
+]

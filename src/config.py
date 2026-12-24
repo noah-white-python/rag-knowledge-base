@@ -15,10 +15,10 @@ load_dotenv(ROOT_DIR / ".env")
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 
 
-EMBEDDING_MODEL = "BAAI/bge-small-zh-v1.5"
-RERANKER_MODEL = "BAAI/bge-reranker-base"
+EMBEDDING_MODEL = os.getenv("RAG_EMBEDDING_MODEL") or "BAAI/bge-small-zh-v1.5"
+RERANKER_MODEL = os.getenv("RAG_RERANKER_MODEL") or "BAAI/bge-reranker-base"
 
-LLM_MODEL = "deepseek-v4-flash"
+LLM_MODEL = os.getenv("RAG_LLM_MODEL") or "deepseek-v4-flash"
 LLM_BASE_URL = "https://api.deepseek.com"
 
 

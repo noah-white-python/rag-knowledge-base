@@ -4,11 +4,11 @@ import sys
 
 import config
 import llm
-import pipeline
 from pipeline import RAGPipeline
 
 # Allow redirected output on Windows consoles with limited encodings.
-sys.stdout.reconfigure(errors="replace")
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")
 
 
 def print_sources(chunks: list[dict], verbose: bool):
@@ -33,26 +33,19 @@ def stream_to_console(answer) -> str:
 
 def ask_once(pipe: RAGPipeline, question: str, history: list[dict],
              verbose: bool, use_crag: bool = False, use_check: bool = False) -> str:
-    search_query, chunks, answer = pipe.ask(question, history, use_crag=use_crag)
-    if search_query != question:
-        print(f"(检索查询已改写为:{search_query})")
-    if not chunks:
-        print("知识库中没有找到相关内容,请先运行 python src/ingest.py 构建索引。")
+    try:
+        search_query, chunks, answer = pipe.ask(
+            question, history, use_crag=use_crag, use_check=use_check
+        )
+        if search_query != question:
+            print(f"(检索查询已改写为:{search_query})")
+        full_answer = stream_to_console(answer)
+    except llm.ModelError as exc:
+        print(f"\n{exc}", file=sys.stderr)
         return ""
-    if pipeline.low_confidence(chunks):
-        print("[警告] 检索到的内容与问题相关性都很低,以下回答可能不可靠:\n")
 
-    full_answer = stream_to_console(answer)
-
-    if use_check:
-        verdict = llm.verify_answer(question, chunks, full_answer)
-        if not verdict.get("supported", True):
-            print(f"\n[自检] 发现可能无依据的内容({verdict.get('reason', '')}),重新生成:")
-            full_answer = stream_to_console(
-                llm.answer_stream(question, chunks, history, strict=True)
-            )
-
-    print_sources(chunks, verbose)
+    if chunks:
+        print_sources(chunks, verbose)
     return full_answer
 
 
@@ -64,7 +57,7 @@ def main():
     parser.add_argument("--crag", action="store_true",
                         help="开启 CRAG 自纠错:LLM 过滤不相关块,必要时改写查询重试")
     parser.add_argument("--check", action="store_true",
-                        help="生成后自检回答是否有据可依,不合格自动重写一次")
+                        help="先核验引用编号和回答依据，再展示答案。最多重写一次并复核")
     args = parser.parse_args()
 
     if not config.DEEPSEEK_API_KEY or config.DEEPSEEK_API_KEY == "sk-your-key-here":
@@ -78,8 +71,9 @@ def main():
     pipe = RAGPipeline(use_reranker=not args.no_rerank)
 
     if args.question:
-        ask_once(pipe, args.question, history=[], verbose=args.verbose,
-                 use_crag=args.crag, use_check=args.check)
+        if not ask_once(pipe, args.question, history=[], verbose=args.verbose,
+                        use_crag=args.crag, use_check=args.check):
+            raise SystemExit(1)
         return
 
     print("已就绪,输入问题开始对话(q 退出)\n")

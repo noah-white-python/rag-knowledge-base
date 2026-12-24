@@ -1,0 +1,226 @@
+[
+  {
+    "id": "seed-origin",
+    "title": "问答来源与采集示例",
+    "category": "数据来源",
+    "text": "这批中文法律问答取自公开数据集 DISC-Law-SFT。仓库另有一个使用 SQLite 记录网页进度、重复内容和失败原因的爬虫示例，示例站点没有提供这批问答。项目将数据用途限定于学习和研究。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L3-L77"
+  },
+  {
+    "id": "quick-start",
+    "title": "环境与本地构建顺序",
+    "category": "数据来源",
+    "text": "从仓库根目录启动，使用 Python 3.10 或更高版本，先安装 requirements.txt 中的依赖。按顺序下载种子数据、检查 CSV、运行 src/build_dataset.py，最后通过 python src/view_data.py --n 3 预览前三条问答。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L18-L30"
+  },
+  {
+    "id": "download-limit",
+    "title": "下载分区与条数上限",
+    "category": "数据来源",
+    "text": "下载脚本用 streaming=True 流式读取 Hugging Face 数据，默认选 train 分区，可以用 --split 改选。--limit 指定读取开头多少条。代码用 limit or 20000 取上限，省略参数或传 0 都最多取 20,000 条。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/download_seed_data.py#L60-L99"
+  },
+  {
+    "id": "column-match",
+    "title": "原始列名的自动匹配",
+    "category": "数据来源",
+    "text": "下载时先把列名转成小写，再按关键词优先级做包含匹配。问题优先找 question，答案优先找 answer。若任一列无法识别，或两者指向同一列，脚本保留原始列供人工核对。匹配成功则统一为 question 和 answer。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/download_seed_data.py#L26-L57"
+  },
+  {
+    "id": "csv-inspection",
+    "title": "CSV 检查与整行重复",
+    "category": "数据来源",
+    "text": "inspect_csv.py 展示行列数、列名和每列缺失值数量。它用整行数据计算重复行数，构建脚本则比较清洗后的问答对。因此相同问答若携带不同的附加列，检查阶段和实际构建阶段统计到的重复数可能不同。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/exercises/inspect_csv.py#L14-L29"
+  },
+  {
+    "id": "change-input",
+    "title": "仓库缺少数据与切换来源",
+    "category": "数据来源",
+    "text": "Git 只跟踪数据目录结构和说明，克隆后要重新下载 CSV 或生成 JSONL。切换数据源时先核对 question 和 answer 两列，再给构建脚本传 --input。输出的 source 写死为 DISC-Law-SFT，换源时须同步修改该字段。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/data/README.md#L3-L14"
+  },
+  {
+    "id": "filter-funnel",
+    "title": "从两万条到 19,332 条的筛选明细",
+    "category": "清洗去重",
+    "text": "20,000 条原始问答中，空值过滤剔除 0 条，精确去重删除 104 条，剩 19,896 条。MinHash 近似去重再删除 511 条，剩 19,385 条。最后按长度和汉字占比过滤 53 条，最终保留 19,332 条，保留率 96.7%。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L5-L12"
+  },
+  {
+    "id": "build-summary",
+    "title": "保留率与问答平均长度",
+    "category": "清洗去重",
+    "text": "构建报告记录了 20,000 条原始样本和 19,332 条最终有效样本。按最终条数除以原始条数计算，保留率为 96.7%。这批有效数据的问题平均长度为 27 字，答案平均长度为 432 字，文件为 legal_sft.jsonl。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/quality_report.md#L3-L14"
+  },
+  {
+    "id": "normalize",
+    "title": "全半角与空白规范化",
+    "category": "清洗去重",
+    "text": "clean_text 把非字符串输入转换为空字符串。对字符串先做 Unicode NFKC 规范化，统一全角、半角等形式，随后移除指定控制字符，把连续空白压成一个空格，最后去掉首尾空白，以减少排版差异造成的漏判。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L29-L41"
+  },
+  {
+    "id": "exact-dedup",
+    "title": "精确去重的比较单位",
+    "category": "清洗去重",
+    "text": "精确去重比较清洗后的完整问答对。脚本在问题和答案之间插入一个分隔符，对拼接内容计算 MD5，再按指纹去重。这样可避免不同的字段切分拼成同一串文本。同一个问题若有不同答案，在这一阶段通常会保留多条。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L89-L102"
+  },
+  {
+    "id": "near-dedup",
+    "title": "MinHash 指纹与保留顺序",
+    "category": "清洗去重",
+    "text": "近似去重先去掉文本中的空格，按连续 5 个字符切出片段集合，再用默认 64 个置换生成 MinHash 指纹。LSH 只索引已保留的记录。查询到任一匹配即跳过当前样本，因此输入顺序会影响哪一条被保留。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L50-L70"
+  },
+  {
+    "id": "dedup-options",
+    "title": "近似去重阈值与调试参数",
+    "category": "清洗去重",
+    "text": "运行构建脚本时，--minhash-threshold 控制近似去重的相似度阈值，默认值是 0.8。传入 --no-minhash 可跳过近似去重。调试时用 --sample N 只构建前 N 条，默认设为 0 时处理全量输入。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L155-L161"
+  },
+  {
+    "id": "length-gate",
+    "title": "质量过滤的长度与汉字占比",
+    "category": "清洗去重",
+    "text": "最后一道质量过滤要求问题至少有 5 个字符，答案长度为 10 至 2,000 个字符，且答案中至少 50% 的字符是汉字。三个条件要同时满足。这批构建在这一步合计移除了 53 条问答。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L12-L14"
+  },
+  {
+    "id": "alpaca",
+    "title": "Alpaca 字段与输出格式",
+    "category": "清洗去重",
+    "text": "构建脚本每行写一条 UTF-8 编码的 JSON 记录。Alpaca 格式中的 instruction 保存完整问题，input 使用空字符串，output 保存答案，source 填 DISC-Law-SFT。此时每条记录只有这四个字段。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/build_dataset.py#L137-L148"
+  },
+  {
+    "id": "judge-metrics",
+    "title": "评分维度与适用范围",
+    "category": "质量评估",
+    "text": "DeepSeek 对三个维度各打 1 至 5 分。复杂度衡量问题所需的专业知识和分析难度，清晰度看答案表达和条理，信息量看答案能否提供解决问题所需的信息。模型对文本质量的判断无法验证法律条文或结论是否准确。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L18-L28"
+  },
+  {
+    "id": "two-thresholds",
+    "title": "综合分和复杂度的两种 4 分门槛",
+    "category": "质量评估",
+    "text": "综合分取问题复杂度、答案清晰度和信息量三项的算术平均值。综合分达到 4 分的有 5,904 条，占 30.5%。合成脚本挑选种子示例时只要求问题复杂度达到 4 分，因此不能直接把 5,904 条当成种子数量。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/docs/README.md#L20-L26"
+  },
+  {
+    "id": "score-window",
+    "title": "送评答案的截断与保存",
+    "category": "质量评估",
+    "text": "评分时会将完整问题和答案的前 1,500 个字符发给模型。如果原答案超过 1,500 个字符，末尾内容不会参与这次打分。写入结果时脚本把分数合并到原记录中，文件里仍保留完整答案。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/score_quality.py#L38-L60"
+  },
+  {
+    "id": "score-run",
+    "title": "试跑评分与接口费用",
+    "category": "质量评估",
+    "text": "评分和合成都要向外部接口发送样本，可能产生调用费用。运行前先设置环境变量 DEEPSEEK_API_KEY。可用 python src/score_quality.py --sample 10 试评前十条，核对输出后再决定是否运行全量评分。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L32-L44"
+  },
+  {
+    "id": "score-error",
+    "title": "评分请求超时与失败标记",
+    "category": "质量评估",
+    "text": "评分函数默认最多尝试 3 次，每次请求的 timeout 参数为 60 秒。发生异常后，脚本按尝试序号依次等待 2、4、6 秒。若所有尝试都失败，返回的原记录会新增 _error 字段，保存最后一次异常的类型和信息。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/score_quality.py#L38-L64"
+  },
+  {
+    "id": "score-resume",
+    "title": "断点续评与同题不同答案",
+    "category": "质量评估",
+    "text": "评分重跑时按问题文本 instruction 查找已成功的记录，跳过已完成的问题，只留下未评或仅有失败记录的问题。同题换了答案仍可能被跳过。默认追加写入，每条完成后立即刷新文件。--overwrite 可忽略旧结果并重写输出。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/score_quality.py#L84-L108"
+  },
+  {
+    "id": "chart-count",
+    "title": "综合分占比的统计分母",
+    "category": "质量评估",
+    "text": "绘图时先排除带 _error 的记录，再挑出复杂度、清晰度和信息量三项均为数值的记录计算综合分。图中达标占比的分母为这批三项齐全的记录数，分子为其中三项平均分达到 4 分的记录数。不能直接拿原始下载量作分母。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/visualize.py#L31-L67"
+  },
+  {
+    "id": "chart-files",
+    "title": "质量分布图与文本长度图",
+    "category": "质量评估",
+    "text": "可视化脚本读取 data/processed/scored.jsonl，将四张图输出到 docs/images。score_dist.png 展示三项评分分布，overall_dist.png 展示综合分和筛选线，qlen_dist.png 与 alen_dist.png 分别展示问题和答案的字符长度分布。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/visualize.py#L19-L87"
+  },
+  {
+    "id": "synthetic-results",
+    "title": "998 条合成问答的统计口径",
+    "category": "样本合成",
+    "text": "这次实验以 1,000 条为生成目标，实际得到 998 条补充问答，单独保存，没有计入清洗后保留的 19,332 条原始问答。合成样本的问题复杂度均分为 4.10，原始样本为 2.89。这里比较的是复杂度单项。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L54-L63"
+  },
+  {
+    "id": "seed-sampling",
+    "title": "合成种子的最低数量与选择",
+    "category": "样本合成",
+    "text": "合成脚本从已评分记录中选出 complexity 大于等于 4 的问题，每批随机抽取 3 个示例，因此至少要有 3 条符合条件的记录。领域由脚本单独随机选择，种子问题的抽取没有按所选领域进行过滤。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L91-L109"
+  },
+  {
+    "id": "synthetic-domains",
+    "title": "补充问答的十二个领域",
+    "category": "样本合成",
+    "text": "合成脚本预设 12 个领域，分别为劳动纠纷、婚姻家庭、合同纠纷、刑事辩护、知识产权、公司经营、房产物权、债权债务、交通事故、消费维权、行政诉讼和遗产继承。提示词要求同一批问答覆盖不同的场景。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L29-L45"
+  },
+  {
+    "id": "batch-size",
+    "title": "合成目标数与实际数量的差异",
+    "category": "样本合成",
+    "text": "每批请求目标为 5 条问答，脚本只接收去掉首尾空白后问题和答案都非空的条目。每批默认最多尝试 3 次，全部异常就返回空列表。有效返回条数可能少于目标，仅凭最终总数无法断定具体丢失原因。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L27-L78"
+  },
+  {
+    "id": "synthetic-output",
+    "title": "合成文件与来源标记",
+    "category": "样本合成",
+    "text": "合成脚本的输出路径为 data/processed/synthesized.jsonl。每条补充问答用 instruction 和 output 保存问题与答案，input 留空，source 固定写成 synthetic，另外用 domain 记录该批次的生成领域。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/src/synthesize.py#L21-L75"
+  },
+  {
+    "id": "synthetic-rescore",
+    "title": "单独评估合成数据",
+    "category": "样本合成",
+    "text": "生成补充问答后，可再次运行 src/score_quality.py。用 --input data/processed/synthesized.jsonl 指定合成数据，用 --output data/processed/synthesized_scored.jsonl 另存评分结果，便于和原始问答分开比较。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L54-L63"
+  },
+  {
+    "id": "publish-split",
+    "title": "发布时的测试集划分与随机种子",
+    "category": "发布复现",
+    "text": "上传脚本默认留出 500 条样本作为测试集，通过 --test-size 指定条数。脚本先用随机种子 42 打乱有效记录，随后用相同的种子划分 train 和 test。复现相同的划分还要求输入记录及顺序一致。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/push_to_hf.py#L21-L45"
+  },
+  {
+    "id": "publish-fields",
+    "title": "发布过滤条件与保留字段",
+    "category": "发布复现",
+    "text": "发布脚本读取 scored.jsonl，跳过包含 _error 的评分失败记录，没有按综合分达到 4 分筛选。保留 instruction、input、output、source 和 complexity、clarity、informativeness 七个字段，排除评分理由 reason。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/scripts/push_to_hf.py#L15-L45"
+  },
+  {
+    "id": "publish-access",
+    "title": "上传目标与写入权限",
+    "category": "发布复现",
+    "text": "向自己的 Hugging Face 数据集仓库发布时，需要把有写入权限的令牌设为环境变量 HF_TOKEN。运行 scripts/push_to_hf.py 时用 --repo 指定目标，格式为用户名加斜杠和数据集名，记得把示例中的用户名替换为实际账户。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/README.md#L65-L71"
+  },
+  {
+    "id": "write-mode",
+    "title": "覆盖风险与版本留存",
+    "category": "发布复现",
+    "text": "重新构建会覆盖清洗结果 legal_sft.jsonl，重新合成会覆盖补充样本 synthesized.jsonl。评分脚本默认采用追加模式写入 scored.jsonl，按问题文本跳过之前成功评分的记录。比较批次前应备份需要保留的版本。",
+    "url": "https://github.com/noah-white-python/legal-sft-dataset/blob/39e4df9185e3aa178fc6af067fc36937fc0fb649/data/README.md#L7-L14"
+  }
+]

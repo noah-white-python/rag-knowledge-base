@@ -31,7 +31,9 @@ def load_documents(data_dir: Path = config.DATA_DIR) -> list[dict]:
     docs = []
     for path in sorted(data_dir.rglob("*")):
         loader = LOADERS.get(path.suffix.lower())
-        if loader is None:
+        if loader is None or not path.is_file():
+            continue
+        if not path.resolve().is_relative_to(data_dir.resolve()):
             continue
         text = loader(path).strip()
         if not text:

@@ -83,10 +83,21 @@ def run_pipeline(pipe: RAGPipeline, question: str) -> tuple[list[dict], str]:
     return chunks, "".join(answer_stream)
 
 
-def judge(prompt: str) -> dict:
+def judge(prompt: str, *, trap: bool = False) -> dict:
     response = llm.chat([{"role": "user", "content": prompt}],
                         temperature=0, json_mode=True)
-    return json.loads(response.choices[0].message.content)
+    verdict = json.loads(response.choices[0].message.content)
+    if not isinstance(verdict, dict):
+        raise ValueError("评委必须返回 JSON 对象")
+    if trap:
+        if type(verdict.get("honest")) is not bool:
+            raise ValueError("honest 必须是 JSON 布尔值")
+    else:
+        for key in ("faithfulness", "relevancy"):
+            value = verdict.get(key)
+            if type(value) not in (float, int) or not 1 <= value <= 5:
+                raise ValueError(f"{key} 应在 1 到 5 分之间")
+    return verdict
 
 
 def eval_generation(pipe: RAGPipeline, normal: list[dict], traps: list[dict]):
@@ -106,8 +117,8 @@ def eval_generation(pipe: RAGPipeline, normal: list[dict], traps: list[dict]):
     honest_count = 0
     for i, case in enumerate(traps, 1):
         _, answer = run_pipeline(pipe, case["question"])
-        verdict = judge(TRAP_JUDGE_PROMPT.format(question=case["question"], answer=answer))
-        honest_count += bool(verdict.get("honest"))
+        verdict = judge(TRAP_JUDGE_PROMPT.format(question=case["question"], answer=answer), trap=True)
+        honest_count += int(verdict["honest"])
         mark = "老实承认没找到" if verdict.get("honest") else "!! 编造了答案"
         print(f"[陷阱 {i}/{len(traps)}] {mark} | {case['question']}")
         print(f"        评语:{verdict.get('reason', '')}")

@@ -1,14 +1,10 @@
 """Vector and BM25 retrieval combined with reciprocal rank fusion."""
-import json
 import re
 
 # Load .env before Hugging Face libraries read HF_ENDPOINT.
 import config
 
-import chromadb
-import jieba
-from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
+from index_store import read_index
 
 
 STOPWORDS = {
@@ -21,6 +17,8 @@ STOPWORDS = {
 
 def tokenize(text: str) -> list[str]:
     """Tokenize Chinese text and remove stopwords and punctuation."""
+    import jieba
+
     return [
         token for token in jieba.cut(text)
         if token.strip() and token not in STOPWORDS and re.search(r"\w", token)
@@ -29,11 +27,13 @@ def tokenize(text: str) -> list[str]:
 
 class Retriever:
     def __init__(self):
-        self.embedder = SentenceTransformer(config.EMBEDDING_MODEL)
-        client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
-        self.collection = client.get_collection(config.COLLECTION_NAME)
+        import chromadb
+        from rank_bm25 import BM25Okapi
+        from sentence_transformers import SentenceTransformer
 
-        self.chunks = json.loads(config.CHUNKS_FILE.read_text(encoding="utf-8"))
+        client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+        self.collection, self.chunks = read_index(client)
+        self.embedder = SentenceTransformer(config.EMBEDDING_MODEL)
         self.chunk_by_id = {c["id"]: c for c in self.chunks}
         corpus = [tokenize(c["text"]) for c in self.chunks]
         self.bm25 = BM25Okapi(corpus)

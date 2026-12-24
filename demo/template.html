@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Tracebase · 数据集质检助手</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <button class="brand" data-view="ask" aria-label="Tracebase 首页">
+   <svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><path d="M2 22 19 31 36 22V28L19 37 2 28Z" fill="#0d4038"/><path d="M2 13 19 22 36 13V19L19 28 2 19Z" fill="#159a77"/><path d="M2 10 19 1 36 10 19 19Z" fill="#23bd8b"/></svg>
+   Tracebase
+  </button>
+  <nav aria-label="主导航">
+   <button data-view="ask" class="on">知识问答</button>
+   <button data-view="library">证据库</button>
+   <button data-view="bench">检索评测</button>
+  </nav>
+  <div class="tools"><span class="state" id="status"></span><a class="github" href="https://github.com/noah-white-python/rag-knowledge-base" target="_blank" rel="noopener" aria-label="GitHub 原仓库"><span data-icon="git"></span><span>GitHub</span></a></div>
+ </div>
+</header>
+<main class="wrap">
+ <section id="ask">
+  <div class="hero">
+   <canvas id="wave" aria-hidden="true"></canvas>
+   <div class="hero-inner">
+    <div class="overline"><i></i> LEGAL SFT <span>/</span> DATA EXPLORER</div>
+    <h1>数据集质检助手</h1>
+    <p id="intro"></p>
+    <form id="search" role="search" autocomplete="off">
+     <span data-icon="search"></span>
+     <input id="query" aria-label="输入数据集相关问题" placeholder="输入关于清洗、评分或发布的问题…" maxlength="240" required>
+     <button type="button" class="clear" aria-label="清空问题" data-icon="x" id="clear"></button>
+     <button class="submit" type="submit">检索 <span data-icon="arrow"></span></button>
+    </form>
+    <div id="examples"></div>
+   </div>
+  </div>
+  <div id="answerArea" aria-live="polite" aria-atomic="true"></div>
+ </section>
+ <section id="library" hidden>
+   <div class="section-top"><div><div class="eyebrow">SOURCE LIBRARY</div><h1>证据库</h1><p id="sourceMeta"></p></div>
+   <div class="filter"><span data-icon="search"></span><input type="search" id="libQuery" placeholder="筛选标题、内容或文件" aria-label="筛选证据"></div></div>
+   <div id="filters"></div>
+   <div class="catalog" id="catalog"></div>
+ </section>
+ <section id="bench" hidden>
+   <div class="section-top"><div><div class="eyebrow">RETRIEVAL REPORT</div><h1>检索评测</h1>
+    <p id="benchMeta"></p></div><button class="plain" id="export"><span data-icon="download"></span> 导出明细</button></div>
+   <div id="benchContent"></div>
+ </section>
+ <footer><span>Tracebase <b>·</b> <a href="https://github.com/noah-white-python/legal-sft-dataset/tree/39e4df9185e3aa178fc6af067fc36937fc0fb649" target="_blank" rel="noopener">legal-sft-dataset ↗</a></span><span id="footnote"></span></footer>
+</main>
+<dialog id="detail"><div id="dialogInner"></div></dialog>
+<script id="bundle" type="application/json">__BUNDLE__</script>
+<script>/* RETRIEVAL */</script>
+<script>/* APPLICATION */</script>
+</body></html>

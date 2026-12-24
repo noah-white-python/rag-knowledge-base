@@ -1,0 +1,1482 @@
+{
+  "digest": "1f68ab55e646d1519e0dd0cb3a517da22e4d7597213d4e08fde06174aa41dbe8",
+  "modes": [
+    "BM25",
+    "BGE",
+    "RRF",
+    "Rerank"
+  ],
+  "n": 32,
+  "answerable": 24,
+  "summary": {
+    "BM25": {
+      "hit1": 18,
+      "hit5": 22,
+      "mrr5": 0.8194
+    },
+    "BGE": {
+      "hit1": 21,
+      "hit5": 24,
+      "mrr5": 0.925
+    },
+    "RRF": {
+      "hit1": 21,
+      "hit5": 24,
+      "mrr5": 0.9097
+    },
+    "Rerank": {
+      "hit1": 23,
+      "hit5": 24,
+      "mrr5": 0.9688
+    }
+  },
+  "threshold": 0.3,
+  "rejected": 4,
+  "falseRejections": 4,
+  "p50": 2344.0,
+  "p95": 2758.0,
+  "rows": [
+    {
+      "question": "法律问答是那个网页爬虫抓来的吗？",
+      "expected": [
+        "seed-origin"
+      ],
+      "type": "同义改写",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "seed-origin",
+          "synthetic-results",
+          "synthetic-domains",
+          "synthetic-rescore",
+          "csv-inspection"
+        ],
+        "BGE": [
+          "seed-origin",
+          "publish-access",
+          "score-window",
+          "score-resume",
+          "batch-size"
+        ],
+        "RRF": [
+          "seed-origin",
+          "synthetic-domains",
+          "batch-size",
+          "synthetic-output",
+          "synthetic-rescore"
+        ],
+        "Rerank": [
+          "seed-origin",
+          "synthetic-domains",
+          "exact-dedup",
+          "synthetic-results",
+          "csv-inspection"
+        ]
+      },
+      "ms": 2352.0,
+      "bestScore": 0.97767,
+      "rejected": false
+    },
+    {
+      "question": "拿到仓库后，按什么顺序从头跑出训练文件？",
+      "expected": [
+        "quick-start"
+      ],
+      "type": "操作复现",
+      "ranks": {
+        "BM25": 2,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "near-dedup",
+          "quick-start",
+          "score-resume",
+          "build-summary",
+          "publish-split"
+        ],
+        "BGE": [
+          "quick-start",
+          "publish-access",
+          "publish-split",
+          "score-resume",
+          "change-input"
+        ],
+        "RRF": [
+          "quick-start",
+          "score-resume",
+          "near-dedup",
+          "publish-split",
+          "publish-access"
+        ],
+        "Rerank": [
+          "quick-start",
+          "score-resume",
+          "near-dedup",
+          "publish-access",
+          "publish-split"
+        ]
+      },
+      "ms": 2344.0,
+      "bestScore": 0.009729,
+      "rejected": true
+    },
+    {
+      "question": "下载时把 --limit 设成 0 会把全部拉下来吗？",
+      "expected": [
+        "download-limit"
+      ],
+      "type": "易混参数",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "download-limit",
+          "dedup-options",
+          "column-match",
+          "publish-access",
+          "batch-size"
+        ],
+        "BGE": [
+          "download-limit",
+          "publish-access",
+          "publish-fields",
+          "score-window",
+          "write-mode"
+        ],
+        "RRF": [
+          "download-limit",
+          "publish-access",
+          "column-match",
+          "batch-size",
+          "score-window"
+        ],
+        "Rerank": [
+          "download-limit",
+          "column-match",
+          "dedup-options",
+          "publish-access",
+          "write-mode"
+        ]
+      },
+      "ms": 2400.0,
+      "bestScore": 0.067367,
+      "rejected": true
+    },
+    {
+      "question": "改用自己收集的 CSV，除了输入路径还要改哪个来源字段？",
+      "expected": [
+        "change-input"
+      ],
+      "type": "操作复现",
+      "ranks": {
+        "BM25": 3,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "synthetic-output",
+          "publish-fields",
+          "change-input",
+          "alpaca",
+          "exact-dedup"
+        ],
+        "BGE": [
+          "change-input",
+          "publish-access",
+          "synthetic-output",
+          "download-limit",
+          "alpaca"
+        ],
+        "RRF": [
+          "change-input",
+          "synthetic-output",
+          "alpaca",
+          "publish-access",
+          "publish-fields"
+        ],
+        "Rerank": [
+          "change-input",
+          "synthetic-output",
+          "near-dedup",
+          "publish-fields",
+          "seed-origin"
+        ]
+      },
+      "ms": 2443.2,
+      "bestScore": 0.73757,
+      "rejected": false
+    },
+    {
+      "question": "检查 CSV 看到的重复数，怎么跟后面清洗时对不上？",
+      "expected": [
+        "csv-inspection"
+      ],
+      "type": "同义改写",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "csv-inspection",
+          "quick-start",
+          "chart-count",
+          "seed-origin",
+          "change-input"
+        ],
+        "BGE": [
+          "csv-inspection",
+          "exact-dedup",
+          "filter-funnel",
+          "score-resume",
+          "dedup-options"
+        ],
+        "RRF": [
+          "csv-inspection",
+          "exact-dedup",
+          "dedup-options",
+          "change-input",
+          "write-mode"
+        ],
+        "Rerank": [
+          "csv-inspection",
+          "write-mode",
+          "exact-dedup",
+          "synthetic-results",
+          "synthetic-rescore"
+        ]
+      },
+      "ms": 2353.9,
+      "bestScore": 0.959761,
+      "rejected": false
+    },
+    {
+      "question": "近似去重多删了多少条？",
+      "expected": [
+        "filter-funnel"
+      ],
+      "type": "数字核对",
+      "ranks": {
+        "BM25": 2,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "dedup-options",
+          "filter-funnel",
+          "download-limit",
+          "near-dedup",
+          "exact-dedup"
+        ],
+        "BGE": [
+          "filter-funnel",
+          "dedup-options",
+          "exact-dedup",
+          "score-resume",
+          "csv-inspection"
+        ],
+        "RRF": [
+          "filter-funnel",
+          "dedup-options",
+          "exact-dedup",
+          "near-dedup",
+          "synthetic-results"
+        ],
+        "Rerank": [
+          "filter-funnel",
+          "exact-dedup",
+          "near-dedup",
+          "synthetic-results",
+          "dedup-options"
+        ]
+      },
+      "ms": 2228.3,
+      "bestScore": 0.99632,
+      "rejected": false
+    },
+    {
+      "question": "两万条数据最后留下多少？保留率是多少？",
+      "expected": [
+        "filter-funnel",
+        "build-summary"
+      ],
+      "type": "数字核对",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "filter-funnel",
+          "download-limit",
+          "build-summary",
+          "score-resume",
+          "quick-start"
+        ],
+        "BGE": [
+          "build-summary",
+          "filter-funnel",
+          "score-window",
+          "synthetic-results",
+          "batch-size"
+        ],
+        "RRF": [
+          "filter-funnel",
+          "build-summary",
+          "score-resume",
+          "synthetic-results",
+          "download-limit"
+        ],
+        "Rerank": [
+          "build-summary",
+          "filter-funnel",
+          "synthetic-results",
+          "two-thresholds",
+          "download-limit"
+        ]
+      },
+      "ms": 2281.4,
+      "bestScore": 0.9885,
+      "rejected": false
+    },
+    {
+      "question": "一个问题和一段回答平均各有多长？",
+      "expected": [
+        "build-summary"
+      ],
+      "type": "数字核对",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "build-summary",
+          "score-resume",
+          "seed-sampling",
+          "exact-dedup",
+          "two-thresholds"
+        ],
+        "BGE": [
+          "build-summary",
+          "length-gate",
+          "two-thresholds",
+          "judge-metrics",
+          "batch-size"
+        ],
+        "RRF": [
+          "build-summary",
+          "two-thresholds",
+          "length-gate",
+          "score-resume",
+          "judge-metrics"
+        ],
+        "Rerank": [
+          "build-summary",
+          "length-gate",
+          "score-window",
+          "two-thresholds",
+          "synthetic-results"
+        ]
+      },
+      "ms": 2225.0,
+      "bestScore": 0.888783,
+      "rejected": false
+    },
+    {
+      "question": "只多了几个空格或把字母换成全角，清洗过程怎么处理？",
+      "expected": [
+        "normalize"
+      ],
+      "type": "同义改写",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "normalize",
+          "dedup-options",
+          "near-dedup",
+          "batch-size",
+          "score-error"
+        ],
+        "BGE": [
+          "normalize",
+          "filter-funnel",
+          "near-dedup",
+          "exact-dedup",
+          "length-gate"
+        ],
+        "RRF": [
+          "normalize",
+          "near-dedup",
+          "batch-size",
+          "write-mode",
+          "exact-dedup"
+        ],
+        "Rerank": [
+          "normalize",
+          "exact-dedup",
+          "near-dedup",
+          "csv-inspection",
+          "write-mode"
+        ]
+      },
+      "ms": 2385.9,
+      "bestScore": 0.349384,
+      "rejected": false
+    },
+    {
+      "question": "问题相同但答案不同，精确去重会把它们合并吗？",
+      "expected": [
+        "exact-dedup"
+      ],
+      "type": "易混概念",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "exact-dedup",
+          "csv-inspection",
+          "filter-funnel",
+          "score-window",
+          "publish-split"
+        ],
+        "BGE": [
+          "exact-dedup",
+          "synthetic-rescore",
+          "synthetic-domains",
+          "synthetic-results",
+          "batch-size"
+        ],
+        "RRF": [
+          "exact-dedup",
+          "csv-inspection",
+          "synthetic-domains",
+          "score-resume",
+          "dedup-options"
+        ],
+        "Rerank": [
+          "exact-dedup",
+          "column-match",
+          "filter-funnel",
+          "score-resume",
+          "score-window"
+        ]
+      },
+      "ms": 2275.0,
+      "bestScore": 0.990657,
+      "rejected": false
+    },
+    {
+      "question": "如果 LSH 查到了相似记录，保留先来的还是后来的？",
+      "expected": [
+        "near-dedup"
+      ],
+      "type": "实现细节",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "near-dedup",
+          "dedup-options",
+          "build-summary",
+          "publish-fields",
+          "score-window"
+        ],
+        "BGE": [
+          "near-dedup",
+          "score-resume",
+          "publish-split",
+          "change-input",
+          "write-mode"
+        ],
+        "RRF": [
+          "near-dedup",
+          "write-mode",
+          "score-window",
+          "dedup-options",
+          "filter-funnel"
+        ],
+        "Rerank": [
+          "near-dedup",
+          "score-resume",
+          "write-mode",
+          "score-window",
+          "column-match"
+        ]
+      },
+      "ms": 2241.1,
+      "bestScore": 0.880312,
+      "rejected": false
+    },
+    {
+      "question": "只想做一次不启用 MinHash 的对照实验，用哪个参数？",
+      "expected": [
+        "dedup-options"
+      ],
+      "type": "操作复现",
+      "ranks": {
+        "BM25": null,
+        "BGE": 2,
+        "RRF": 4,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "download-limit",
+          "score-error",
+          "near-dedup",
+          "synthetic-results",
+          "synthetic-output"
+        ],
+        "BGE": [
+          "near-dedup",
+          "dedup-options",
+          "batch-size",
+          "synthetic-results",
+          "seed-sampling"
+        ],
+        "RRF": [
+          "near-dedup",
+          "score-error",
+          "synthetic-results",
+          "dedup-options",
+          "synthetic-rescore"
+        ],
+        "Rerank": [
+          "dedup-options",
+          "near-dedup",
+          "score-error",
+          "synthetic-results",
+          "column-match"
+        ]
+      },
+      "ms": 2322.9,
+      "bestScore": 0.161022,
+      "rejected": true
+    },
+    {
+      "question": "长度上限是针对问题还是回答？中文字符最少占几成？",
+      "expected": [
+        "length-gate"
+      ],
+      "type": "易混参数",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "length-gate",
+          "chart-files",
+          "download-limit",
+          "filter-funnel",
+          "build-summary"
+        ],
+        "BGE": [
+          "length-gate",
+          "batch-size",
+          "build-summary",
+          "seed-origin",
+          "score-window"
+        ],
+        "RRF": [
+          "length-gate",
+          "build-summary",
+          "chart-files",
+          "download-limit",
+          "seed-origin"
+        ],
+        "Rerank": [
+          "length-gate",
+          "score-window",
+          "two-thresholds",
+          "exact-dedup",
+          "chart-files"
+        ]
+      },
+      "ms": 2478.4,
+      "bestScore": 0.92804,
+      "rejected": false
+    },
+    {
+      "question": "Alpaca 数据的 input 为什么是空的，问题放在哪一列？",
+      "expected": [
+        "alpaca"
+      ],
+      "type": "实现细节",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "alpaca",
+          "change-input",
+          "synthetic-rescore",
+          "column-match",
+          "batch-size"
+        ],
+        "BGE": [
+          "alpaca",
+          "batch-size",
+          "normalize",
+          "synthetic-output",
+          "seed-origin"
+        ],
+        "RRF": [
+          "alpaca",
+          "batch-size",
+          "change-input",
+          "synthetic-output",
+          "seed-origin"
+        ],
+        "Rerank": [
+          "alpaca",
+          "synthetic-output",
+          "change-input",
+          "column-match",
+          "normalize"
+        ]
+      },
+      "ms": 2513.1,
+      "bestScore": 0.450476,
+      "rejected": false
+    },
+    {
+      "question": "综合分和复杂度都用 4 分作门槛，有什么区别？",
+      "expected": [
+        "two-thresholds"
+      ],
+      "type": "易混概念",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "two-thresholds",
+          "chart-count",
+          "publish-fields",
+          "judge-metrics",
+          "chart-files"
+        ],
+        "BGE": [
+          "two-thresholds",
+          "judge-metrics",
+          "chart-count",
+          "seed-sampling",
+          "batch-size"
+        ],
+        "RRF": [
+          "two-thresholds",
+          "chart-count",
+          "judge-metrics",
+          "publish-fields",
+          "seed-sampling"
+        ],
+        "Rerank": [
+          "two-thresholds",
+          "judge-metrics",
+          "chart-count",
+          "synthetic-results",
+          "publish-fields"
+        ]
+      },
+      "ms": 3132.3,
+      "bestScore": 0.997783,
+      "rejected": false
+    },
+    {
+      "question": "一条 1800 字的回复送去打分，模型会看到全文吗？",
+      "expected": [
+        "score-window"
+      ],
+      "type": "易混参数",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "score-window",
+          "alpaca",
+          "exact-dedup",
+          "dedup-options",
+          "judge-metrics"
+        ],
+        "BGE": [
+          "score-window",
+          "score-resume",
+          "judge-metrics",
+          "publish-split",
+          "write-mode"
+        ],
+        "RRF": [
+          "score-window",
+          "judge-metrics",
+          "exact-dedup",
+          "publish-fields",
+          "score-error"
+        ],
+        "Rerank": [
+          "score-window",
+          "score-resume",
+          "write-mode",
+          "judge-metrics",
+          "near-dedup"
+        ]
+      },
+      "ms": 2758.0,
+      "bestScore": 0.953976,
+      "rejected": false
+    },
+    {
+      "question": "打分跑了一半断了，重启时凭什么判断哪条已完成？",
+      "expected": [
+        "score-resume"
+      ],
+      "type": "同义改写",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "score-resume",
+          "score-window",
+          "judge-metrics",
+          "seed-sampling",
+          "near-dedup"
+        ],
+        "BGE": [
+          "score-resume",
+          "score-run",
+          "score-window",
+          "score-error",
+          "dedup-options"
+        ],
+        "RRF": [
+          "score-resume",
+          "score-window",
+          "dedup-options",
+          "judge-metrics",
+          "publish-split"
+        ],
+        "Rerank": [
+          "score-resume",
+          "score-window",
+          "score-run",
+          "near-dedup",
+          "publish-fields"
+        ]
+      },
+      "ms": 2418.8,
+      "bestScore": 0.775209,
+      "rejected": false
+    },
+    {
+      "question": "评分接口一直超时，会试几次，结果里怎么标记？",
+      "expected": [
+        "score-error"
+      ],
+      "type": "实现细节",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "score-error",
+          "score-window",
+          "score-run",
+          "write-mode",
+          "synthetic-output"
+        ],
+        "BGE": [
+          "score-error",
+          "score-resume",
+          "score-window",
+          "score-run",
+          "publish-fields"
+        ],
+        "RRF": [
+          "score-error",
+          "score-window",
+          "score-run",
+          "score-resume",
+          "publish-fields"
+        ],
+        "Rerank": [
+          "score-error",
+          "score-window",
+          "write-mode",
+          "score-resume",
+          "score-run"
+        ]
+      },
+      "ms": 2479.8,
+      "bestScore": 0.993418,
+      "rejected": false
+    },
+    {
+      "question": "画综合分分布时，高分占比的分母算哪些记录？",
+      "expected": [
+        "chart-count"
+      ],
+      "type": "易混概念",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "chart-count",
+          "two-thresholds",
+          "chart-files",
+          "publish-fields",
+          "length-gate"
+        ],
+        "BGE": [
+          "chart-count",
+          "two-thresholds",
+          "publish-split",
+          "chart-files",
+          "score-window"
+        ],
+        "RRF": [
+          "chart-count",
+          "two-thresholds",
+          "chart-files",
+          "publish-split",
+          "publish-fields"
+        ],
+        "Rerank": [
+          "chart-count",
+          "two-thresholds",
+          "chart-files",
+          "publish-fields",
+          "seed-sampling"
+        ]
+      },
+      "ms": 2351.5,
+      "bestScore": 0.992374,
+      "rejected": false
+    },
+    {
+      "question": "合成的 998 条算进 19,332 条了吗？",
+      "expected": [
+        "synthetic-results"
+      ],
+      "type": "数字核对",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "synthetic-results",
+          "filter-funnel",
+          "build-summary",
+          "seed-sampling",
+          "two-thresholds"
+        ],
+        "BGE": [
+          "synthetic-results",
+          "filter-funnel",
+          "batch-size",
+          "build-summary",
+          "seed-sampling"
+        ],
+        "RRF": [
+          "synthetic-results",
+          "filter-funnel",
+          "build-summary",
+          "batch-size",
+          "seed-sampling"
+        ],
+        "Rerank": [
+          "synthetic-results",
+          "filter-funnel",
+          "build-summary",
+          "two-thresholds",
+          "batch-size"
+        ]
+      },
+      "ms": 2242.2,
+      "bestScore": 0.999482,
+      "rejected": false
+    },
+    {
+      "question": "生成新问答每一批要抽几个示例？",
+      "expected": [
+        "seed-sampling"
+      ],
+      "type": "数字核对",
+      "ranks": {
+        "BM25": null,
+        "BGE": 5,
+        "RRF": 4,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "synthetic-domains",
+          "seed-origin",
+          "synthetic-results",
+          "synthetic-rescore",
+          "synthetic-output"
+        ],
+        "BGE": [
+          "batch-size",
+          "length-gate",
+          "synthetic-rescore",
+          "synthetic-domains",
+          "seed-sampling"
+        ],
+        "RRF": [
+          "synthetic-domains",
+          "synthetic-rescore",
+          "synthetic-results",
+          "seed-sampling",
+          "seed-origin"
+        ],
+        "Rerank": [
+          "seed-sampling",
+          "batch-size",
+          "synthetic-results",
+          "synthetic-domains",
+          "synthetic-output"
+        ]
+      },
+      "ms": 2334.5,
+      "bestScore": 0.579222,
+      "rejected": false
+    },
+    {
+      "question": "明明指定了生成目标，为什么最终条数可能不够？",
+      "expected": [
+        "batch-size"
+      ],
+      "type": "同义改写",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "batch-size",
+          "build-summary",
+          "publish-access",
+          "synthetic-results",
+          "download-limit"
+        ],
+        "BGE": [
+          "batch-size",
+          "seed-sampling",
+          "score-window",
+          "synthetic-results",
+          "build-summary"
+        ],
+        "RRF": [
+          "batch-size",
+          "build-summary",
+          "synthetic-results",
+          "publish-access",
+          "download-limit"
+        ],
+        "Rerank": [
+          "batch-size",
+          "synthetic-results",
+          "publish-access",
+          "two-thresholds",
+          "build-summary"
+        ]
+      },
+      "ms": 2283.1,
+      "bestScore": 0.426699,
+      "rejected": false
+    },
+    {
+      "question": "测试集默认留多少条？",
+      "expected": [
+        "publish-split"
+      ],
+      "type": "数字核对",
+      "ranks": {
+        "BM25": 1,
+        "BGE": 1,
+        "RRF": 1,
+        "Rerank": 1
+      },
+      "top": {
+        "BM25": [
+          "publish-split",
+          "download-limit",
+          "seed-origin",
+          "publish-access",
+          "dedup-options"
+        ],
+        "BGE": [
+          "publish-split",
+          "batch-size",
+          "score-window",
+          "score-error",
+          "score-resume"
+        ],
+        "RRF": [
+          "publish-split",
+          "batch-size",
+          "download-limit",
+          "build-summary",
+          "score-error"
+        ],
+        "Rerank": [
+          "publish-split",
+          "synthetic-results",
+          "batch-size",
+          "build-summary",
+          "download-limit"
+        ]
+      },
+      "ms": 2069.6,
+      "bestScore": 0.999015,
+      "rejected": false
+    },
+    {
+      "question": "上传到 Hugging Face 的只有综合分 4 分以上的记录吗？",
+      "expected": [
+        "publish-fields"
+      ],
+      "type": "易混概念",
+      "ranks": {
+        "BM25": 3,
+        "BGE": 2,
+        "RRF": 3,
+        "Rerank": 4
+      },
+      "top": {
+        "BM25": [
+          "two-thresholds",
+          "chart-count",
+          "publish-fields",
+          "download-limit",
+          "publish-access"
+        ],
+        "BGE": [
+          "chart-count",
+          "publish-fields",
+          "publish-split",
+          "two-thresholds",
+          "score-window"
+        ],
+        "RRF": [
+          "chart-count",
+          "two-thresholds",
+          "publish-fields",
+          "download-limit",
+          "publish-split"
+        ],
+        "Rerank": [
+          "chart-count",
+          "download-limit",
+          "publish-access",
+          "publish-fields",
+          "two-thresholds"
+        ]
+      },
+      "ms": 2226.2,
+      "bestScore": 0.086009,
+      "rejected": true
+    },
+    {
+      "question": "人工复核的准确率是多少？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [
+          "download-limit",
+          "column-match"
+        ],
+        "BGE": [
+          "synthetic-results",
+          "two-thresholds",
+          "judge-metrics",
+          "build-summary",
+          "batch-size"
+        ],
+        "RRF": [
+          "column-match",
+          "synthetic-results",
+          "download-limit",
+          "two-thresholds",
+          "judge-metrics"
+        ],
+        "Rerank": [
+          "synthetic-results",
+          "build-summary",
+          "two-thresholds",
+          "column-match",
+          "judge-metrics"
+        ]
+      },
+      "ms": 2048.6,
+      "bestScore": 0.002941,
+      "rejected": true
+    },
+    {
+      "question": "这批数据微调后在法考客观题上提升了几个百分点？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [
+          "seed-origin",
+          "build-summary",
+          "synthetic-rescore",
+          "csv-inspection",
+          "length-gate"
+        ],
+        "BGE": [
+          "score-resume",
+          "judge-metrics",
+          "two-thresholds",
+          "score-window",
+          "seed-origin"
+        ],
+        "RRF": [
+          "seed-origin",
+          "build-summary",
+          "synthetic-rescore",
+          "score-resume",
+          "chart-count"
+        ],
+        "Rerank": [
+          "seed-origin",
+          "chart-count",
+          "judge-metrics",
+          "build-summary",
+          "synthetic-rescore"
+        ]
+      },
+      "ms": 2402.9,
+      "bestScore": 0.002832,
+      "rejected": true
+    },
+    {
+      "question": "调用 DeepSeek 跑完这次评分实际花了多少人民币？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [
+          "score-run",
+          "synthetic-results",
+          "judge-metrics",
+          "score-window",
+          "download-limit"
+        ],
+        "BGE": [
+          "score-run",
+          "judge-metrics",
+          "score-resume",
+          "publish-fields",
+          "score-window"
+        ],
+        "RRF": [
+          "score-run",
+          "judge-metrics",
+          "score-window",
+          "download-limit",
+          "publish-fields"
+        ],
+        "Rerank": [
+          "score-run",
+          "judge-metrics",
+          "score-resume",
+          "write-mode",
+          "score-window"
+        ]
+      },
+      "ms": 2276.9,
+      "bestScore": 0.511751,
+      "rejected": false
+    },
+    {
+      "question": "有多少条问答被单独判定为汉字占比不足？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [
+          "length-gate",
+          "filter-funnel",
+          "chart-count",
+          "download-limit",
+          "synthetic-results"
+        ],
+        "BGE": [
+          "length-gate",
+          "synthetic-domains",
+          "batch-size",
+          "score-window",
+          "seed-origin"
+        ],
+        "RRF": [
+          "length-gate",
+          "chart-count",
+          "batch-size",
+          "synthetic-results",
+          "synthetic-domains"
+        ],
+        "Rerank": [
+          "length-gate",
+          "filter-funnel",
+          "synthetic-results",
+          "two-thresholds",
+          "batch-size"
+        ]
+      },
+      "ms": 2193.3,
+      "bestScore": 0.810291,
+      "rejected": false
+    },
+    {
+      "question": "合成的 998 条里面劳动纠纷占多少条？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [
+          "synthetic-results",
+          "synthetic-domains",
+          "download-limit",
+          "filter-funnel",
+          "two-thresholds"
+        ],
+        "BGE": [
+          "synthetic-results",
+          "synthetic-domains",
+          "batch-size",
+          "build-summary",
+          "two-thresholds"
+        ],
+        "RRF": [
+          "synthetic-results",
+          "synthetic-domains",
+          "two-thresholds",
+          "batch-size",
+          "filter-funnel"
+        ],
+        "Rerank": [
+          "synthetic-results",
+          "synthetic-domains",
+          "two-thresholds",
+          "download-limit",
+          "batch-size"
+        ]
+      },
+      "ms": 2422.4,
+      "bestScore": 0.995767,
+      "rejected": false
+    },
+    {
+      "question": "MinHash 误删了多少对本来不同的问答？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [
+          "near-dedup",
+          "csv-inspection",
+          "download-limit",
+          "exact-dedup",
+          "synthetic-domains"
+        ],
+        "BGE": [
+          "filter-funnel",
+          "near-dedup",
+          "batch-size",
+          "score-window",
+          "length-gate"
+        ],
+        "RRF": [
+          "near-dedup",
+          "filter-funnel",
+          "csv-inspection",
+          "score-resume",
+          "synthetic-results"
+        ],
+        "Rerank": [
+          "filter-funnel",
+          "synthetic-results",
+          "exact-dedup",
+          "batch-size",
+          "score-window"
+        ]
+      },
+      "ms": 2366.0,
+      "bestScore": 0.944084,
+      "rejected": false
+    },
+    {
+      "question": "项目组一共有几名标注员？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [],
+        "BGE": [
+          "batch-size",
+          "synthetic-domains",
+          "score-window",
+          "publish-access",
+          "csv-inspection"
+        ],
+        "RRF": [
+          "batch-size",
+          "synthetic-domains",
+          "score-window",
+          "publish-access",
+          "csv-inspection"
+        ],
+        "Rerank": [
+          "chart-count",
+          "synthetic-domains",
+          "column-match",
+          "batch-size",
+          "seed-sampling"
+        ]
+      },
+      "ms": 2336.5,
+      "bestScore": 7.6e-05,
+      "rejected": true
+    },
+    {
+      "question": "明天北京的天气怎么样？",
+      "expected": [],
+      "type": "无答案",
+      "ranks": {
+        "BM25": null,
+        "BGE": null,
+        "RRF": null,
+        "Rerank": null
+      },
+      "top": {
+        "BM25": [],
+        "BGE": [
+          "score-run",
+          "length-gate",
+          "synthetic-rescore",
+          "write-mode",
+          "batch-size"
+        ],
+        "RRF": [
+          "score-run",
+          "length-gate",
+          "synthetic-rescore",
+          "write-mode",
+          "batch-size"
+        ],
+        "Rerank": [
+          "normalize",
+          "write-mode",
+          "publish-access",
+          "score-resume",
+          "synthetic-results"
+        ]
+      },
+      "ms": 2421.1,
+      "bestScore": 3.7e-05,
+      "rejected": true
+    }
+  ]
+}
