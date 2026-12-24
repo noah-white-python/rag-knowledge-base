@@ -1,0 +1,1604 @@
+{
+  "digest": "aff7c7c89a046abca2f953d61d01186c443ba1b3568aa0a0bedd04c3c6748eb8",
+  "threshold": 0.3,
+  "summary": {
+    "5": {
+      "n": 30,
+      "answerable": 20,
+      "hit1": 18,
+      "hit5": 19,
+      "falseRejections": 5,
+      "rejected": 3,
+      "p50": 665.8,
+      "p95": 758.8
+    },
+    "10": {
+      "n": 30,
+      "answerable": 20,
+      "hit1": 17,
+      "hit5": 19,
+      "falseRejections": 5,
+      "rejected": 3,
+      "p50": 1287.8,
+      "p95": 1485.5
+    },
+    "20": {
+      "n": 30,
+      "answerable": 20,
+      "hit1": 18,
+      "hit5": 20,
+      "falseRejections": 5,
+      "rejected": 3,
+      "p50": 2627.8,
+      "p95": 2820.5
+    }
+  },
+  "rows": {
+    "5": [
+      {
+        "question": "我用的是 Python 3.9，照说明搭建环境还差哪一步？",
+        "expected": [
+          "quick-start"
+        ],
+        "type": "环境排查",
+        "reason": "需要将 Python 升级至 3.10 或更高版本。",
+        "top": [
+          "quick-start",
+          "change-input",
+          "score-run",
+          "publish-fields",
+          "length-gate"
+        ],
+        "rank": 1,
+        "ms": 682.0,
+        "rejected": true
+      },
+      {
+        "question": "训练文件里更新来源名这步，我只改启动参数就够了吗？",
+        "expected": [
+          "change-input"
+        ],
+        "type": "配置排查",
+        "reason": "只改输入路径不够，还要更新代码中固定写入的 source 字段。",
+        "top": [
+          "change-input",
+          "score-resume",
+          "download-limit",
+          "quick-start",
+          "score-window"
+        ],
+        "rank": 1,
+        "ms": 791.5,
+        "rejected": true
+      },
+      {
+        "question": "列名同时匹配成问和答时，会不会把同一列复制成两份？",
+        "expected": [
+          "column-match"
+        ],
+        "type": "异常分支",
+        "reason": "两者指向同一列时，脚本保留原始列供人工核对。",
+        "top": [
+          "column-match",
+          "csv-inspection",
+          "score-window",
+          "near-dedup",
+          "length-gate"
+        ],
+        "rank": 1,
+        "ms": 632.8,
+        "rejected": false
+      },
+      {
+        "question": "从空值处理完到两轮查重结束，一共少了几对？",
+        "expected": [
+          "filter-funnel"
+        ],
+        "type": "数值推导",
+        "reason": "两轮分别去掉 104 对和 511 对，合计 615 对。",
+        "top": [
+          "filter-funnel",
+          "exact-dedup",
+          "csv-inspection",
+          "batch-size",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 703.9,
+        "rejected": false
+      },
+      {
+        "question": "用报告里四舍五入的平均长度算，答复大约是提问的多少倍？",
+        "expected": [
+          "build-summary"
+        ],
+        "type": "数值推导",
+        "reason": "按报告中的均值计算，432 除以 27 约等于 16 倍。",
+        "top": [
+          "build-summary",
+          "length-gate",
+          "score-window",
+          "filter-funnel",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 694.1,
+        "rejected": true
+      },
+      {
+        "question": "导进来的某个单元格是个数字，清洗函数会把它转成数字字符串吗？",
+        "expected": [
+          "normalize"
+        ],
+        "type": "异常分支",
+        "reason": "非字符串输入会被转换为空字符串。",
+        "top": [
+          "normalize",
+          "exact-dedup",
+          "csv-inspection",
+          "write-mode",
+          "alpaca"
+        ],
+        "rank": 1,
+        "ms": 602.6,
+        "rejected": false
+      },
+      {
+        "question": "拼接问答算指纹时，为什么要在中间塞个分隔符？",
+        "expected": [
+          "exact-dedup"
+        ],
+        "type": "机制解释",
+        "reason": "分隔符能防止不同的问答切分方式拼接出完全一样的字符串。",
+        "top": [
+          "exact-dedup",
+          "synthetic-rescore",
+          "near-dedup",
+          "score-window",
+          "publish-access"
+        ],
+        "rank": 1,
+        "ms": 646.9,
+        "rejected": false
+      },
+      {
+        "question": "近似重复的两行对调顺序，会影响最终留下哪一行吗？",
+        "expected": [
+          "near-dedup"
+        ],
+        "type": "机制解释",
+        "reason": "会，先出现并入索引的记录会影响后续样本的去留。",
+        "top": [
+          "near-dedup",
+          "filter-funnel",
+          "dedup-options",
+          "csv-inspection",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 683.6,
+        "rejected": false
+      },
+      {
+        "question": "我只想拿文件头 80 条跑一遍构建，应该传什么？",
+        "expected": [
+          "dedup-options"
+        ],
+        "type": "参数选择",
+        "reason": "给构建脚本传入 --sample 80。",
+        "top": [
+          "score-resume",
+          "change-input",
+          "alpaca",
+          "score-window",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 649.4,
+        "rejected": true
+      },
+      {
+        "question": "问题恰好 5 个字符，答案 10 个字符里有 5 个汉字，能过最后一关吗？",
+        "expected": [
+          "length-gate"
+        ],
+        "type": "边界条件",
+        "reason": "能，问题和答案长度都达到下限，汉字占比也刚好达到 50%。",
+        "top": [
+          "length-gate",
+          "score-window",
+          "near-dedup",
+          "score-resume",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 758.8,
+        "rejected": false
+      },
+      {
+        "question": "三项分数依次是复杂度 3、清晰度 5、信息量 4，能过综合线吗，能拿去当合成示例吗？",
+        "expected": [
+          "two-thresholds"
+        ],
+        "type": "易混口径",
+        "reason": "三项均分恰好为 4 分，可以过综合线，但复杂度只有 3 分，不满足种子条件。",
+        "top": [
+          "two-thresholds",
+          "chart-count",
+          "judge-metrics",
+          "synthetic-results",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 666.8,
+        "rejected": false
+      },
+      {
+        "question": "一篇 1,900 字符的答案，送评时尾部有多少字符不会发出去？",
+        "expected": [
+          "score-window"
+        ],
+        "type": "数值推导",
+        "reason": "只发送前 1,500 个字符，尾部 400 个字符不会发送。",
+        "top": [
+          "score-window",
+          "length-gate",
+          "score-resume",
+          "judge-metrics",
+          "filter-funnel"
+        ],
+        "rank": 1,
+        "ms": 697.4,
+        "rejected": false
+      },
+      {
+        "question": "评分接口连着报错，按默认策略光等待重试和最后休眠合计要几秒？",
+        "expected": [
+          "score-error"
+        ],
+        "type": "数值推导",
+        "reason": "若三次均报错，休眠时间合计为 2 + 4 + 6 = 12 秒，不包括请求耗时。",
+        "top": [
+          "score-error",
+          "score-run",
+          "score-resume",
+          "write-mode",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 679.0,
+        "rejected": false
+      },
+      {
+        "question": "想让原来打过分的问题也重新走一遍评分，开哪个选项？",
+        "expected": [
+          "score-resume"
+        ],
+        "type": "参数选择",
+        "reason": "使用 --overwrite 忽略历史结果并重写评分文件。",
+        "top": [
+          "score-resume",
+          "write-mode",
+          "score-window",
+          "score-run",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 619.6,
+        "rejected": false
+      },
+      {
+        "question": "清晰度漏打了，另两项都是满分，这条进综合分占比的分母吗？",
+        "expected": [
+          "chart-count"
+        ],
+        "type": "边界条件",
+        "reason": "不进入，分母只统计三项分数均为数值的有效记录。",
+        "top": [
+          "chart-count",
+          "two-thresholds",
+          "publish-fields",
+          "judge-metrics",
+          "length-gate"
+        ],
+        "rank": 1,
+        "ms": 651.8,
+        "rejected": false
+      },
+      {
+        "question": "怎么区分问题和答案各自的长度分布图文件？",
+        "expected": [
+          "chart-files"
+        ],
+        "type": "文件定位",
+        "reason": "问题长度看 qlen_dist.png，答案长度看 alen_dist.png。",
+        "top": [
+          "chart-files",
+          "score-window",
+          "build-summary",
+          "length-gate",
+          "judge-metrics"
+        ],
+        "rank": 1,
+        "ms": 643.9,
+        "rejected": false
+      },
+      {
+        "question": "按补充实验的均分，合成问题比原始问题复杂度高几分？",
+        "expected": [
+          "synthetic-results"
+        ],
+        "type": "数值推导",
+        "reason": "按报告列出的复杂度均分计算，4.10 减去 2.89 为 1.21 分。",
+        "top": [
+          "synthetic-results",
+          "two-thresholds",
+          "synthetic-rescore",
+          "chart-count",
+          "build-summary"
+        ],
+        "rank": 1,
+        "ms": 632.3,
+        "rejected": false
+      },
+      {
+        "question": "只找出了两个合格的种子问题，还差多少个才能跑合成？",
+        "expected": [
+          "seed-sampling"
+        ],
+        "type": "数值推导",
+        "reason": "每批要抽三个合格示例，只有两个还差一个。",
+        "top": [
+          "seed-sampling",
+          "two-thresholds",
+          "synthetic-results",
+          "batch-size",
+          "publish-split"
+        ],
+        "rank": 1,
+        "ms": 656.9,
+        "rejected": false
+      },
+      {
+        "question": "想查每条合成问答当时抽到的主题，应该读哪个字段？",
+        "expected": [
+          "synthetic-output"
+        ],
+        "type": "字段定位",
+        "reason": "读取合成记录中的 domain 字段。",
+        "top": [
+          "synthetic-output",
+          "synthetic-rescore",
+          "synthetic-domains",
+          "synthetic-results",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 652.1,
+        "rejected": false
+      },
+      {
+        "question": "把处理好的问答推上去以后，别人看得到每条的评分理由吗？",
+        "expected": [
+          "publish-fields"
+        ],
+        "type": "字段定位",
+        "reason": "看不到，上传脚本保留三项分数，排除了 reason 字段。",
+        "top": [
+          "score-resume",
+          "publish-fields",
+          "synthetic-rescore",
+          "judge-metrics",
+          "synthetic-results"
+        ],
+        "rank": 2,
+        "ms": 649.8,
+        "rejected": true
+      },
+      {
+        "question": "能给出精确查重阶段里，重复了三次及以上的问答有几组吗？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记只给出精确去重的总删除量，没有重复频次的分组统计。",
+        "top": [
+          "exact-dedup",
+          "csv-inspection",
+          "synthetic-results",
+          "filter-funnel",
+          "seed-origin"
+        ],
+        "rank": null,
+        "ms": 665.8,
+        "rejected": false
+      },
+      {
+        "question": "这次清洗后答复长度的第 95 百分位数是多少？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记列出了答案平均长度和分布图文件名，没有提供第 95 百分位数或原始长度序列。",
+        "top": [
+          "synthetic-results",
+          "length-gate",
+          "score-window",
+          "filter-funnel",
+          "build-summary"
+        ],
+        "rank": null,
+        "ms": 712.4,
+        "rejected": true
+      },
+      {
+        "question": "这批数据的问题复杂度和答案信息量之间的相关系数有多大？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记说明了两个评分维度，但没有给出配对数据或相关系数。",
+        "top": [
+          "two-thresholds",
+          "judge-metrics",
+          "build-summary",
+          "chart-count",
+          "seed-origin"
+        ],
+        "rank": null,
+        "ms": 714.3,
+        "rejected": false
+      },
+      {
+        "question": "评分成功的记录里，多少条答案因为超长在发送时被截过？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记提供了截断上限，没有统计成功评分中超过上限的答案数量。",
+        "top": [
+          "score-window",
+          "score-resume",
+          "publish-fields",
+          "length-gate",
+          "score-run"
+        ],
+        "rank": null,
+        "ms": 699.5,
+        "rejected": false
+      },
+      {
+        "question": "发起评分请求后有多少次是第二次尝试才成功的？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记描述了评分重试策略，未列出各次尝试的成功数量。",
+        "top": [
+          "score-error",
+          "batch-size",
+          "score-resume",
+          "synthetic-rescore",
+          "score-run"
+        ],
+        "rank": null,
+        "ms": 580.1,
+        "rejected": false
+      },
+      {
+        "question": "有没有记录这次 MinHash 建索引的峰值内存？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了 MinHash 参数和去重结果，没有内存监控数据。",
+        "top": [
+          "near-dedup",
+          "filter-funnel",
+          "synthetic-output",
+          "chart-count",
+          "publish-split"
+        ],
+        "rank": null,
+        "ms": 719.8,
+        "rejected": true
+      },
+      {
+        "question": "生成这批补充样本，一共用了多少个输出 token？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记提供了合成条数，没有记录输出 token 用量。",
+        "top": [
+          "synthetic-results",
+          "synthetic-output",
+          "write-mode",
+          "build-summary",
+          "download-limit"
+        ],
+        "rank": null,
+        "ms": 587.3,
+        "rejected": false
+      },
+      {
+        "question": "合成实验里有多少条新问题和原始问答完全重合？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了两批样本的数量和存放方式，未提供跨批次查重结果。",
+        "top": [
+          "synthetic-results",
+          "batch-size",
+          "build-summary",
+          "synthetic-domains",
+          "synthetic-rescore"
+        ],
+        "rank": null,
+        "ms": 621.9,
+        "rejected": false
+      },
+      {
+        "question": "默认测试集里的每条记录都有多长，平均比训练集长几个字？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了默认划分规则，未列出两个分区的逐条长度或各自均值。",
+        "top": [
+          "publish-split",
+          "build-summary",
+          "chart-count",
+          "score-resume",
+          "score-error"
+        ],
+        "rank": null,
+        "ms": 705.6,
+        "rejected": false
+      },
+      {
+        "question": "原始两万条中，问题全角转半角后实际发生变化的有几条？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记说明了字符规范化方法，没有记录实际改动问题的数量。",
+        "top": [
+          "filter-funnel",
+          "synthetic-results",
+          "batch-size",
+          "normalize",
+          "score-resume"
+        ],
+        "rank": null,
+        "ms": 708.7,
+        "rejected": true
+      }
+    ],
+    "10": [
+      {
+        "question": "我用的是 Python 3.9，照说明搭建环境还差哪一步？",
+        "expected": [
+          "quick-start"
+        ],
+        "type": "环境排查",
+        "reason": "需要将 Python 升级至 3.10 或更高版本。",
+        "top": [
+          "quick-start",
+          "change-input",
+          "publish-access",
+          "score-run",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 1344.5,
+        "rejected": true
+      },
+      {
+        "question": "训练文件里更新来源名这步，我只改启动参数就够了吗？",
+        "expected": [
+          "change-input"
+        ],
+        "type": "配置排查",
+        "reason": "只改输入路径不够，还要更新代码中固定写入的 source 字段。",
+        "top": [
+          "change-input",
+          "score-resume",
+          "dedup-options",
+          "near-dedup",
+          "download-limit"
+        ],
+        "rank": 1,
+        "ms": 1444.7,
+        "rejected": true
+      },
+      {
+        "question": "列名同时匹配成问和答时，会不会把同一列复制成两份？",
+        "expected": [
+          "column-match"
+        ],
+        "type": "异常分支",
+        "reason": "两者指向同一列时，脚本保留原始列供人工核对。",
+        "top": [
+          "column-match",
+          "csv-inspection",
+          "synthetic-domains",
+          "score-window",
+          "near-dedup"
+        ],
+        "rank": 1,
+        "ms": 1246.7,
+        "rejected": false
+      },
+      {
+        "question": "从空值处理完到两轮查重结束，一共少了几对？",
+        "expected": [
+          "filter-funnel"
+        ],
+        "type": "数值推导",
+        "reason": "两轮分别去掉 104 对和 511 对，合计 615 对。",
+        "top": [
+          "filter-funnel",
+          "exact-dedup",
+          "csv-inspection",
+          "score-resume",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 1337.7,
+        "rejected": false
+      },
+      {
+        "question": "用报告里四舍五入的平均长度算，答复大约是提问的多少倍？",
+        "expected": [
+          "build-summary"
+        ],
+        "type": "数值推导",
+        "reason": "按报告中的均值计算，432 除以 27 约等于 16 倍。",
+        "top": [
+          "build-summary",
+          "two-thresholds",
+          "length-gate",
+          "synthetic-results",
+          "score-window"
+        ],
+        "rank": 1,
+        "ms": 1399.1,
+        "rejected": true
+      },
+      {
+        "question": "导进来的某个单元格是个数字，清洗函数会把它转成数字字符串吗？",
+        "expected": [
+          "normalize"
+        ],
+        "type": "异常分支",
+        "reason": "非字符串输入会被转换为空字符串。",
+        "top": [
+          "normalize",
+          "exact-dedup",
+          "csv-inspection",
+          "write-mode",
+          "synthetic-results"
+        ],
+        "rank": 1,
+        "ms": 1235.7,
+        "rejected": false
+      },
+      {
+        "question": "拼接问答算指纹时，为什么要在中间塞个分隔符？",
+        "expected": [
+          "exact-dedup"
+        ],
+        "type": "机制解释",
+        "reason": "分隔符能防止不同的问答切分方式拼接出完全一样的字符串。",
+        "top": [
+          "exact-dedup",
+          "synthetic-rescore",
+          "near-dedup",
+          "score-window",
+          "synthetic-domains"
+        ],
+        "rank": 1,
+        "ms": 1287.8,
+        "rejected": false
+      },
+      {
+        "question": "近似重复的两行对调顺序，会影响最终留下哪一行吗？",
+        "expected": [
+          "near-dedup"
+        ],
+        "type": "机制解释",
+        "reason": "会，先出现并入索引的记录会影响后续样本的去留。",
+        "top": [
+          "near-dedup",
+          "filter-funnel",
+          "dedup-options",
+          "batch-size",
+          "csv-inspection"
+        ],
+        "rank": 1,
+        "ms": 1351.7,
+        "rejected": false
+      },
+      {
+        "question": "我只想拿文件头 80 条跑一遍构建，应该传什么？",
+        "expected": [
+          "dedup-options"
+        ],
+        "type": "参数选择",
+        "reason": "给构建脚本传入 --sample 80。",
+        "top": [
+          "score-resume",
+          "write-mode",
+          "change-input",
+          "synthetic-output",
+          "alpaca"
+        ],
+        "rank": null,
+        "ms": 1134.1,
+        "rejected": true
+      },
+      {
+        "question": "问题恰好 5 个字符，答案 10 个字符里有 5 个汉字，能过最后一关吗？",
+        "expected": [
+          "length-gate"
+        ],
+        "type": "边界条件",
+        "reason": "能，问题和答案长度都达到下限，汉字占比也刚好达到 50%。",
+        "top": [
+          "length-gate",
+          "score-window",
+          "near-dedup",
+          "exact-dedup",
+          "normalize"
+        ],
+        "rank": 1,
+        "ms": 1543.1,
+        "rejected": false
+      },
+      {
+        "question": "三项分数依次是复杂度 3、清晰度 5、信息量 4，能过综合线吗，能拿去当合成示例吗？",
+        "expected": [
+          "two-thresholds"
+        ],
+        "type": "易混口径",
+        "reason": "三项均分恰好为 4 分，可以过综合线，但复杂度只有 3 分，不满足种子条件。",
+        "top": [
+          "two-thresholds",
+          "chart-count",
+          "judge-metrics",
+          "synthetic-results",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 1436.5,
+        "rejected": false
+      },
+      {
+        "question": "一篇 1,900 字符的答案，送评时尾部有多少字符不会发出去？",
+        "expected": [
+          "score-window"
+        ],
+        "type": "数值推导",
+        "reason": "只发送前 1,500 个字符，尾部 400 个字符不会发送。",
+        "top": [
+          "score-window",
+          "length-gate",
+          "score-resume",
+          "batch-size",
+          "build-summary"
+        ],
+        "rank": 1,
+        "ms": 1402.3,
+        "rejected": false
+      },
+      {
+        "question": "评分接口连着报错，按默认策略光等待重试和最后休眠合计要几秒？",
+        "expected": [
+          "score-error"
+        ],
+        "type": "数值推导",
+        "reason": "若三次均报错，休眠时间合计为 2 + 4 + 6 = 12 秒，不包括请求耗时。",
+        "top": [
+          "score-error",
+          "score-run",
+          "score-resume",
+          "write-mode",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 1352.7,
+        "rejected": false
+      },
+      {
+        "question": "想让原来打过分的问题也重新走一遍评分，开哪个选项？",
+        "expected": [
+          "score-resume"
+        ],
+        "type": "参数选择",
+        "reason": "使用 --overwrite 忽略历史结果并重写评分文件。",
+        "top": [
+          "synthetic-rescore",
+          "score-resume",
+          "write-mode",
+          "score-window",
+          "score-error"
+        ],
+        "rank": 2,
+        "ms": 1272.0,
+        "rejected": false
+      },
+      {
+        "question": "清晰度漏打了，另两项都是满分，这条进综合分占比的分母吗？",
+        "expected": [
+          "chart-count"
+        ],
+        "type": "边界条件",
+        "reason": "不进入，分母只统计三项分数均为数值的有效记录。",
+        "top": [
+          "chart-count",
+          "two-thresholds",
+          "publish-fields",
+          "judge-metrics",
+          "chart-files"
+        ],
+        "rank": 1,
+        "ms": 1290.0,
+        "rejected": false
+      },
+      {
+        "question": "怎么区分问题和答案各自的长度分布图文件？",
+        "expected": [
+          "chart-files"
+        ],
+        "type": "文件定位",
+        "reason": "问题长度看 qlen_dist.png，答案长度看 alen_dist.png。",
+        "top": [
+          "chart-files",
+          "score-window",
+          "exact-dedup",
+          "build-summary",
+          "length-gate"
+        ],
+        "rank": 1,
+        "ms": 1285.5,
+        "rejected": false
+      },
+      {
+        "question": "按补充实验的均分，合成问题比原始问题复杂度高几分？",
+        "expected": [
+          "synthetic-results"
+        ],
+        "type": "数值推导",
+        "reason": "按报告列出的复杂度均分计算，4.10 减去 2.89 为 1.21 分。",
+        "top": [
+          "synthetic-results",
+          "two-thresholds",
+          "synthetic-rescore",
+          "chart-count",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 1238.9,
+        "rejected": false
+      },
+      {
+        "question": "只找出了两个合格的种子问题，还差多少个才能跑合成？",
+        "expected": [
+          "seed-sampling"
+        ],
+        "type": "数值推导",
+        "reason": "每批要抽三个合格示例，只有两个还差一个。",
+        "top": [
+          "seed-sampling",
+          "two-thresholds",
+          "synthetic-results",
+          "batch-size",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 1226.7,
+        "rejected": false
+      },
+      {
+        "question": "想查每条合成问答当时抽到的主题，应该读哪个字段？",
+        "expected": [
+          "synthetic-output"
+        ],
+        "type": "字段定位",
+        "reason": "读取合成记录中的 domain 字段。",
+        "top": [
+          "synthetic-output",
+          "synthetic-rescore",
+          "synthetic-domains",
+          "synthetic-results",
+          "exact-dedup"
+        ],
+        "rank": 1,
+        "ms": 1187.6,
+        "rejected": false
+      },
+      {
+        "question": "把处理好的问答推上去以后，别人看得到每条的评分理由吗？",
+        "expected": [
+          "publish-fields"
+        ],
+        "type": "字段定位",
+        "reason": "看不到，上传脚本保留三项分数，排除了 reason 字段。",
+        "top": [
+          "score-resume",
+          "publish-fields",
+          "synthetic-rescore",
+          "score-window",
+          "write-mode"
+        ],
+        "rank": 2,
+        "ms": 1233.6,
+        "rejected": true
+      },
+      {
+        "question": "能给出精确查重阶段里，重复了三次及以上的问答有几组吗？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记只给出精确去重的总删除量，没有重复频次的分组统计。",
+        "top": [
+          "exact-dedup",
+          "csv-inspection",
+          "synthetic-results",
+          "synthetic-rescore",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 1402.4,
+        "rejected": false
+      },
+      {
+        "question": "这次清洗后答复长度的第 95 百分位数是多少？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记列出了答案平均长度和分布图文件名，没有提供第 95 百分位数或原始长度序列。",
+        "top": [
+          "synthetic-results",
+          "exact-dedup",
+          "write-mode",
+          "csv-inspection",
+          "length-gate"
+        ],
+        "rank": null,
+        "ms": 1366.0,
+        "rejected": true
+      },
+      {
+        "question": "这批数据的问题复杂度和答案信息量之间的相关系数有多大？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记说明了两个评分维度，但没有给出配对数据或相关系数。",
+        "top": [
+          "two-thresholds",
+          "judge-metrics",
+          "build-summary",
+          "synthetic-results",
+          "chart-count"
+        ],
+        "rank": null,
+        "ms": 1194.5,
+        "rejected": false
+      },
+      {
+        "question": "评分成功的记录里，多少条答案因为超长在发送时被截过？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记提供了截断上限，没有统计成功评分中超过上限的答案数量。",
+        "top": [
+          "score-window",
+          "score-error",
+          "score-resume",
+          "publish-fields",
+          "publish-split"
+        ],
+        "rank": null,
+        "ms": 1302.5,
+        "rejected": false
+      },
+      {
+        "question": "发起评分请求后有多少次是第二次尝试才成功的？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记描述了评分重试策略，未列出各次尝试的成功数量。",
+        "top": [
+          "score-error",
+          "batch-size",
+          "score-resume",
+          "write-mode",
+          "synthetic-rescore"
+        ],
+        "rank": null,
+        "ms": 1207.8,
+        "rejected": false
+      },
+      {
+        "question": "有没有记录这次 MinHash 建索引的峰值内存？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了 MinHash 参数和去重结果，没有内存监控数据。",
+        "top": [
+          "near-dedup",
+          "filter-funnel",
+          "score-window",
+          "synthetic-output",
+          "synthetic-results"
+        ],
+        "rank": null,
+        "ms": 1335.9,
+        "rejected": true
+      },
+      {
+        "question": "生成这批补充样本，一共用了多少个输出 token？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记提供了合成条数，没有记录输出 token 用量。",
+        "top": [
+          "synthetic-results",
+          "synthetic-output",
+          "write-mode",
+          "build-summary",
+          "near-dedup"
+        ],
+        "rank": null,
+        "ms": 1283.5,
+        "rejected": false
+      },
+      {
+        "question": "合成实验里有多少条新问题和原始问答完全重合？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了两批样本的数量和存放方式，未提供跨批次查重结果。",
+        "top": [
+          "synthetic-results",
+          "batch-size",
+          "filter-funnel",
+          "build-summary",
+          "synthetic-domains"
+        ],
+        "rank": null,
+        "ms": 1255.6,
+        "rejected": false
+      },
+      {
+        "question": "默认测试集里的每条记录都有多长，平均比训练集长几个字？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了默认划分规则，未列出两个分区的逐条长度或各自均值。",
+        "top": [
+          "publish-split",
+          "build-summary",
+          "chart-count",
+          "alpaca",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 1268.3,
+        "rejected": false
+      },
+      {
+        "question": "原始两万条中，问题全角转半角后实际发生变化的有几条？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记说明了字符规范化方法，没有记录实际改动问题的数量。",
+        "top": [
+          "filter-funnel",
+          "synthetic-results",
+          "batch-size",
+          "two-thresholds",
+          "normalize"
+        ],
+        "rank": null,
+        "ms": 1485.5,
+        "rejected": true
+      }
+    ],
+    "20": [
+      {
+        "question": "我用的是 Python 3.9，照说明搭建环境还差哪一步？",
+        "expected": [
+          "quick-start"
+        ],
+        "type": "环境排查",
+        "reason": "需要将 Python 升级至 3.10 或更高版本。",
+        "top": [
+          "quick-start",
+          "change-input",
+          "synthetic-output",
+          "csv-inspection",
+          "publish-access"
+        ],
+        "rank": 1,
+        "ms": 2820.5,
+        "rejected": true
+      },
+      {
+        "question": "训练文件里更新来源名这步，我只改启动参数就够了吗？",
+        "expected": [
+          "change-input"
+        ],
+        "type": "配置排查",
+        "reason": "只改输入路径不够，还要更新代码中固定写入的 source 字段。",
+        "top": [
+          "change-input",
+          "score-resume",
+          "column-match",
+          "publish-access",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 2707.7,
+        "rejected": true
+      },
+      {
+        "question": "列名同时匹配成问和答时，会不会把同一列复制成两份？",
+        "expected": [
+          "column-match"
+        ],
+        "type": "异常分支",
+        "reason": "两者指向同一列时，脚本保留原始列供人工核对。",
+        "top": [
+          "column-match",
+          "csv-inspection",
+          "exact-dedup",
+          "synthetic-domains",
+          "score-window"
+        ],
+        "rank": 1,
+        "ms": 2625.1,
+        "rejected": false
+      },
+      {
+        "question": "从空值处理完到两轮查重结束，一共少了几对？",
+        "expected": [
+          "filter-funnel"
+        ],
+        "type": "数值推导",
+        "reason": "两轮分别去掉 104 对和 511 对，合计 615 对。",
+        "top": [
+          "filter-funnel",
+          "exact-dedup",
+          "csv-inspection",
+          "score-resume",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 2547.5,
+        "rejected": false
+      },
+      {
+        "question": "用报告里四舍五入的平均长度算，答复大约是提问的多少倍？",
+        "expected": [
+          "build-summary"
+        ],
+        "type": "数值推导",
+        "reason": "按报告中的均值计算，432 除以 27 约等于 16 倍。",
+        "top": [
+          "build-summary",
+          "two-thresholds",
+          "length-gate",
+          "synthetic-results",
+          "chart-count"
+        ],
+        "rank": 1,
+        "ms": 2779.4,
+        "rejected": true
+      },
+      {
+        "question": "导进来的某个单元格是个数字，清洗函数会把它转成数字字符串吗？",
+        "expected": [
+          "normalize"
+        ],
+        "type": "异常分支",
+        "reason": "非字符串输入会被转换为空字符串。",
+        "top": [
+          "normalize",
+          "exact-dedup",
+          "csv-inspection",
+          "write-mode",
+          "synthetic-results"
+        ],
+        "rank": 1,
+        "ms": 2682.3,
+        "rejected": false
+      },
+      {
+        "question": "拼接问答算指纹时，为什么要在中间塞个分隔符？",
+        "expected": [
+          "exact-dedup"
+        ],
+        "type": "机制解释",
+        "reason": "分隔符能防止不同的问答切分方式拼接出完全一样的字符串。",
+        "top": [
+          "exact-dedup",
+          "synthetic-rescore",
+          "near-dedup",
+          "column-match",
+          "score-window"
+        ],
+        "rank": 1,
+        "ms": 2522.6,
+        "rejected": false
+      },
+      {
+        "question": "近似重复的两行对调顺序，会影响最终留下哪一行吗？",
+        "expected": [
+          "near-dedup"
+        ],
+        "type": "机制解释",
+        "reason": "会，先出现并入索引的记录会影响后续样本的去留。",
+        "top": [
+          "near-dedup",
+          "filter-funnel",
+          "score-window",
+          "dedup-options",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 2620.7,
+        "rejected": false
+      },
+      {
+        "question": "我只想拿文件头 80 条跑一遍构建，应该传什么？",
+        "expected": [
+          "dedup-options"
+        ],
+        "type": "参数选择",
+        "reason": "给构建脚本传入 --sample 80。",
+        "top": [
+          "dedup-options",
+          "score-resume",
+          "write-mode",
+          "download-limit",
+          "change-input"
+        ],
+        "rank": 1,
+        "ms": 2404.1,
+        "rejected": true
+      },
+      {
+        "question": "问题恰好 5 个字符，答案 10 个字符里有 5 个汉字，能过最后一关吗？",
+        "expected": [
+          "length-gate"
+        ],
+        "type": "边界条件",
+        "reason": "能，问题和答案长度都达到下限，汉字占比也刚好达到 50%。",
+        "top": [
+          "length-gate",
+          "score-window",
+          "near-dedup",
+          "column-match",
+          "exact-dedup"
+        ],
+        "rank": 1,
+        "ms": 2789.3,
+        "rejected": false
+      },
+      {
+        "question": "三项分数依次是复杂度 3、清晰度 5、信息量 4，能过综合线吗，能拿去当合成示例吗？",
+        "expected": [
+          "two-thresholds"
+        ],
+        "type": "易混口径",
+        "reason": "三项均分恰好为 4 分，可以过综合线，但复杂度只有 3 分，不满足种子条件。",
+        "top": [
+          "two-thresholds",
+          "chart-count",
+          "judge-metrics",
+          "synthetic-results",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 2897.0,
+        "rejected": false
+      },
+      {
+        "question": "一篇 1,900 字符的答案，送评时尾部有多少字符不会发出去？",
+        "expected": [
+          "score-window"
+        ],
+        "type": "数值推导",
+        "reason": "只发送前 1,500 个字符，尾部 400 个字符不会发送。",
+        "top": [
+          "score-window",
+          "length-gate",
+          "score-resume",
+          "batch-size",
+          "score-error"
+        ],
+        "rank": 1,
+        "ms": 2655.5,
+        "rejected": false
+      },
+      {
+        "question": "评分接口连着报错，按默认策略光等待重试和最后休眠合计要几秒？",
+        "expected": [
+          "score-error"
+        ],
+        "type": "数值推导",
+        "reason": "若三次均报错，休眠时间合计为 2 + 4 + 6 = 12 秒，不包括请求耗时。",
+        "top": [
+          "score-error",
+          "score-run",
+          "score-resume",
+          "write-mode",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 2801.2,
+        "rejected": false
+      },
+      {
+        "question": "想让原来打过分的问题也重新走一遍评分，开哪个选项？",
+        "expected": [
+          "score-resume"
+        ],
+        "type": "参数选择",
+        "reason": "使用 --overwrite 忽略历史结果并重写评分文件。",
+        "top": [
+          "synthetic-rescore",
+          "score-resume",
+          "write-mode",
+          "score-window",
+          "score-error"
+        ],
+        "rank": 2,
+        "ms": 2588.4,
+        "rejected": false
+      },
+      {
+        "question": "清晰度漏打了，另两项都是满分，这条进综合分占比的分母吗？",
+        "expected": [
+          "chart-count"
+        ],
+        "type": "边界条件",
+        "reason": "不进入，分母只统计三项分数均为数值的有效记录。",
+        "top": [
+          "chart-count",
+          "two-thresholds",
+          "publish-fields",
+          "judge-metrics",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 2702.9,
+        "rejected": false
+      },
+      {
+        "question": "怎么区分问题和答案各自的长度分布图文件？",
+        "expected": [
+          "chart-files"
+        ],
+        "type": "文件定位",
+        "reason": "问题长度看 qlen_dist.png，答案长度看 alen_dist.png。",
+        "top": [
+          "chart-files",
+          "column-match",
+          "score-window",
+          "exact-dedup",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 2502.3,
+        "rejected": false
+      },
+      {
+        "question": "按补充实验的均分，合成问题比原始问题复杂度高几分？",
+        "expected": [
+          "synthetic-results"
+        ],
+        "type": "数值推导",
+        "reason": "按报告列出的复杂度均分计算，4.10 减去 2.89 为 1.21 分。",
+        "top": [
+          "synthetic-results",
+          "two-thresholds",
+          "synthetic-rescore",
+          "chart-count",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 2563.2,
+        "rejected": false
+      },
+      {
+        "question": "只找出了两个合格的种子问题，还差多少个才能跑合成？",
+        "expected": [
+          "seed-sampling"
+        ],
+        "type": "数值推导",
+        "reason": "每批要抽三个合格示例，只有两个还差一个。",
+        "top": [
+          "seed-sampling",
+          "two-thresholds",
+          "synthetic-results",
+          "batch-size",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 2471.4,
+        "rejected": false
+      },
+      {
+        "question": "想查每条合成问答当时抽到的主题，应该读哪个字段？",
+        "expected": [
+          "synthetic-output"
+        ],
+        "type": "字段定位",
+        "reason": "读取合成记录中的 domain 字段。",
+        "top": [
+          "synthetic-output",
+          "synthetic-rescore",
+          "column-match",
+          "synthetic-domains",
+          "synthetic-results"
+        ],
+        "rank": 1,
+        "ms": 2627.8,
+        "rejected": false
+      },
+      {
+        "question": "把处理好的问答推上去以后，别人看得到每条的评分理由吗？",
+        "expected": [
+          "publish-fields"
+        ],
+        "type": "字段定位",
+        "reason": "看不到，上传脚本保留三项分数，排除了 reason 字段。",
+        "top": [
+          "score-resume",
+          "publish-fields",
+          "synthetic-rescore",
+          "score-window",
+          "synthetic-output"
+        ],
+        "rank": 2,
+        "ms": 2612.2,
+        "rejected": true
+      },
+      {
+        "question": "能给出精确查重阶段里，重复了三次及以上的问答有几组吗？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记只给出精确去重的总删除量，没有重复频次的分组统计。",
+        "top": [
+          "exact-dedup",
+          "csv-inspection",
+          "synthetic-results",
+          "synthetic-rescore",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 2706.2,
+        "rejected": false
+      },
+      {
+        "question": "这次清洗后答复长度的第 95 百分位数是多少？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记列出了答案平均长度和分布图文件名，没有提供第 95 百分位数或原始长度序列。",
+        "top": [
+          "synthetic-results",
+          "exact-dedup",
+          "write-mode",
+          "csv-inspection",
+          "length-gate"
+        ],
+        "rank": null,
+        "ms": 2589.3,
+        "rejected": true
+      },
+      {
+        "question": "这批数据的问题复杂度和答案信息量之间的相关系数有多大？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记说明了两个评分维度，但没有给出配对数据或相关系数。",
+        "top": [
+          "two-thresholds",
+          "judge-metrics",
+          "build-summary",
+          "synthetic-results",
+          "chart-count"
+        ],
+        "rank": null,
+        "ms": 2765.0,
+        "rejected": false
+      },
+      {
+        "question": "评分成功的记录里，多少条答案因为超长在发送时被截过？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记提供了截断上限，没有统计成功评分中超过上限的答案数量。",
+        "top": [
+          "score-window",
+          "score-error",
+          "score-resume",
+          "synthetic-results",
+          "publish-fields"
+        ],
+        "rank": null,
+        "ms": 2753.6,
+        "rejected": false
+      },
+      {
+        "question": "发起评分请求后有多少次是第二次尝试才成功的？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记描述了评分重试策略，未列出各次尝试的成功数量。",
+        "top": [
+          "score-error",
+          "batch-size",
+          "score-resume",
+          "write-mode",
+          "synthetic-rescore"
+        ],
+        "rank": null,
+        "ms": 2629.1,
+        "rejected": false
+      },
+      {
+        "question": "有没有记录这次 MinHash 建索引的峰值内存？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了 MinHash 参数和去重结果，没有内存监控数据。",
+        "top": [
+          "near-dedup",
+          "dedup-options",
+          "build-summary",
+          "filter-funnel",
+          "write-mode"
+        ],
+        "rank": null,
+        "ms": 2603.6,
+        "rejected": true
+      },
+      {
+        "question": "生成这批补充样本，一共用了多少个输出 token？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记提供了合成条数，没有记录输出 token 用量。",
+        "top": [
+          "synthetic-results",
+          "synthetic-output",
+          "synthetic-domains",
+          "write-mode",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 2457.8,
+        "rejected": false
+      },
+      {
+        "question": "合成实验里有多少条新问题和原始问答完全重合？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了两批样本的数量和存放方式，未提供跨批次查重结果。",
+        "top": [
+          "synthetic-results",
+          "batch-size",
+          "filter-funnel",
+          "build-summary",
+          "synthetic-domains"
+        ],
+        "rank": null,
+        "ms": 2610.6,
+        "rejected": false
+      },
+      {
+        "question": "默认测试集里的每条记录都有多长，平均比训练集长几个字？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记给出了默认划分规则，未列出两个分区的逐条长度或各自均值。",
+        "top": [
+          "publish-split",
+          "build-summary",
+          "chart-count",
+          "alpaca",
+          "near-dedup"
+        ],
+        "rank": null,
+        "ms": 2806.5,
+        "rejected": false
+      },
+      {
+        "question": "原始两万条中，问题全角转半角后实际发生变化的有几条？",
+        "expected": [],
+        "type": "近域无答案",
+        "reason": "笔记说明了字符规范化方法，没有记录实际改动问题的数量。",
+        "top": [
+          "filter-funnel",
+          "synthetic-results",
+          "batch-size",
+          "two-thresholds",
+          "normalize"
+        ],
+        "rank": null,
+        "ms": 2728.0,
+        "rejected": true
+      }
+    ]
+  }
+}

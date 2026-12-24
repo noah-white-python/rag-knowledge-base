@@ -836,7 +836,8 @@ dialog li {
   nav {
     grid-column: 1/-1;
     grid-row: 2;
-    gap: 29px;
+    gap: clamp(8px, 4vw, 24px);
+    justify-content: space-between;
     height: 44px;
   }
   nav button {
@@ -919,6 +920,47 @@ dialog li {
   }
   .section-top h1 {
     font-size: 26px;
+  }
+}
+.summary .review {
+  margin-left: auto;
+  color: var(--green);
+  font-weight: 600;
+}
+.summary .review + button {
+  margin-left: 8px;
+}
+.budgets {
+  margin-top: 16px;
+  padding-block: 17px;
+}
+.budgets summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.budgets summary span {
+  color: var(--green);
+  font-size: 12px;
+  margin-left: 8px;
+}
+.budgets .scroll {
+  margin-block: 12px;
+}
+@media (max-width: 430px) {
+  .summary .review {
+    margin-left: 0;
+  }
+  .summary .review + button {
+    margin-left: 0;
+  }
+  .summary {
+    gap: 10px;
+  }
+  #suites button {
+    font-size: 12px;
+  }
+  .state {
+    font-size: 11px;
   }
 }
 @media (max-width: 390px) {

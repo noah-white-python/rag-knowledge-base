@@ -21,14 +21,15 @@ if config.CHROMA_DIR.resolve() == (config.ROOT_DIR / "chroma_db").resolve():
     raise ValueError("演示索引不能与主索引共用目录")
 config.CHUNKS_FILE = config.CHROMA_DIR / "chunks.json"
 MODES = ["BM25", "BGE", "RRF", "Rerank"]
+MEASURES = json.loads((HERE / "measure_rules.json").read_text(encoding="utf-8"))
 
 
 def load(name):
     return json.loads((HERE / name).read_text(encoding="utf-8"))
 
 
-def digest():
-    data = [load("records.json"), load("cases.json")]
+def digest(cases="cases.json"):
+    data = [load("records.json"), load(cases)]
     return sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
@@ -74,20 +75,38 @@ def record_id(chunk):
     return chunk["source"].removesuffix(".md")
 
 
+def missing_measure(question, evidence):
+    """Look for a requested statistic that the selected evidence does not report."""
+    for rule in MEASURES:
+        if re.search(rule["pattern"], question, re.I | re.ASCII) and not any(
+                re.search(rule["evidence"], text, re.I | re.ASCII) for text in evidence):
+            return rule["metric"]
+    return None
+
+
 def retrieve(pipe, question, generate=False):
-    """No remote calls by default. Generation requires explicit opt-in."""
-    from pipeline import low_confidence
+    """Time retrieval and optional verified generation separately from HTTP waiting."""
+    from pipeline import NO_EVIDENCE, NOT_VERIFIED, checked_answer, low_confidence
     start = perf_counter()
     chunks = pipe.retrieve(question)
-    rejected = not chunks or low_confidence(chunks)
+    retrieved = perf_counter()
+    # The excerpt mode displays only the first document. Generation sees all selected chunks.
+    evidence = chunks if generate else chunks[:1]
+    missing = missing_measure(question, [c.get("text", "") for c in evidence])
+    rejected = not chunks or low_confidence(chunks) or missing is not None
     answer = None
     if generate and not rejected:
-        from llm import answer_stream
-        answer = "".join(answer_stream(question, chunks))
+        answer = checked_answer(question, chunks, [])
+        if answer in (NO_EVIDENCE, NOT_VERIFIED):
+            rejected, answer = True, None
+    finish = perf_counter()
     return {
         "rows": [{"id": record_id(c), "score": round(c["rerank_score"], 6)} for c in chunks],
-        "refused": rejected, "answer": answer,
-        "ms": round((perf_counter() - start) * 1000),
+        "refused": rejected, "answer": answer, "missing": missing,
+        "candidate_limit": config.RERANK_CANDIDATES,
+        "retrieval_ms": round((retrieved - start) * 1000, 1),
+        "generation_ms": round((finish - retrieved) * 1000, 1) if generate else 0,
+        "ms": round((finish - start) * 1000, 1),
     }
 
 
@@ -101,9 +120,10 @@ def metrics(rows, mode):
     }
 
 
-def bench(pipe):
+def bench(pipe, suite="dev"):
     from pipeline import low_confidence
-    cases, rows, timings = load("cases.json"), [], []
+    inputs, output = ("challenge.json", "challenge_results.json") if suite == "challenge" else ("cases.json", "benchmark.json")
+    cases, rows, timings = load(inputs), [], []
     retr = pipe.retriever
     if config.FINAL_TOP_K != 5:
         raise ValueError("本组评测固定使用 Top 5")
@@ -128,7 +148,7 @@ def bench(pipe):
                      "rejected": not reranked or low_confidence(reranked)})
         print(f"[{i}/{len(cases)}] {q} {ranks} {ms} ms", flush=True)
     results = {
-        "digest": digest(), "modes": MODES, "n": len(cases),
+        "digest": digest(inputs), "modes": MODES, "n": len(cases),
         "answerable": sum(bool(c["expected"]) for c in cases),
         "summary": {mode: metrics(rows, mode) for mode in MODES},
         "threshold": config.LOW_RELEVANCE_THRESHOLD,
@@ -138,7 +158,7 @@ def bench(pipe):
         "p95": sorted(timings)[math.ceil(len(rows) * .95) - 1],
         "rows": rows,
     }
-    (HERE / "benchmark.json").write_text(
+    (HERE / output).write_text(
         json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print({k: v for k, v in results.items() if k != "rows"})
 
@@ -147,26 +167,38 @@ def main():
     ap = argparse.ArgumentParser(description="数据集质检问答实验")
     ap.add_argument("action", choices=("build", "eval", "ask", "serve"))
     ap.add_argument("question", nargs="?")
-    ap.add_argument("--generate", action="store_true", help="显式启用 DeepSeek，可能产生费用")
+    ap.add_argument("--suite", choices=("dev", "challenge"), default="dev", help="选择评测题集")
+    ap.add_argument("--candidates", type=int, choices=(5, 10, 20),
+                    help="ask 或 serve 的重排候选上限，默认 20")
+    ap.add_argument("--generate", action="store_true", help="启用 DeepSeek 生成与核验，可能产生多次调用费用")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--open", action="store_true", help="启动本地服务后打开浏览器")
     args = ap.parse_args()
+    if args.candidates is not None:
+        if args.action not in ("ask", "serve"):
+            ap.error("--candidates 仅用于 ask 或 serve，计时对照请使用 demo/depth.py")
+        config.RERANK_CANDIDATES = args.candidates
     if args.generate and args.action not in ("ask", "serve"):
         ap.error("--generate 仅用于 ask 或 serve")
     if args.generate and config.DEEPSEEK_API_KEY in ("", "sk-your-key-here"):
         ap.error("请先在本地 .env 配置 DEEPSEEK_API_KEY")
     if args.action == "ask" and not (args.question or "").strip():
         ap.error("ask 后应提供问题")
+    if args.action == "serve" and not 0 <= args.port <= 65535:
+        ap.error("端口应在 0 至 65535 之间，0 表示自动分配")
     if args.action == "build":
         return build()
     pipe = pipeline()
     if args.action == "eval":
-        return bench(pipe)
+        return bench(pipe, args.suite)
     if args.action == "serve":
         from local_server import serve
-        from pack import build as pack_demo
-        pack_demo()
-        return serve(lambda q: retrieve(pipe, q, args.generate), args.generate, args.port, args.open)
+        try:
+            return serve(lambda q: retrieve(pipe, q, args.generate), args.generate, args.port, args.open)
+        except OSError as exc:
+            ap.error(f"服务启动失败，请检查演示文件及端口，或使用 --port 0。{exc}")
+        except ValueError as exc:
+            ap.error(str(exc))
     result = retrieve(pipe, args.question.strip(), args.generate)
     docs = {r["id"]: r for r in load("records.json")}
     if result["refused"]:

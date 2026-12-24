@@ -1,0 +1,222 @@
+#audit .audit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 20px;
+  align-items: stretch;
+}
+#audit h2 {
+  margin: 0;
+}
+#audit .audit-drop {
+  border: 1px dashed #91c4af;
+  border-radius: 13px;
+  background: #f1f9f3;
+  padding: 25px 10px;
+  text-align: center;
+  margin: 17px 0 15px;
+  transition: background-color 0.14s;
+}
+#audit .audit-over {
+  background: #d7f2df;
+  border-color: var(--green);
+}
+#audit .audit-drop svg {
+  margin: 0 auto 9px;
+  color: var(--green);
+}
+#audit .audit-drop b {
+  font-size: 16px;
+}
+#audit .audit-drop small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+#audit .audit-drop div {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+#audit #audit-browse {
+  background: #155f4a;
+  color: #fff;
+  border-color: #155f4a;
+}
+#audit #audit-browse:hover {
+  background: #0b4535;
+}
+#audit .audit-error {
+  font-size: 13px;
+  color: #93551c;
+  margin-bottom: 9px;
+}
+#audit code,
+#audit pre {
+  font: 12px/1.65 var(--mono);
+  color: #184e40;
+}
+#audit summary {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--green);
+  cursor: pointer;
+}
+#audit pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f4f7f4;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 0;
+}
+#audit .audit-totals {
+  margin: 17px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #f2f7f3;
+  border-radius: 12px;
+  padding: 14px 3px;
+  text-align: center;
+  color: #53695f;
+  font-size: 12px;
+}
+#audit .audit-totals strong {
+  display: block;
+  font-weight: 650;
+  font-size: clamp(19px, 1.85vw, 25px);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#audit .audit-totals div:last-child strong {
+  color: var(--green);
+}
+#audit .audit-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+#audit .audit-stage small {
+  color: var(--muted);
+  min-width: 50px;
+  text-align: right;
+}
+#audit .audit-track {
+  height: 7px;
+  background: #edf1ed;
+  border-radius: 9px;
+  overflow: hidden;
+}
+#audit .audit-track b {
+  display: block;
+  height: 100%;
+  background: #28a67a;
+  border-radius: 9px;
+}
+#audit .audit-stage:last-child b {
+  background: #177558;
+}
+#audit .audit-results p {
+  margin: 17px 0 10px;
+}
+#audit .audit-links,
+#audit .audit-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#audit .audit-links button {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--green);
+}
+#audit .audit-links button:hover {
+  text-decoration: underline;
+}
+#audit .audit-list {
+  margin-top: 20px;
+}
+#audit .audit-list p {
+  margin: 9px 0 15px;
+}
+#audit .audit-list select {
+  max-width: 65%;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 7px 8px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+#audit .audit-list td:first-child {
+  width: 14%;
+  font-variant-numeric: tabular-nums;
+}
+#audit .audit-list td:nth-child(2) {
+  width: 24%;
+  white-space: nowrap;
+}
+#audit .audit-list td:last-child {
+  overflow-wrap: anywhere;
+}
+#audit .audit-pages {
+  margin-top: 12px;
+  gap: 6px;
+}
+#audit .audit-pages span {
+  margin-right: auto;
+}
+#audit .audit-pages button {
+  font-weight: 500;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#audit button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+@media (max-width: 850px) {
+  #audit .audit-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #audit .audit-list {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 500px) {
+  #audit .audit-totals strong {
+    font-size: 16px;
+  }
+  #audit .audit-stage {
+    gap: 8px;
+    font-size: 12px;
+  }
+  #audit .audit-stage small {
+    min-width: auto;
+  }
+  #audit .audit-links {
+    gap: 8px;
+  }
+  #audit .audit-list td,
+  #audit .audit-list th {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  #audit .audit-drop {
+    padding: 18px 5px;
+  }
+  #audit .audit-pages button {
+    padding: 6px 8px;
+  }
+}

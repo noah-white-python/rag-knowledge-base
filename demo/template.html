@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="description" content="查证中文 SFT 数据集的清洗和评分依据，检查你自己的 JSONL，查看不同检索策略的逐题评测与拒答实验。">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>Tracebase · 数据集质检助手</title>
 <style>/* STYLES */</style>
@@ -17,6 +19,7 @@
   </button>
   <nav aria-label="主导航">
    <button data-view="ask" class="on">知识问答</button>
+   <button data-view="audit">数据体检</button>
    <button data-view="library">证据库</button>
    <button data-view="bench">检索评测</button>
   </nav>
@@ -42,6 +45,7 @@
   </div>
   <div id="answerArea" aria-live="polite" aria-atomic="true"></div>
  </section>
+ <section id="audit" hidden></section>
  <section id="library" hidden>
    <div class="section-top"><div><div class="eyebrow">SOURCE LIBRARY</div><h1>证据库</h1><p id="sourceMeta"></p></div>
    <div class="filter"><span data-icon="search"></span><input type="search" id="libQuery" placeholder="筛选标题、内容或文件" aria-label="筛选证据"></div></div>
@@ -51,6 +55,10 @@
  <section id="bench" hidden>
    <div class="section-top"><div><div class="eyebrow">RETRIEVAL REPORT</div><h1>检索评测</h1>
     <p id="benchMeta"></p></div><button class="plain" id="export"><span data-icon="download"></span> 导出明细</button></div>
+   <div id="suites" class="actions" aria-label="切换评测集">
+    <button class="on" data-suite="report">开发集</button>
+    <button data-suite="challenge">挑战集</button>
+   </div>
    <div id="benchContent"></div>
  </section>
  <footer><span>Tracebase <b>·</b> <a href="https://github.com/noah-white-python/legal-sft-dataset/tree/39e4df9185e3aa178fc6af067fc36937fc0fb649" target="_blank" rel="noopener">legal-sft-dataset ↗</a></span><span id="footnote"></span></footer>
@@ -59,4 +67,5 @@
 <script id="bundle" type="application/json">__BUNDLE__</script>
 <script>/* RETRIEVAL */</script>
 <script>/* APPLICATION */</script>
+<script>/* AUDIT */</script>
 </body></html>

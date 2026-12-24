@@ -1,5 +1,10 @@
 /* Browser-only baseline. No access to expected labels, cached results or network. */
-function makeSearch(records) {
+function makeSearch(records, measures = []) {
+  const rules = measures.map((r) => ({
+    metric: r.metric,
+    question: new RegExp(r.pattern, "i"),
+    support: new RegExp(r.evidence, "i"),
+  }));
   function terms(s) {
     const norm = s
       .normalize("NFKC")
@@ -67,14 +72,18 @@ function makeSearch(records) {
       quantitative &&
       (!/[\d一二三四五六七八九十百]/.test(doc?.text || "") ||
         (/花[了费]|人民币|费用|多少钱/.test(query) && !/[元￥$]/.test(doc?.text || "")));
+    const missing = rules.find(
+      (r) => r.question.test(query) && !r.support.test(doc?.text || ""),
+    )?.metric;
     const refused =
       !best ||
+      !!missing ||
       missingUnit ||
       best.score < 2.6 ||
       coverage < 0.3 ||
       best.matched.length / Math.max(q.length, 1) < 0.15 ||
       (best.matched.length < 2 && q.length > 3);
-    return { rows, refused, ms: performance.now() - t };
+    return { rows, refused, missing, ms: performance.now() - t };
   };
 }
 if (typeof module !== "undefined") module.exports = makeSearch;

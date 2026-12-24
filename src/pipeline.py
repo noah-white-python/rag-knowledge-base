@@ -19,7 +19,7 @@ def low_confidence(chunks: list[dict]) -> bool:
     return not math.isfinite(score) or score < config.LOW_RELEVANCE_THRESHOLD
 
 
-def _checked_answer(question: str, chunks: list[dict], history: list[dict]) -> str:
+def checked_answer(question: str, chunks: list[dict], history: list[dict]) -> str:
     """Buffer both attempts so the UI never prints a rejected draft."""
     for strict in (False, True):
         draft = "".join(llm.answer_stream(question, chunks, history, strict=strict)).strip()
@@ -85,6 +85,6 @@ class RAGPipeline:
         if low_confidence(chunks):
             return search_query, [], iter([LOW_SCORE])
         if use_check:
-            checked = _checked_answer(standalone, chunks, history)
+            checked = checked_answer(standalone, chunks, history)
             return search_query, chunks, iter([checked])
         return search_query, chunks, llm.answer_stream(question, chunks, history)

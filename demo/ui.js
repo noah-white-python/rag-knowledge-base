@@ -1,10 +1,12 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
-const { docs, report } = JSON.parse($("#bundle").textContent);
+const bundle = JSON.parse($("#bundle").textContent);
+const { docs } = bundle;
+let report = bundle.report;
 const byId = new Map(docs.map((d) => [d.id, d]));
 const mode = document.documentElement.dataset.mode;
 const offline = mode === "static";
-const runSearch = makeSearch(docs);
+const runSearch = makeSearch(docs, bundle.measures);
 const countFiles = new Set(docs.map((d) => d.url.split("#")[0])).size;
 const esc = (v) =>
   String(v)
@@ -48,7 +50,11 @@ function icon(name, size = 18) {
 document
   .querySelectorAll("[data-icon]")
   .forEach((e) => (e.innerHTML = icon(e.dataset.icon, e.dataset.icon === "search" ? 21 : 17)));
-$("#status").textContent = offline ? "本地离线" : mode === "generate" ? "联网生成" : "本地模型";
+$("#status").textContent = offline
+  ? "浏览器本地运行"
+  : mode === "generate"
+    ? "联网生成"
+    : "本地模型";
 $("#intro").textContent =
   mode === "generate"
     ? "提交后，问题和证据会发给 DeepSeek，可能产生费用。"
@@ -118,14 +124,21 @@ function wave() {
   }
 }
 new ResizeObserver(wave).observe($("#wave"));
-function show(view) {
-  for (const v of ["ask", "library", "bench"]) $("#" + v).hidden = v !== view;
+const views = ["ask", "audit", "library", "bench"];
+function show(view, update = true) {
+  if (!views.includes(view)) view = "ask";
+  for (const v of views) $("#" + v).hidden = v !== view;
+  if (update && location.hash !== "#" + view) history.pushState(null, "", "#" + view);
   document.querySelectorAll("nav button").forEach((b) => {
     b.classList.toggle("on", b.dataset.view === view);
     b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false");
   });
   window.scrollTo(0, 0);
 }
+window.addEventListener("popstate", () => {
+  $("#detail").close();
+  show(location.hash.slice(1), false);
+});
 function dialog(tag, html) {
   $("#dialogInner").innerHTML =
     '<div class="line"><span class="tag">' +
@@ -202,7 +215,11 @@ function render(q, result) {
   const { rows, ms, refused, answer } = result;
   const top = byId.get(rows[0]?.id);
   const text = refused
-    ? "现有证据不足以回答这个问题。请核对候选资料，或改问数据来源、清洗规则和评分方法。"
+    ? result.missing
+      ? "候选资料未能支持你要核对的“" +
+        result.missing +
+        "”。请查看来源，避免用相关数字代替所问指标。"
+      : "现有证据不足以回答这个问题。请核对候选资料，或改问数据来源、清洗规则和评分方法。"
     : answer || top.text;
   const title = refused ? "没有找到足够依据" : answer ? "基于检索资料的回答" : top.title;
   const body = answer
@@ -226,6 +243,11 @@ function render(q, result) {
           .join("\n"));
   last = { q, ...result };
   const info = offline ? "中文双字组 BM25" : "BGE + BM25 → RRF → 重排";
+  const exampleIndex = bundle.report?.rows.findIndex((r) => r.question === q) ?? -1;
+  const comparison =
+    exampleIndex >= 0
+      ? '<button class="review" data-review="' + exampleIndex + '">对照模型实测</button>'
+      : "";
   const links =
     !refused && !answer
       ? '<button class="proof" data-doc="' +
@@ -267,6 +289,7 @@ function render(q, result) {
     (ms < 0.1 ? "&lt;0.1" : ms.toFixed(1)) +
     " ms <b>·</b> " +
     info +
+    comparison +
     "<button data-trace>检索详情 ↗</button></div></article>" +
     '<aside class="panel evidence"><div class="head"><div class="cap">' +
     icon("papers", 22) +
@@ -308,8 +331,14 @@ async function ask(q) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ q }),
     });
-    if (!res.ok) throw Error("Request failed");
     const result = await res.json();
+    if (!res.ok) {
+      if (serial === n) {
+        $("#answerArea").innerHTML = '<div class="panel full" role="alert"></div>';
+        $("#answerArea .panel").textContent = result.error || "请求未完成，请稍后重试。";
+      }
+      return;
+    }
     if (serial === n) render(q, result);
   } catch (e) {
     if (serial === n)
@@ -382,6 +411,12 @@ function bench() {
     return;
   }
   const { answerable: n, n: total, modes, summary, rows, threshold, p50, p95 } = report;
+  for (const b of document.querySelectorAll("[data-suite]")) {
+    const suite = b.dataset.suite;
+    b.classList.toggle("on", bundle[suite] === report);
+    b.setAttribute("aria-pressed", String(bundle[suite] === report));
+    b.textContent = (suite === "challenge" ? "挑战集" : "开发集") + " · " + bundle[suite].n + " 题";
+  }
   $("#benchMeta").textContent =
     "Python 实测快照 · " +
     n +
@@ -414,14 +449,15 @@ function bench() {
     '<div class="line cutoff"><input type="range" min="0" max="1" step="0.01" value="' +
     threshold +
     '" id="limit" aria-label="模拟拒答阈值"><output id="cut" for="limit"></output></div>' +
-    '<p class="note">首条重排分低于阈值时拒答。拖动可模拟误拒与漏拒，仅影响本页，导出保留原始结果。</p>' +
+    '<p class="note">仅模拟首条重排分低于阈值时的拒答，不含问答页的指标检查。拖动不会改变原始结果。</p>' +
     '<div class="stat"><div><strong id="reject"></strong><small>无答案题正确拒答</small></div><div><strong id="miss"></strong><small>有答案题被误拒</small></div></div>' +
     '<div class="stat"><div><strong>' +
     p50 +
     " ms</strong><small>检索与重排 P50</small></div><div><strong>" +
     p95 +
     " ms</strong><small>检索与重排 P95</small></div></div></article></div>" +
-    '<div class="actions">' +
+    depthChart() +
+    '<div class="actions groups">' +
     ["全部问题", "重排未排第一", "无答案题", "拒答错误"]
       .map(
         (s, i) =>
@@ -431,12 +467,41 @@ function bench() {
     "</div>" +
     '<div class="board"><div class="scroll"><table><thead><tr><th>问题</th><th>BM25</th><th>BGE</th><th>融合</th><th>重排</th><th>首条分数</th><th>阈值判定</th></tr></thead><tbody id="tests"></tbody></table></div>' +
     '<p class="note">数字表示首个预期证据的名次。横线表示前五未命中或题目没有标准证据。测试题由语料构造，未做独立盲测。预热后每题测一次，不含生成。此页展示本地 Python 测试记录，首页按当前运行模式实时检索。</p></div>';
-  $("#limit").oninput = () => group(Number($(".actions .on")?.dataset.group || 0));
+  $("#limit").oninput = () => group(Number($(".groups .on")?.dataset.group || 0));
   $("#reset").onclick = () => {
     $("#limit").value = threshold;
     $("#limit").oninput();
   };
   group(0);
+}
+function depthChart() {
+  const budget = report === bundle.report ? bundle.depth : bundle.challengeDepth;
+  if (!budget) return "";
+  const rows = Object.entries(budget)
+    .map(
+      ([k, x]) =>
+        "<tr><td>" +
+        Number(k) +
+        " 条</td><td>" +
+        x.hit1 +
+        " / " +
+        x.answerable +
+        "</td><td>" +
+        x.hit5 +
+        " / " +
+        x.answerable +
+        "</td><td>" +
+        x.p50 +
+        " ms</td><td>" +
+        x.p95 +
+        " ms</td></tr>",
+    )
+    .join("");
+  return (
+    '<details class="board budgets"><summary>重排要看多少条候选？<span>5 / 10 / 20 条实测</span></summary><div class="scroll"><table><thead><tr><th>候选数</th><th>首位命中</th><th>前五命中</th><th>P50</th><th>P95</th></tr></thead><tbody>' +
+    rows +
+    '</tbody></table></div><p class="note">独立计时实验。每题轮换三档顺序，计入混合检索和重排，不含生成。每档每题仅测一次。</p></details>'
+  );
 }
 function group(i) {
   const cutoff = Number($("#limit").value);
@@ -480,21 +545,25 @@ function group(i) {
       })
       .join("") || '<tr><td colspan="7">当前筛选无结果。</td></tr>';
 }
-function caseDetail(i) {
-  const r = report.rows[i];
+function caseDetail(i, selected = report) {
+  const r = selected.rows[i];
   dialog(
     "实测记录 · " + r.type,
     "<h2>" +
       esc(r.question) +
       "</h2><p>预期证据　" +
       (r.expected.map((id) => esc(byId.get(id).title)).join(" 或 ") || "无") +
-      '</p><p class="note">暖机后检索与重排用时 ' +
+      "</p>" +
+      (r.reason ? '<p class="note">标注说明　' + esc(r.reason) + "</p>" : "") +
+      '<p class="note">暖机后检索与重排用时 ' +
       r.ms +
       " ms，未调用生成模型。展开结果可查看每条候选。</p><hr>" +
-      report.modes
+      selected.modes
         .map(
           (m) =>
-            '<details><summary style="cursor:pointer;padding:7px 0">' +
+            "<details" +
+            (m === "Rerank" ? " open" : "") +
+            '><summary style="cursor:pointer;padding:7px 0">' +
             m +
             "　" +
             (r.ranks[m]
@@ -516,7 +585,9 @@ function caseDetail(i) {
             "</ol></details>",
         )
         .join("") +
-      '<button class="plain wide" data-try="' +
+      '<button class="plain wide" data-source="' +
+      (selected === bundle.report ? "report" : "challenge") +
+      '" data-try="' +
       i +
       '">带入问答页 ' +
       icon("arrow", 16) +
@@ -528,7 +599,7 @@ $("#export").onclick = () => {
   a.href = URL.createObjectURL(
     new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
   );
-  a.download = "retrieval-report.json";
+  a.download = report === bundle.report ? "retrieval-dev.json" : "retrieval-challenge.json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
@@ -539,12 +610,17 @@ document.addEventListener("click", async (e) => {
   if (d.view) show(d.view);
   if (d.doc) evidence(byId.get(d.doc));
   if (d.category) library(d.category);
+  if (d.suite) {
+    report = bundle[d.suite];
+    bench();
+  }
+  if (d.review !== undefined) caseDetail(+d.review, bundle.report);
   if (d.group !== undefined) group(+d.group);
   if (d.case !== undefined) caseDetail(+d.case);
   if (d.try !== undefined) {
     $("#detail").close();
     show("ask");
-    const q = report.rows[+d.try].question;
+    const q = bundle[d.source].rows[+d.try].question;
     if (mode === "generate") {
       $("#query").value = q;
       $("#clear").hidden = false;
@@ -568,10 +644,21 @@ document.addEventListener("click", async (e) => {
         "</h2><p>" +
         (offline
           ? "本页用相邻汉字组成的词项及英文、数字实时计算 BM25，标题权重加倍。按匹配覆盖度、得分和数量单位做启发式拒答。仅展示首条笔记的原文摘录。"
-          : "在本机取词法与向量两路候选，按 RRF 融合，交叉编码器重排前 20 条。最高分低于设定阈值时不作答。") +
+          : "在本机取词法与向量两路候选，按 RRF 融合，交叉编码器最多重排 " +
+            Number(last.candidate_limit) +
+            " 条。最高分低于设定阈值时不作答。") +
         "</p>" +
         (matched?.length
           ? '<p class="note">首条匹配词　' + esc(matched.join(" · ")) + "</p>"
+          : "") +
+        (!offline && Number.isFinite(last.queue_ms)
+          ? '<p class="note">队列 ' +
+            last.queue_ms +
+            " ms · 检索 " +
+            last.retrieval_ms +
+            " ms · 生成与核验 " +
+            last.generation_ms +
+            " ms</p>"
           : "") +
         '<p class="note">分数用于排序和筛选，不能当作正确率。' +
         (offline ? "时间只计算浏览器内的检索和判定。" : "时间按服务端用时统计。") +
@@ -591,6 +678,7 @@ document.addEventListener("click", async (e) => {
 });
 library();
 bench();
+show(location.hash.slice(1), false);
 if (mode === "generate") {
   $("#query").value = examples[0][1];
   $("#answerArea").innerHTML =

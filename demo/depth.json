@@ -1,0 +1,1631 @@
+{
+  "digest": "1f68ab55e646d1519e0dd0cb3a517da22e4d7597213d4e08fde06174aa41dbe8",
+  "threshold": 0.3,
+  "summary": {
+    "5": {
+      "n": 32,
+      "answerable": 24,
+      "hit1": 23,
+      "hit5": 24,
+      "falseRejections": 4,
+      "rejected": 4,
+      "p50": 635.4,
+      "p95": 697.5
+    },
+    "10": {
+      "n": 32,
+      "answerable": 24,
+      "hit1": 23,
+      "hit5": 24,
+      "falseRejections": 4,
+      "rejected": 4,
+      "p50": 1254.3,
+      "p95": 1458.0
+    },
+    "20": {
+      "n": 32,
+      "answerable": 24,
+      "hit1": 23,
+      "hit5": 24,
+      "falseRejections": 4,
+      "rejected": 4,
+      "p50": 2494.7,
+      "p95": 2782.9
+    }
+  },
+  "rows": {
+    "5": [
+      {
+        "question": "法律问答是那个网页爬虫抓来的吗？",
+        "expected": [
+          "seed-origin"
+        ],
+        "type": "同义改写",
+        "top": [
+          "seed-origin",
+          "synthetic-domains",
+          "synthetic-rescore",
+          "batch-size",
+          "synthetic-output"
+        ],
+        "rank": 1,
+        "ms": 627.9,
+        "rejected": false
+      },
+      {
+        "question": "拿到仓库后，按什么顺序从头跑出训练文件？",
+        "expected": [
+          "quick-start"
+        ],
+        "type": "操作复现",
+        "top": [
+          "quick-start",
+          "score-resume",
+          "near-dedup",
+          "publish-access",
+          "publish-split"
+        ],
+        "rank": 1,
+        "ms": 697.3,
+        "rejected": true
+      },
+      {
+        "question": "下载时把 --limit 设成 0 会把全部拉下来吗？",
+        "expected": [
+          "download-limit"
+        ],
+        "type": "易混参数",
+        "top": [
+          "download-limit",
+          "column-match",
+          "publish-access",
+          "score-window",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 608.3,
+        "rejected": true
+      },
+      {
+        "question": "改用自己收集的 CSV，除了输入路径还要改哪个来源字段？",
+        "expected": [
+          "change-input"
+        ],
+        "type": "操作复现",
+        "top": [
+          "change-input",
+          "synthetic-output",
+          "publish-fields",
+          "alpaca",
+          "publish-access"
+        ],
+        "rank": 1,
+        "ms": 614.8,
+        "rejected": false
+      },
+      {
+        "question": "检查 CSV 看到的重复数，怎么跟后面清洗时对不上？",
+        "expected": [
+          "csv-inspection"
+        ],
+        "type": "同义改写",
+        "top": [
+          "csv-inspection",
+          "write-mode",
+          "exact-dedup",
+          "change-input",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 624.2,
+        "rejected": false
+      },
+      {
+        "question": "近似去重多删了多少条？",
+        "expected": [
+          "filter-funnel"
+        ],
+        "type": "数字核对",
+        "top": [
+          "filter-funnel",
+          "exact-dedup",
+          "near-dedup",
+          "synthetic-results",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 635.4,
+        "rejected": false
+      },
+      {
+        "question": "两万条数据最后留下多少？保留率是多少？",
+        "expected": [
+          "filter-funnel",
+          "build-summary"
+        ],
+        "type": "数字核对",
+        "top": [
+          "build-summary",
+          "filter-funnel",
+          "synthetic-results",
+          "download-limit",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 671.8,
+        "rejected": false
+      },
+      {
+        "question": "一个问题和一段回答平均各有多长？",
+        "expected": [
+          "build-summary"
+        ],
+        "type": "数字核对",
+        "top": [
+          "build-summary",
+          "length-gate",
+          "two-thresholds",
+          "judge-metrics",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 623.8,
+        "rejected": false
+      },
+      {
+        "question": "只多了几个空格或把字母换成全角，清洗过程怎么处理？",
+        "expected": [
+          "normalize"
+        ],
+        "type": "同义改写",
+        "top": [
+          "normalize",
+          "exact-dedup",
+          "near-dedup",
+          "write-mode",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 612.6,
+        "rejected": false
+      },
+      {
+        "question": "问题相同但答案不同，精确去重会把它们合并吗？",
+        "expected": [
+          "exact-dedup"
+        ],
+        "type": "易混概念",
+        "top": [
+          "exact-dedup",
+          "score-resume",
+          "dedup-options",
+          "csv-inspection",
+          "synthetic-domains"
+        ],
+        "rank": 1,
+        "ms": 668.9,
+        "rejected": false
+      },
+      {
+        "question": "如果 LSH 查到了相似记录，保留先来的还是后来的？",
+        "expected": [
+          "near-dedup"
+        ],
+        "type": "实现细节",
+        "top": [
+          "near-dedup",
+          "write-mode",
+          "score-window",
+          "filter-funnel",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 691.3,
+        "rejected": false
+      },
+      {
+        "question": "只想做一次不启用 MinHash 的对照实验，用哪个参数？",
+        "expected": [
+          "dedup-options"
+        ],
+        "type": "操作复现",
+        "top": [
+          "dedup-options",
+          "near-dedup",
+          "score-error",
+          "synthetic-results",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 698.7,
+        "rejected": true
+      },
+      {
+        "question": "长度上限是针对问题还是回答？中文字符最少占几成？",
+        "expected": [
+          "length-gate"
+        ],
+        "type": "易混参数",
+        "top": [
+          "length-gate",
+          "chart-files",
+          "download-limit",
+          "build-summary",
+          "seed-origin"
+        ],
+        "rank": 1,
+        "ms": 663.7,
+        "rejected": false
+      },
+      {
+        "question": "Alpaca 数据的 input 为什么是空的，问题放在哪一列？",
+        "expected": [
+          "alpaca"
+        ],
+        "type": "实现细节",
+        "top": [
+          "alpaca",
+          "synthetic-output",
+          "change-input",
+          "batch-size",
+          "seed-origin"
+        ],
+        "rank": 1,
+        "ms": 695.3,
+        "rejected": false
+      },
+      {
+        "question": "综合分和复杂度都用 4 分作门槛，有什么区别？",
+        "expected": [
+          "two-thresholds"
+        ],
+        "type": "易混概念",
+        "top": [
+          "two-thresholds",
+          "judge-metrics",
+          "chart-count",
+          "publish-fields",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 697.5,
+        "rejected": false
+      },
+      {
+        "question": "一条 1800 字的回复送去打分，模型会看到全文吗？",
+        "expected": [
+          "score-window"
+        ],
+        "type": "易混参数",
+        "top": [
+          "score-window",
+          "judge-metrics",
+          "score-error",
+          "exact-dedup",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 634.8,
+        "rejected": false
+      },
+      {
+        "question": "打分跑了一半断了，重启时凭什么判断哪条已完成？",
+        "expected": [
+          "score-resume"
+        ],
+        "type": "同义改写",
+        "top": [
+          "score-resume",
+          "score-window",
+          "judge-metrics",
+          "publish-split",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 641.8,
+        "rejected": false
+      },
+      {
+        "question": "评分接口一直超时，会试几次，结果里怎么标记？",
+        "expected": [
+          "score-error"
+        ],
+        "type": "实现细节",
+        "top": [
+          "score-error",
+          "score-window",
+          "score-resume",
+          "score-run",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 622.1,
+        "rejected": false
+      },
+      {
+        "question": "画综合分分布时，高分占比的分母算哪些记录？",
+        "expected": [
+          "chart-count"
+        ],
+        "type": "易混概念",
+        "top": [
+          "chart-count",
+          "two-thresholds",
+          "chart-files",
+          "publish-fields",
+          "publish-split"
+        ],
+        "rank": 1,
+        "ms": 673.0,
+        "rejected": false
+      },
+      {
+        "question": "合成的 998 条算进 19,332 条了吗？",
+        "expected": [
+          "synthetic-results"
+        ],
+        "type": "数字核对",
+        "top": [
+          "synthetic-results",
+          "filter-funnel",
+          "build-summary",
+          "batch-size",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 639.2,
+        "rejected": false
+      },
+      {
+        "question": "生成新问答每一批要抽几个示例？",
+        "expected": [
+          "seed-sampling"
+        ],
+        "type": "数字核对",
+        "top": [
+          "seed-sampling",
+          "synthetic-results",
+          "synthetic-domains",
+          "synthetic-rescore",
+          "seed-origin"
+        ],
+        "rank": 1,
+        "ms": 564.5,
+        "rejected": false
+      },
+      {
+        "question": "明明指定了生成目标，为什么最终条数可能不够？",
+        "expected": [
+          "batch-size"
+        ],
+        "type": "同义改写",
+        "top": [
+          "batch-size",
+          "synthetic-results",
+          "publish-access",
+          "build-summary",
+          "download-limit"
+        ],
+        "rank": 1,
+        "ms": 582.2,
+        "rejected": false
+      },
+      {
+        "question": "测试集默认留多少条？",
+        "expected": [
+          "publish-split"
+        ],
+        "type": "数字核对",
+        "top": [
+          "publish-split",
+          "batch-size",
+          "build-summary",
+          "download-limit",
+          "score-error"
+        ],
+        "rank": 1,
+        "ms": 559.1,
+        "rejected": false
+      },
+      {
+        "question": "上传到 Hugging Face 的只有综合分 4 分以上的记录吗？",
+        "expected": [
+          "publish-fields"
+        ],
+        "type": "易混概念",
+        "top": [
+          "chart-count",
+          "download-limit",
+          "publish-fields",
+          "two-thresholds",
+          "publish-split"
+        ],
+        "rank": 3,
+        "ms": 594.3,
+        "rejected": true
+      },
+      {
+        "question": "人工复核的准确率是多少？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-results",
+          "two-thresholds",
+          "column-match",
+          "judge-metrics",
+          "download-limit"
+        ],
+        "rank": null,
+        "ms": 692.2,
+        "rejected": true
+      },
+      {
+        "question": "这批数据微调后在法考客观题上提升了几个百分点？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "seed-origin",
+          "chart-count",
+          "build-summary",
+          "synthetic-rescore",
+          "score-resume"
+        ],
+        "rank": null,
+        "ms": 638.2,
+        "rejected": true
+      },
+      {
+        "question": "调用 DeepSeek 跑完这次评分实际花了多少人民币？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "score-run",
+          "judge-metrics",
+          "score-window",
+          "publish-fields",
+          "download-limit"
+        ],
+        "rank": null,
+        "ms": 595.1,
+        "rejected": false
+      },
+      {
+        "question": "有多少条问答被单独判定为汉字占比不足？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "length-gate",
+          "synthetic-results",
+          "batch-size",
+          "synthetic-domains",
+          "chart-count"
+        ],
+        "rank": null,
+        "ms": 641.7,
+        "rejected": false
+      },
+      {
+        "question": "合成的 998 条里面劳动纠纷占多少条？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-results",
+          "synthetic-domains",
+          "two-thresholds",
+          "batch-size",
+          "filter-funnel"
+        ],
+        "rank": null,
+        "ms": 659.1,
+        "rejected": false
+      },
+      {
+        "question": "MinHash 误删了多少对本来不同的问答？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "filter-funnel",
+          "synthetic-results",
+          "near-dedup",
+          "score-resume",
+          "csv-inspection"
+        ],
+        "rank": null,
+        "ms": 655.0,
+        "rejected": false
+      },
+      {
+        "question": "项目组一共有几名标注员？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-domains",
+          "batch-size",
+          "score-window",
+          "csv-inspection",
+          "publish-access"
+        ],
+        "rank": null,
+        "ms": 570.6,
+        "rejected": true
+      },
+      {
+        "question": "明天北京的天气怎么样？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "write-mode",
+          "synthetic-rescore",
+          "batch-size",
+          "score-run",
+          "length-gate"
+        ],
+        "rank": null,
+        "ms": 558.3,
+        "rejected": true
+      }
+    ],
+    "10": [
+      {
+        "question": "法律问答是那个网页爬虫抓来的吗？",
+        "expected": [
+          "seed-origin"
+        ],
+        "type": "同义改写",
+        "top": [
+          "seed-origin",
+          "synthetic-domains",
+          "csv-inspection",
+          "synthetic-rescore",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 1275.3,
+        "rejected": false
+      },
+      {
+        "question": "拿到仓库后，按什么顺序从头跑出训练文件？",
+        "expected": [
+          "quick-start"
+        ],
+        "type": "操作复现",
+        "top": [
+          "quick-start",
+          "score-resume",
+          "near-dedup",
+          "publish-access",
+          "publish-split"
+        ],
+        "rank": 1,
+        "ms": 1304.3,
+        "rejected": true
+      },
+      {
+        "question": "下载时把 --limit 设成 0 会把全部拉下来吗？",
+        "expected": [
+          "download-limit"
+        ],
+        "type": "易混参数",
+        "top": [
+          "download-limit",
+          "column-match",
+          "dedup-options",
+          "publish-access",
+          "score-window"
+        ],
+        "rank": 1,
+        "ms": 1327.0,
+        "rejected": true
+      },
+      {
+        "question": "改用自己收集的 CSV，除了输入路径还要改哪个来源字段？",
+        "expected": [
+          "change-input"
+        ],
+        "type": "操作复现",
+        "top": [
+          "change-input",
+          "synthetic-output",
+          "near-dedup",
+          "publish-fields",
+          "normalize"
+        ],
+        "rank": 1,
+        "ms": 1224.2,
+        "rejected": false
+      },
+      {
+        "question": "检查 CSV 看到的重复数，怎么跟后面清洗时对不上？",
+        "expected": [
+          "csv-inspection"
+        ],
+        "type": "同义改写",
+        "top": [
+          "csv-inspection",
+          "write-mode",
+          "exact-dedup",
+          "synthetic-results",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 1309.6,
+        "rejected": false
+      },
+      {
+        "question": "近似去重多删了多少条？",
+        "expected": [
+          "filter-funnel"
+        ],
+        "type": "数字核对",
+        "top": [
+          "filter-funnel",
+          "exact-dedup",
+          "near-dedup",
+          "synthetic-results",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 1290.1,
+        "rejected": false
+      },
+      {
+        "question": "两万条数据最后留下多少？保留率是多少？",
+        "expected": [
+          "filter-funnel",
+          "build-summary"
+        ],
+        "type": "数字核对",
+        "top": [
+          "build-summary",
+          "filter-funnel",
+          "synthetic-results",
+          "two-thresholds",
+          "download-limit"
+        ],
+        "rank": 1,
+        "ms": 1298.2,
+        "rejected": false
+      },
+      {
+        "question": "一个问题和一段回答平均各有多长？",
+        "expected": [
+          "build-summary"
+        ],
+        "type": "数字核对",
+        "top": [
+          "build-summary",
+          "length-gate",
+          "score-window",
+          "two-thresholds",
+          "synthetic-results"
+        ],
+        "rank": 1,
+        "ms": 1147.0,
+        "rejected": false
+      },
+      {
+        "question": "只多了几个空格或把字母换成全角，清洗过程怎么处理？",
+        "expected": [
+          "normalize"
+        ],
+        "type": "同义改写",
+        "top": [
+          "normalize",
+          "exact-dedup",
+          "near-dedup",
+          "csv-inspection",
+          "write-mode"
+        ],
+        "rank": 1,
+        "ms": 1247.5,
+        "rejected": false
+      },
+      {
+        "question": "问题相同但答案不同，精确去重会把它们合并吗？",
+        "expected": [
+          "exact-dedup"
+        ],
+        "type": "易混概念",
+        "top": [
+          "exact-dedup",
+          "filter-funnel",
+          "score-resume",
+          "score-window",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 1277.3,
+        "rejected": false
+      },
+      {
+        "question": "如果 LSH 查到了相似记录，保留先来的还是后来的？",
+        "expected": [
+          "near-dedup"
+        ],
+        "type": "实现细节",
+        "top": [
+          "near-dedup",
+          "score-resume",
+          "write-mode",
+          "score-window",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 1261.8,
+        "rejected": false
+      },
+      {
+        "question": "只想做一次不启用 MinHash 的对照实验，用哪个参数？",
+        "expected": [
+          "dedup-options"
+        ],
+        "type": "操作复现",
+        "top": [
+          "dedup-options",
+          "near-dedup",
+          "score-error",
+          "synthetic-results",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 1294.7,
+        "rejected": true
+      },
+      {
+        "question": "长度上限是针对问题还是回答？中文字符最少占几成？",
+        "expected": [
+          "length-gate"
+        ],
+        "type": "易混参数",
+        "top": [
+          "length-gate",
+          "score-window",
+          "chart-files",
+          "download-limit",
+          "build-summary"
+        ],
+        "rank": 1,
+        "ms": 1322.3,
+        "rejected": false
+      },
+      {
+        "question": "Alpaca 数据的 input 为什么是空的，问题放在哪一列？",
+        "expected": [
+          "alpaca"
+        ],
+        "type": "实现细节",
+        "top": [
+          "alpaca",
+          "synthetic-output",
+          "change-input",
+          "synthetic-rescore",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 1239.0,
+        "rejected": false
+      },
+      {
+        "question": "综合分和复杂度都用 4 分作门槛，有什么区别？",
+        "expected": [
+          "two-thresholds"
+        ],
+        "type": "易混概念",
+        "top": [
+          "two-thresholds",
+          "judge-metrics",
+          "chart-count",
+          "publish-fields",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 1462.1,
+        "rejected": false
+      },
+      {
+        "question": "一条 1800 字的回复送去打分，模型会看到全文吗？",
+        "expected": [
+          "score-window"
+        ],
+        "type": "易混参数",
+        "top": [
+          "score-window",
+          "score-resume",
+          "judge-metrics",
+          "score-error",
+          "exact-dedup"
+        ],
+        "rank": 1,
+        "ms": 1405.2,
+        "rejected": false
+      },
+      {
+        "question": "打分跑了一半断了，重启时凭什么判断哪条已完成？",
+        "expected": [
+          "score-resume"
+        ],
+        "type": "同义改写",
+        "top": [
+          "score-resume",
+          "score-window",
+          "score-run",
+          "near-dedup",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 1254.3,
+        "rejected": false
+      },
+      {
+        "question": "评分接口一直超时，会试几次，结果里怎么标记？",
+        "expected": [
+          "score-error"
+        ],
+        "type": "实现细节",
+        "top": [
+          "score-error",
+          "score-window",
+          "write-mode",
+          "score-resume",
+          "score-run"
+        ],
+        "rank": 1,
+        "ms": 1228.9,
+        "rejected": false
+      },
+      {
+        "question": "画综合分分布时，高分占比的分母算哪些记录？",
+        "expected": [
+          "chart-count"
+        ],
+        "type": "易混概念",
+        "top": [
+          "chart-count",
+          "two-thresholds",
+          "chart-files",
+          "publish-fields",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 1296.6,
+        "rejected": false
+      },
+      {
+        "question": "合成的 998 条算进 19,332 条了吗？",
+        "expected": [
+          "synthetic-results"
+        ],
+        "type": "数字核对",
+        "top": [
+          "synthetic-results",
+          "filter-funnel",
+          "build-summary",
+          "two-thresholds",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 1251.7,
+        "rejected": false
+      },
+      {
+        "question": "生成新问答每一批要抽几个示例？",
+        "expected": [
+          "seed-sampling"
+        ],
+        "type": "数字核对",
+        "top": [
+          "seed-sampling",
+          "batch-size",
+          "synthetic-results",
+          "synthetic-domains",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 1126.7,
+        "rejected": false
+      },
+      {
+        "question": "明明指定了生成目标，为什么最终条数可能不够？",
+        "expected": [
+          "batch-size"
+        ],
+        "type": "同义改写",
+        "top": [
+          "batch-size",
+          "synthetic-results",
+          "publish-access",
+          "build-summary",
+          "score-resume"
+        ],
+        "rank": 1,
+        "ms": 1176.7,
+        "rejected": false
+      },
+      {
+        "question": "测试集默认留多少条？",
+        "expected": [
+          "publish-split"
+        ],
+        "type": "数字核对",
+        "top": [
+          "publish-split",
+          "synthetic-results",
+          "batch-size",
+          "build-summary",
+          "download-limit"
+        ],
+        "rank": 1,
+        "ms": 1234.8,
+        "rejected": false
+      },
+      {
+        "question": "上传到 Hugging Face 的只有综合分 4 分以上的记录吗？",
+        "expected": [
+          "publish-fields"
+        ],
+        "type": "易混概念",
+        "top": [
+          "chart-count",
+          "download-limit",
+          "publish-access",
+          "publish-fields",
+          "two-thresholds"
+        ],
+        "rank": 4,
+        "ms": 1278.4,
+        "rejected": true
+      },
+      {
+        "question": "人工复核的准确率是多少？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-results",
+          "build-summary",
+          "two-thresholds",
+          "column-match",
+          "judge-metrics"
+        ],
+        "rank": null,
+        "ms": 1315.4,
+        "rejected": true
+      },
+      {
+        "question": "这批数据微调后在法考客观题上提升了几个百分点？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "seed-origin",
+          "chart-count",
+          "build-summary",
+          "synthetic-rescore",
+          "score-resume"
+        ],
+        "rank": null,
+        "ms": 1458.0,
+        "rejected": true
+      },
+      {
+        "question": "调用 DeepSeek 跑完这次评分实际花了多少人民币？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "score-run",
+          "judge-metrics",
+          "score-resume",
+          "score-window",
+          "synthetic-rescore"
+        ],
+        "rank": null,
+        "ms": 1180.5,
+        "rejected": false
+      },
+      {
+        "question": "有多少条问答被单独判定为汉字占比不足？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "length-gate",
+          "filter-funnel",
+          "synthetic-results",
+          "two-thresholds",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 1238.9,
+        "rejected": false
+      },
+      {
+        "question": "合成的 998 条里面劳动纠纷占多少条？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-results",
+          "synthetic-domains",
+          "two-thresholds",
+          "batch-size",
+          "seed-sampling"
+        ],
+        "rank": null,
+        "ms": 1238.0,
+        "rejected": false
+      },
+      {
+        "question": "MinHash 误删了多少对本来不同的问答？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "filter-funnel",
+          "synthetic-results",
+          "exact-dedup",
+          "batch-size",
+          "near-dedup"
+        ],
+        "rank": null,
+        "ms": 1214.2,
+        "rejected": false
+      },
+      {
+        "question": "项目组一共有几名标注员？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "chart-count",
+          "synthetic-domains",
+          "batch-size",
+          "publish-fields",
+          "score-window"
+        ],
+        "rank": null,
+        "ms": 1153.2,
+        "rejected": true
+      },
+      {
+        "question": "明天北京的天气怎么样？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "write-mode",
+          "publish-access",
+          "score-resume",
+          "synthetic-results",
+          "synthetic-rescore"
+        ],
+        "rank": null,
+        "ms": 1191.7,
+        "rejected": true
+      }
+    ],
+    "20": [
+      {
+        "question": "法律问答是那个网页爬虫抓来的吗？",
+        "expected": [
+          "seed-origin"
+        ],
+        "type": "同义改写",
+        "top": [
+          "seed-origin",
+          "synthetic-domains",
+          "exact-dedup",
+          "synthetic-results",
+          "csv-inspection"
+        ],
+        "rank": 1,
+        "ms": 2494.7,
+        "rejected": false
+      },
+      {
+        "question": "拿到仓库后，按什么顺序从头跑出训练文件？",
+        "expected": [
+          "quick-start"
+        ],
+        "type": "操作复现",
+        "top": [
+          "quick-start",
+          "score-resume",
+          "near-dedup",
+          "publish-access",
+          "publish-split"
+        ],
+        "rank": 1,
+        "ms": 2483.3,
+        "rejected": true
+      },
+      {
+        "question": "下载时把 --limit 设成 0 会把全部拉下来吗？",
+        "expected": [
+          "download-limit"
+        ],
+        "type": "易混参数",
+        "top": [
+          "download-limit",
+          "column-match",
+          "dedup-options",
+          "publish-access",
+          "write-mode"
+        ],
+        "rank": 1,
+        "ms": 2675.7,
+        "rejected": true
+      },
+      {
+        "question": "改用自己收集的 CSV，除了输入路径还要改哪个来源字段？",
+        "expected": [
+          "change-input"
+        ],
+        "type": "操作复现",
+        "top": [
+          "change-input",
+          "synthetic-output",
+          "near-dedup",
+          "publish-fields",
+          "seed-origin"
+        ],
+        "rank": 1,
+        "ms": 2556.9,
+        "rejected": false
+      },
+      {
+        "question": "检查 CSV 看到的重复数，怎么跟后面清洗时对不上？",
+        "expected": [
+          "csv-inspection"
+        ],
+        "type": "同义改写",
+        "top": [
+          "csv-inspection",
+          "write-mode",
+          "exact-dedup",
+          "synthetic-results",
+          "synthetic-rescore"
+        ],
+        "rank": 1,
+        "ms": 2475.2,
+        "rejected": false
+      },
+      {
+        "question": "近似去重多删了多少条？",
+        "expected": [
+          "filter-funnel"
+        ],
+        "type": "数字核对",
+        "top": [
+          "filter-funnel",
+          "exact-dedup",
+          "near-dedup",
+          "synthetic-results",
+          "dedup-options"
+        ],
+        "rank": 1,
+        "ms": 2492.8,
+        "rejected": false
+      },
+      {
+        "question": "两万条数据最后留下多少？保留率是多少？",
+        "expected": [
+          "filter-funnel",
+          "build-summary"
+        ],
+        "type": "数字核对",
+        "top": [
+          "build-summary",
+          "filter-funnel",
+          "synthetic-results",
+          "two-thresholds",
+          "download-limit"
+        ],
+        "rank": 1,
+        "ms": 2599.3,
+        "rejected": false
+      },
+      {
+        "question": "一个问题和一段回答平均各有多长？",
+        "expected": [
+          "build-summary"
+        ],
+        "type": "数字核对",
+        "top": [
+          "build-summary",
+          "length-gate",
+          "score-window",
+          "two-thresholds",
+          "synthetic-results"
+        ],
+        "rank": 1,
+        "ms": 2485.5,
+        "rejected": false
+      },
+      {
+        "question": "只多了几个空格或把字母换成全角，清洗过程怎么处理？",
+        "expected": [
+          "normalize"
+        ],
+        "type": "同义改写",
+        "top": [
+          "normalize",
+          "exact-dedup",
+          "near-dedup",
+          "csv-inspection",
+          "write-mode"
+        ],
+        "rank": 1,
+        "ms": 2714.2,
+        "rejected": false
+      },
+      {
+        "question": "问题相同但答案不同，精确去重会把它们合并吗？",
+        "expected": [
+          "exact-dedup"
+        ],
+        "type": "易混概念",
+        "top": [
+          "exact-dedup",
+          "column-match",
+          "filter-funnel",
+          "score-resume",
+          "score-window"
+        ],
+        "rank": 1,
+        "ms": 2471.6,
+        "rejected": false
+      },
+      {
+        "question": "如果 LSH 查到了相似记录，保留先来的还是后来的？",
+        "expected": [
+          "near-dedup"
+        ],
+        "type": "实现细节",
+        "top": [
+          "near-dedup",
+          "score-resume",
+          "write-mode",
+          "score-window",
+          "column-match"
+        ],
+        "rank": 1,
+        "ms": 2543.5,
+        "rejected": false
+      },
+      {
+        "question": "只想做一次不启用 MinHash 的对照实验，用哪个参数？",
+        "expected": [
+          "dedup-options"
+        ],
+        "type": "操作复现",
+        "top": [
+          "dedup-options",
+          "near-dedup",
+          "score-error",
+          "synthetic-results",
+          "column-match"
+        ],
+        "rank": 1,
+        "ms": 2620.3,
+        "rejected": true
+      },
+      {
+        "question": "长度上限是针对问题还是回答？中文字符最少占几成？",
+        "expected": [
+          "length-gate"
+        ],
+        "type": "易混参数",
+        "top": [
+          "length-gate",
+          "score-window",
+          "two-thresholds",
+          "exact-dedup",
+          "chart-files"
+        ],
+        "rank": 1,
+        "ms": 2523.4,
+        "rejected": false
+      },
+      {
+        "question": "Alpaca 数据的 input 为什么是空的，问题放在哪一列？",
+        "expected": [
+          "alpaca"
+        ],
+        "type": "实现细节",
+        "top": [
+          "alpaca",
+          "synthetic-output",
+          "change-input",
+          "column-match",
+          "normalize"
+        ],
+        "rank": 1,
+        "ms": 2537.7,
+        "rejected": false
+      },
+      {
+        "question": "综合分和复杂度都用 4 分作门槛，有什么区别？",
+        "expected": [
+          "two-thresholds"
+        ],
+        "type": "易混概念",
+        "top": [
+          "two-thresholds",
+          "judge-metrics",
+          "chart-count",
+          "synthetic-results",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 3143.6,
+        "rejected": false
+      },
+      {
+        "question": "一条 1800 字的回复送去打分，模型会看到全文吗？",
+        "expected": [
+          "score-window"
+        ],
+        "type": "易混参数",
+        "top": [
+          "score-window",
+          "score-resume",
+          "write-mode",
+          "judge-metrics",
+          "near-dedup"
+        ],
+        "rank": 1,
+        "ms": 2752.5,
+        "rejected": false
+      },
+      {
+        "question": "打分跑了一半断了，重启时凭什么判断哪条已完成？",
+        "expected": [
+          "score-resume"
+        ],
+        "type": "同义改写",
+        "top": [
+          "score-resume",
+          "score-window",
+          "score-run",
+          "near-dedup",
+          "publish-fields"
+        ],
+        "rank": 1,
+        "ms": 2673.9,
+        "rejected": false
+      },
+      {
+        "question": "评分接口一直超时，会试几次，结果里怎么标记？",
+        "expected": [
+          "score-error"
+        ],
+        "type": "实现细节",
+        "top": [
+          "score-error",
+          "score-window",
+          "write-mode",
+          "score-resume",
+          "score-run"
+        ],
+        "rank": 1,
+        "ms": 2565.1,
+        "rejected": false
+      },
+      {
+        "question": "画综合分分布时，高分占比的分母算哪些记录？",
+        "expected": [
+          "chart-count"
+        ],
+        "type": "易混概念",
+        "top": [
+          "chart-count",
+          "two-thresholds",
+          "chart-files",
+          "publish-fields",
+          "seed-sampling"
+        ],
+        "rank": 1,
+        "ms": 2481.1,
+        "rejected": false
+      },
+      {
+        "question": "合成的 998 条算进 19,332 条了吗？",
+        "expected": [
+          "synthetic-results"
+        ],
+        "type": "数字核对",
+        "top": [
+          "synthetic-results",
+          "filter-funnel",
+          "build-summary",
+          "two-thresholds",
+          "batch-size"
+        ],
+        "rank": 1,
+        "ms": 2397.9,
+        "rejected": false
+      },
+      {
+        "question": "生成新问答每一批要抽几个示例？",
+        "expected": [
+          "seed-sampling"
+        ],
+        "type": "数字核对",
+        "top": [
+          "seed-sampling",
+          "batch-size",
+          "synthetic-results",
+          "synthetic-domains",
+          "synthetic-output"
+        ],
+        "rank": 1,
+        "ms": 2480.7,
+        "rejected": false
+      },
+      {
+        "question": "明明指定了生成目标，为什么最终条数可能不够？",
+        "expected": [
+          "batch-size"
+        ],
+        "type": "同义改写",
+        "top": [
+          "batch-size",
+          "synthetic-results",
+          "publish-access",
+          "two-thresholds",
+          "build-summary"
+        ],
+        "rank": 1,
+        "ms": 2426.2,
+        "rejected": false
+      },
+      {
+        "question": "测试集默认留多少条？",
+        "expected": [
+          "publish-split"
+        ],
+        "type": "数字核对",
+        "top": [
+          "publish-split",
+          "synthetic-results",
+          "batch-size",
+          "build-summary",
+          "download-limit"
+        ],
+        "rank": 1,
+        "ms": 2355.5,
+        "rejected": false
+      },
+      {
+        "question": "上传到 Hugging Face 的只有综合分 4 分以上的记录吗？",
+        "expected": [
+          "publish-fields"
+        ],
+        "type": "易混概念",
+        "top": [
+          "chart-count",
+          "download-limit",
+          "publish-access",
+          "publish-fields",
+          "two-thresholds"
+        ],
+        "rank": 4,
+        "ms": 2570.5,
+        "rejected": true
+      },
+      {
+        "question": "人工复核的准确率是多少？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-results",
+          "build-summary",
+          "two-thresholds",
+          "column-match",
+          "judge-metrics"
+        ],
+        "rank": null,
+        "ms": 2508.9,
+        "rejected": true
+      },
+      {
+        "question": "这批数据微调后在法考客观题上提升了几个百分点？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "seed-origin",
+          "chart-count",
+          "judge-metrics",
+          "build-summary",
+          "synthetic-rescore"
+        ],
+        "rank": null,
+        "ms": 2782.9,
+        "rejected": true
+      },
+      {
+        "question": "调用 DeepSeek 跑完这次评分实际花了多少人民币？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "score-run",
+          "judge-metrics",
+          "score-resume",
+          "write-mode",
+          "score-window"
+        ],
+        "rank": null,
+        "ms": 2734.5,
+        "rejected": false
+      },
+      {
+        "question": "有多少条问答被单独判定为汉字占比不足？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "length-gate",
+          "filter-funnel",
+          "synthetic-results",
+          "two-thresholds",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 2452.9,
+        "rejected": false
+      },
+      {
+        "question": "合成的 998 条里面劳动纠纷占多少条？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "synthetic-results",
+          "synthetic-domains",
+          "two-thresholds",
+          "download-limit",
+          "batch-size"
+        ],
+        "rank": null,
+        "ms": 2458.1,
+        "rejected": false
+      },
+      {
+        "question": "MinHash 误删了多少对本来不同的问答？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "filter-funnel",
+          "synthetic-results",
+          "exact-dedup",
+          "batch-size",
+          "score-window"
+        ],
+        "rank": null,
+        "ms": 2454.2,
+        "rejected": false
+      },
+      {
+        "question": "项目组一共有几名标注员？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "chart-count",
+          "synthetic-domains",
+          "column-match",
+          "batch-size",
+          "seed-sampling"
+        ],
+        "rank": null,
+        "ms": 2390.0,
+        "rejected": true
+      },
+      {
+        "question": "明天北京的天气怎么样？",
+        "expected": [],
+        "type": "无答案",
+        "top": [
+          "normalize",
+          "write-mode",
+          "publish-access",
+          "score-resume",
+          "synthetic-results"
+        ],
+        "rank": null,
+        "ms": 2317.8,
+        "rejected": true
+      }
+    ]
+  }
+}
